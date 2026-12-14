@@ -7,3 +7,8 @@ ghl:
   enforce_whitelist_env: BN_DEV_ENFORCE_PHONE_WHITELIST
   debounce_seconds: 7
   closing_message: "Gracias por contactarte con nosotros. Si tienes alguna otra pregunta, no dudes en escribirnos. ¡Que tengas un buen día!"
+  post_close:
+    states: [I__ID_END]
+    window_hours: 24
+    farewell_tag: "sofia - precalificacion finalizada"
+    human_tag: "sofia - agente humano"

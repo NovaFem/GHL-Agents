@@ -34,6 +34,7 @@ from agent_backend.channels.ghl.config import (
     _strip_reset_marker,
     _unsupported_media_text,
 )
+from agent_backend.channels.ghl import post_close
 from agent_backend.channels.ghl.request import GhlAgentRequest
 from agent_backend.channels.ghl.runner import derive_execution_id
 from agent_backend.channels.ghl.text import normalize_channel
@@ -242,6 +243,17 @@ def build_compiled_agent_router(cfg: CompiledAgentGhlConfig, registry: AgentRegi
             message_buffer.set(buffer)
 
             snapshot = graph.get_state(config)
+            if (
+                not reset_requested
+                and not (snapshot.next or snapshot.interrupts)
+                and post_close.applies(cfg.post_close, snapshot.values)
+            ):
+                # An answer to the closing message: a person (or nobody) takes it from here, so the graph is
+                # not run -- it would start again from the greeting.
+                await post_close.tag_reply(
+                    cfg.post_close, combined_message, request.contact_id, request.location_id, logger
+                )
+                return
             resolution = resolve_session(snapshot.values, GHL_TEXT_SESSION_TIMEOUT_MINUTES)
             if resolution == "continuing" and not (snapshot.next or snapshot.interrupts):
                 # resolve_session only knows elapsed time, not whether the

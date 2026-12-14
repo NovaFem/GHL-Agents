@@ -21,6 +21,7 @@ from agent_backend.channels.ghl.config import (
     AppointmentReminders,
     CompiledAgentGhlConfig,
     FollowUp,
+    PostClose,
     load_phone_whitelist,
 )
 from agent_backend.channels.ghl.endpoint import build_compiled_agent_router
@@ -64,6 +65,18 @@ def _appointment_reminders(config) -> AppointmentReminders | None:
     )
 
 
+def _post_close(config) -> PostClose | None:
+    """Translates the ``post_close`` of ``agent.yaml``."""
+    if config is None:
+        return None
+    return PostClose(
+        states=frozenset(config.states),
+        window=timedelta(hours=config.window_hours),
+        farewell_tag=config.farewell_tag,
+        human_tag=config.human_tag,
+    )
+
+
 def _ghl_config(bundle: AgentBundle) -> CompiledAgentGhlConfig | None:
     """Translates a bundle's ``agent.yaml`` into the GHL endpoint config.
 
@@ -98,6 +111,7 @@ def _ghl_config(bundle: AgentBundle) -> CompiledAgentGhlConfig | None:
         appointment_reminders=_appointment_reminders(ghl.appointment_reminders),
         terminal_states=_terminal_state_ids(bundle),
         unsupported_media_message=ghl.unsupported_media_message,
+        post_close=_post_close(ghl.post_close),
         redirect_widget_to_whatsapp=ghl.redirect_widget_to_whatsapp,
     )
 

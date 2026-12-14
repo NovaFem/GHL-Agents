@@ -81,6 +81,25 @@ class AppointmentRemindersConfig(BaseModel):
     reminders: tuple[AppointmentReminderConfig, ...]
 
 
+class PostCloseConfig(BaseModel):
+    """What to do when a contact answers the closing message of the agent.
+
+    Attributes:
+        states: Ids of the terminal nodes (as in ``graph.json``, e.g. ``SC__SC_TRUE_END``) that are a closing.
+        window_hours: Hours after the closing during which a reply still counts as an answer to it; later messages
+            start a new conversation as usual.
+        farewell_tag: Tag added when the reply is a farewell or an acknowledgement.
+        human_tag: Tag added when the reply is a question or a request, so a person answers it.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    states: tuple[str, ...]
+    window_hours: float = Field(default=24, gt=0)
+    farewell_tag: str
+    human_tag: str
+
+
 class GhlChannelConfig(BaseModel):
     """GoHighLevel webhook settings for one agent.
 
@@ -100,6 +119,7 @@ class GhlChannelConfig(BaseModel):
             goes out once per silence, only while the conversation has not reached a terminal node.
         appointment_reminders: Reminders sent before the appointments of a calendar (for example 48 h and 24 h).
         unsupported_media_message: Override reply for text-less messages.
+        post_close: Tags the reply to the closing message instead of starting a new conversation.
         redirect_widget_to_whatsapp: Answer widget messages over WhatsApp.
     """
 
@@ -116,6 +136,7 @@ class GhlChannelConfig(BaseModel):
     follow_ups: tuple[FollowUpConfig, ...] = ()
     appointment_reminders: AppointmentRemindersConfig | None = None
     unsupported_media_message: str | dict[str, str] | None = None
+    post_close: PostCloseConfig | None = None
     redirect_widget_to_whatsapp: bool = True
 
 
