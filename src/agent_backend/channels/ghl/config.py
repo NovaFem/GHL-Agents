@@ -44,6 +44,20 @@ class AppointmentReminders:
 
 
 @dataclass(frozen=True)
+class PostClose:
+    """What to do with the reply to an agent's closing message (see ``post_close.py``)."""
+
+    states: frozenset[str]
+    """Ids of the terminal nodes that are a closing."""
+    window: timedelta
+    """How long after the closing a reply still counts as a reply to it."""
+    farewell_tag: str
+    """Tag added when the reply is a farewell or an acknowledgement."""
+    human_tag: str
+    """Tag added when the reply asks something or needs a person."""
+
+
+@dataclass(frozen=True)
 class CompiledAgentGhlConfig:
     """Everything that differs from one compiled agent's GHL endpoint to another."""
 
@@ -88,6 +102,8 @@ class CompiledAgentGhlConfig:
     appointment_reminders: AppointmentReminders | None = None
     """Reminders sent before the appointments of a calendar (for example 48 h and 24 h before), by the same
     sweep as the nudges. None means none."""
+    post_close: PostClose | None = None
+    """When set, a reply to one of its closing nodes is tagged instead of starting a new conversation."""
     terminal_states: frozenset[str] = frozenset()
     """Ids of the graph's terminal nodes. A conversation sitting in one of them is finished, so it gets no nudge."""
     redirect_widget_to_whatsapp: bool = True
