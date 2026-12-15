@@ -846,7 +846,7 @@
         "node_type": "action",
         "goal": [],
         "do": [
-          "tags = 'REQUIERE ASESOR'"
+          "tags = ['REQUIERE ASESOR', 'sofia - agente humano']"
         ],
         "trigger": [],
         "disabled_in": [],
