@@ -64,22 +64,47 @@ def test_the_up_front_contract_keeps_the_no_without_changing_the_interest(slug):
     assert "O__OP_BYE_LATER" in _targets(nodes[decision])
 
 
-def test_voice_says_the_policy_and_then_asks_the_authorization():
-    """Voice says the policy (literal), then asks the authorization (literal question); a no ends the call."""
+def test_voice_asks_one_explicit_authorization_that_mentions_the_recording():
+    """Voice asks one literal question (recording notice, policy, talk to a person, yes or no); the answer is saved before going on."""
     nodes = _nodes(VOICE)
-    assert "Política de Privacidad" in _text(nodes["O__OP_POLICY"])
-    assert "O__OP_ASK_CONSENT" in _targets(nodes["O__OP_POLICY"])
-    assert "¿Nos das tu autorización para continuar?" in _text(nodes["O__OP_ASK_CONSENT"])
-    assert "O__OP_NO_CONSENT" in _targets(nodes["O__OP_DEC_CONSENT"])
-    assert "O__OP_AFTER_CONSENT" in _targets(nodes["O__OP_DEC_CONSENT"])
+    assert "O__OP_POLICY" not in nodes
+    ask = _text(nodes["O__OP_ASK_CONSENT"])
+    assert "se graba" in ask and "Política de Privacidad" in ask
+    assert "hablar con una persona en cualquier momento" in ask
+    assert "¿Nos autorizas a tratar tus datos y a continuar con la llamada?" in ask
+    assert "continúas" not in ask and "aceptando" not in ask
+    assert "Te aviso que esta llamada se graba" in _text(nodes["O__OP_GREET"])
+    assert "Te aviso que esta llamada se graba" in _text(nodes["O__OP_ASK_NAME"])
+    # yes and no both go to the save chain; only then the call goes on or ends
+    assert _targets(nodes["O__OP_DEC_CONSENT"]) >= {"O__OP_SYNC_CONSENT", "O__OP_NO_CONSENT"}
+    assert "O__OP_AFTER_CONSENT" not in _targets(nodes["O__OP_DEC_CONSENT"])
+    assert _targets(nodes["O__OP_DEC_CONSENT_RESULT"]) == {"O__OP_AFTER_CONSENT", "O__OP_NO_CONSENT"}
     assert "O__OP_ASK_PROG" in _targets(nodes["O__OP_AFTER_CONSENT"])
+
+
+def test_the_consent_answer_is_saved_with_time_and_policy_version():
+    """Both agents write data_policy_consent, its timestamp (time_now, Bogota) and the policy version, yes or no."""
+    for slug, prefix in ((TEXT, "O__"), (VOICE, "O__")):
+        nodes = _nodes(slug)
+        text = json.dumps({k: v for k, v in nodes.items() if k.startswith(prefix + "OP_SYNC_CONSENT") or k == prefix + "OP_TIME_CONSENT"})
+        for field in ("data_policy_consent", "data_policy_consent_timestamp", "data_policy_version"):
+            assert field in text, (slug, field)
+        assert "PO-GJ-02 v002" in text or "DATA_POLICY_VERSION" in text
+        assert nodes[prefix + "OP_TIME_CONSENT"]["execute"] == "time_now"
+
+
+def test_text_asks_an_explicit_yes_or_no_for_the_data_policy():
+    """The text agent no longer treats continuing the chat as acceptance; she can ask for a person at any time."""
+    ask = _text(_nodes(TEXT)["O__OP_ASK_CONSENT"])
+    assert "answer yes or no" in ask and "speak with a person at any time" in ask
+    assert "By continuing" not in ask
 
 
 def test_voice_gate_asks_the_authorization_when_it_was_skipped():
     """No personal question starts without the authorization: the gate sends back to the question."""
     nodes = _nodes(VOICE)
     assert "O__OP_WAIT" in _targets(nodes["O__OP_CONSENT_GATE"])
-    assert "O__OP_POLICY" in _targets(nodes["O__OP_CONSENT_GATE"])
+    assert "O__OP_ASK_CONSENT" in _targets(nodes["O__OP_CONSENT_GATE"])
     assert "O__OP_CONSENT_GATE" in _targets(nodes["O__OP_DEC_START"])
     assert "O__OP_CONSENT_GATE" in _targets(nodes["O__OP_DEC_TALK"])
 
@@ -238,7 +263,8 @@ def test_voice_asks_the_candidate_to_wait_before_the_questions_start():
     """After she agrees to the questions, the agent says one moment: the next steps run several tools before the first question."""
     nodes = _nodes(VOICE)
     wait = nodes["O__OP_WAIT"]
-    assert wait["say"] == ["Un momento, por favor."] and wait["say_verbatim"] is True
+    assert "algunas pueden ser sobre tu salud" in wait["say"][0] and wait["say"][0].endswith("Un momento, por favor.")
+    assert wait["say_verbatim"] is True
     assert _targets(wait) == {"O__OP_TO_Q"}
     assert "O__OP_CONSENT_GATE" in _targets(nodes["O__OP_DEC_TALK"]) and "O__OP_CONSENT_GATE" in _targets(nodes["O__OP_DEC_START"])
     assert "O__OP_TO_Q" not in _targets(nodes["O__OP_DEC_TALK"])

@@ -26,7 +26,7 @@ from agent_backend.channels.ghl.client import (
     search_conversation_channel_async,
     send_ghl_message_async,
 )
-from agent_backend.channels.ghl.closing_sweep import _closing_sweep_loop
+from agent_backend.channels.ghl.closing_sweep import _closing_sweep_loop, _retention_purge_loop
 from agent_backend.channels.ghl.config import (
     GHL_TEXT_SESSION_TIMEOUT_MINUTES,
     CompiledAgentGhlConfig,
@@ -40,6 +40,7 @@ from agent_backend.channels.ghl.runner import derive_execution_id
 from agent_backend.channels.ghl.text import normalize_channel
 from agent_backend.loader import AgentRegistry, message_buffer
 from agent_backend.persistence.postgres import (
+    chat_retention_days,
     postgres_enabled,
     upsert_conversation,
 )
@@ -90,6 +91,9 @@ async def resolve_reply_channel(
         ):
             channel = "WHATSAPP"
     return channel if usable(channel) else request.channel
+
+
+_retention_purge_started = False
 
 
 def build_compiled_agent_router(cfg: CompiledAgentGhlConfig, registry: AgentRegistry) -> APIRouter:
@@ -361,5 +365,11 @@ def build_compiled_agent_router(cfg: CompiledAgentGhlConfig, registry: AgentRegi
             task = asyncio.create_task(_closing_sweep_loop(cfg))
             background_tasks.add(task)  # keep a reference so the task is not garbage-collected
             task.add_done_callback(background_tasks.discard)
+            global _retention_purge_started
+            if not _retention_purge_started and chat_retention_days() > 0:
+                _retention_purge_started = True  # one purge loop per process, however many agents are mounted
+                purge_task = asyncio.create_task(_retention_purge_loop())
+                background_tasks.add(purge_task)
+                purge_task.add_done_callback(background_tasks.discard)
 
     return router

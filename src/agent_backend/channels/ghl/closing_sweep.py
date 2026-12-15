@@ -27,6 +27,7 @@ from agent_backend.persistence.postgres import (
     claim_appointment_reminder,
     claim_conversations_needing_closing_message,
     claim_conversations_needing_follow_up,
+    purge_expired_conversations,
     get_contact_conversation,
     mark_closing_message_sent,
     release_appointment_reminder,
@@ -312,4 +313,18 @@ async def _closing_sweep_loop(cfg: CompiledAgentGhlConfig) -> None:
             await run_appointment_reminder_sweep_once(cfg)
         except Exception:
             logger.error("Closing-message sweep iteration failed.", exc_info=True)
+        await asyncio.sleep(interval_seconds)
+
+
+async def _retention_purge_loop() -> None:
+    """Deletes expired chats (CHAT_RETENTION_DAYS) every CHAT_RETENTION_PURGE_INTERVAL_SECONDS; one loop per process."""
+    logger = logging.getLogger("agent_backend.channels.ghl.retention")
+    interval_seconds = float(os.getenv("CHAT_RETENTION_PURGE_INTERVAL_SECONDS", "3600"))
+    while True:
+        try:
+            deleted = await asyncio.to_thread(purge_expired_conversations)
+            if deleted:
+                logger.info("Retention purge deleted %s expired conversation(s).", deleted)
+        except Exception:
+            logger.error("Retention purge iteration failed.", exc_info=True)
         await asyncio.sleep(interval_seconds)

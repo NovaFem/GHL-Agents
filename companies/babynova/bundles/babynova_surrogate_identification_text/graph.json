@@ -2126,6 +2126,39 @@
   "global_router": {
     "handlers": [
       {
+        "node_id": "H_HUMAN",
+        "node_type": "message",
+        "goal": [],
+        "do": [],
+        "trigger": [
+          "quiero hablar con una persona",
+          "pásame con un asesor",
+          "prefiero hablar con alguien del equipo",
+          "no quiero hablar con un robot",
+          "comuníquenme con una persona real",
+          "the contact asks to speak with a person, an advisor or someone from the team instead of the virtual assistant (never a question about the program, the appointment or the process, and never a plain yes or no to what the agent just asked)"
+        ],
+        "disabled_in": [],
+        "say": [
+          "Of course, I will let the BabyNova team know so that a person contacts you. Thank you for your time."
+        ],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "HUMAN_TAG",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
         "node_id": "H_DNC",
         "node_type": "message",
         "goal": [],
@@ -2181,39 +2214,6 @@
         "route": [
           {
             "target": "O__OP_END_STOP",
-            "condition_text": null,
-            "is_mechanical": true,
-            "python_expression": null,
-            "reason": null
-          }
-        ],
-        "fallback": []
-      },
-      {
-        "node_id": "H_HUMAN",
-        "node_type": "message",
-        "goal": [],
-        "do": [],
-        "trigger": [
-          "quiero hablar con una persona",
-          "pásame con un asesor",
-          "prefiero hablar con alguien del equipo",
-          "no quiero hablar con un robot",
-          "comuníquenme con una persona real",
-          "the contact asks to speak with a person, an advisor or someone from the team instead of the virtual assistant (never a question about the program, the appointment or the process, and never a plain yes or no to what the agent just asked)"
-        ],
-        "disabled_in": [],
-        "say": [
-          "Of course, I will let the BabyNova team know so that a person contacts you. Thank you for your time."
-        ],
-        "say_verbatim": false,
-        "execute": null,
-        "store": [],
-        "capture": [],
-        "eval": "code",
-        "route": [
-          {
-            "target": "HUMAN_TAG",
             "condition_text": null,
             "is_mechanical": true,
             "python_expression": null,
