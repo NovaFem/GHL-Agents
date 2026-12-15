@@ -399,3 +399,23 @@ def test_identification_keeps_only_the_situations_that_make_sense_for_its_short_
     assert not {"H_WRONG", "H_3P_PRIV", "H_REPEAT"} & set(handlers)
     assert "H_LEGAL_ADVICE" in handlers and _targets(handlers["H_LEGAL_ADVICE"]) == {"[current_state]"}
     assert "O__OP_BYE_WRONG" not in _nodes(IDENT)
+
+
+def test_voice_tags_agente_humano_when_she_asks_for_a_person_and_ends_the_call():
+    """Asking for a person tells her the team will contact her, adds the tag and hangs up."""
+    graph = json.loads((BUNDLES / VOICE / "graph.json").read_text(encoding="utf-8"))
+    handler = next(h for h in graph["global_router"]["handlers"] if h["node_id"] == "HNDLR_HUMAN")
+    assert _targets(handler) == {"CALL_TAG_HUMAN"}
+    nodes = _nodes(VOICE)
+    assert nodes["CALL_TAG_HUMAN"]["execute"] == "add_tags"
+    assert "sofia - agente humano" in " ".join(nodes["CALL_TAG_HUMAN"]["do"])
+    assert _targets(nodes["CALL_TAG_HUMAN"]) == {"CALL_END"}
+
+
+def test_voice_tags_agente_humano_when_the_knowledge_base_cannot_answer_and_goes_on():
+    """An unanswerable question promises a person's follow-up, adds the tag and the conversation continues."""
+    nodes = _nodes(VOICE)
+    assert _targets(nodes["KQ__KQ_NOANS"]) == {"KQ__KQ_TAG_HUMAN"}
+    assert nodes["KQ__KQ_TAG_HUMAN"]["execute"] == "add_tags"
+    assert "sofia - agente humano" in " ".join(nodes["KQ__KQ_TAG_HUMAN"]["do"])
+    assert _targets(nodes["KQ__KQ_TAG_HUMAN"]) == {"KQ__KQ_AFTER"}
