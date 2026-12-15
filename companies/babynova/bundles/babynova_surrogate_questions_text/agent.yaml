@@ -8,7 +8,7 @@ ghl:
   debounce_seconds: 7
   closing_message: "Gracias por contactarte con nosotros. Si tienes alguna otra pregunta, no dudes en escribirnos. ¡Que tengas un buen día!"
   post_close:
-    states: [Q__SQ_END, SC__SC_TRUE_END]
+    states: [Q__SQ_END, SC__SC_TRUE_END, HUMAN_END]
     window_hours: 24
     farewell_tag: "sofia - precalificacion finalizada"
     human_tag: "sofia - agente humano"
