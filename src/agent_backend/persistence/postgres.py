@@ -737,3 +737,65 @@ def get_contact_conversation(agent_slug: str, contact_id: str) -> dict[str, Any]
             "[%s] Failed to read the conversation of contact %s (non-fatal).", agent_slug, contact_id, exc_info=True
         )
         return None
+
+
+CHAT_RETENTION_DAYS_DEFAULT = 7
+
+
+def chat_retention_days() -> float:
+    """Days a conversation is kept after its last activity (env `CHAT_RETENTION_DAYS`, default 7).
+
+    A value of 0 or less turns the purge off. A value that is not a number falls back to the default.
+
+    Returns:
+        The retention period in days.
+    """
+    raw = os.environ.get("CHAT_RETENTION_DAYS", "").strip()
+    if not raw:
+        return float(CHAT_RETENTION_DAYS_DEFAULT)
+    try:
+        return float(raw)
+    except ValueError:
+        return float(CHAT_RETENTION_DAYS_DEFAULT)
+
+
+def purge_expired_conversations(retention_days: float | None = None) -> int:
+    """Deletes every conversation whose last activity is older than the retention period.
+
+    Removes the `conversations` row (name, phone, email, history, slots) and the LangGraph
+    checkpoint rows of the same thread (`checkpoints`, `checkpoint_blobs`, `checkpoint_writes`),
+    in one transaction, so no copy of the chat stays in our database. Chats kept by Meta, GoHighLevel
+    or voice recordings are other systems and are not touched here.
+
+    Args:
+        retention_days: Overrides `CHAT_RETENTION_DAYS`; 0 or less does nothing.
+
+    Returns:
+        How many conversations were deleted.
+    """
+    if not postgres_enabled():
+        return 0
+    days = chat_retention_days() if retention_days is None else float(retention_days)
+    if days <= 0:
+        return 0
+    try:
+        with _pool().connection() as conn, conn.transaction(), conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT thread_id FROM conversations
+                WHERE COALESCE(last_message_at, updated_at) < now() - %s::interval
+                """,
+                (f"{days} days",),
+            )
+            thread_ids = [row[0] for row in cur.fetchall()]
+            if not thread_ids:
+                return 0
+            for table in ("checkpoint_writes", "checkpoint_blobs", "checkpoints"):
+                cur.execute(f"DELETE FROM {table} WHERE thread_id = ANY(%s)", (thread_ids,))
+            cur.execute("DELETE FROM conversations WHERE thread_id = ANY(%s)", (thread_ids,))
+            return len(thread_ids)
+    except Exception:
+        import logging
+
+        logging.getLogger(__name__).warning("Failed to purge expired conversations (non-fatal).", exc_info=True)
+        return 0

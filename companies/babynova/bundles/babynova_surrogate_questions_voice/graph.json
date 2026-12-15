@@ -217,16 +217,16 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Hola {{contact.first_name}}, te habla <AGENT>, agente de IA de <COMPANY>."
+          "Hola {{contact.first_name}}, te habla <AGENT>, agente de IA de <COMPANY>. Te aviso que esta llamada se graba."
         ],
-        "say_verbatim": false,
+        "say_verbatim": true,
         "execute": null,
         "store": [],
         "capture": [],
         "eval": "code",
         "route": [
           {
-            "target": "O__OP_POLICY",
+            "target": "O__OP_ASK_CONSENT",
             "condition_text": null,
             "is_mechanical": true,
             "python_expression": null,
@@ -243,9 +243,9 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Buen día, te habla <AGENT>, agente de IA de <COMPANY>. ¿Con quién tengo el gusto de hablar?"
+          "Buen día, te habla <AGENT>, agente de IA de <COMPANY>. Te aviso que esta llamada se graba. ¿Con quién tengo el gusto de hablar?"
         ],
-        "say_verbatim": false,
+        "say_verbatim": true,
         "execute": null,
         "store": [],
         "capture": [
@@ -281,15 +281,15 @@
         "eval": "llm",
         "route": [
           {
-            "target": "O__OP_POLICY",
-            "condition_text": "IF this step has already been tried <MAX_TRY> times without success -> GO_TO: O__OP_POLICY",
+            "target": "O__OP_ASK_CONSENT",
+            "condition_text": "IF this step has already been tried <MAX_TRY> times without success -> GO_TO: O__OP_ASK_CONSENT",
             "is_mechanical": false,
             "python_expression": null,
             "reason": "not a parseable expression: invalid syntax (<unknown>, line 1)"
           },
           {
-            "target": "O__OP_POLICY",
-            "condition_text": "IF [o__name] IS NOT NULL -> GO_TO: O__OP_POLICY",
+            "target": "O__OP_ASK_CONSENT",
+            "condition_text": "IF [o__name] IS NOT NULL -> GO_TO: O__OP_ASK_CONSENT",
             "is_mechanical": false,
             "python_expression": null,
             "reason": "eval='llm' forces an LLM-evaluated edge"
@@ -304,7 +304,7 @@
         ],
         "fallback": [
           {
-            "target": "O__OP_POLICY",
+            "target": "O__OP_ASK_CONSENT",
             "condition_text": null,
             "is_mechanical": false,
             "python_expression": null,
@@ -798,32 +798,6 @@
         ]
       },
       {
-        "node_id": "O__OP_POLICY",
-        "node_type": "message",
-        "goal": [],
-        "do": [],
-        "trigger": [],
-        "disabled_in": [],
-        "say": [
-          "Si continúas con esta conversación, estás aceptando nuestra Política de Privacidad y Protección de Datos Personales, en cumplimiento de la normatividad colombiana vigente, disponible en beibinova punto com."
-        ],
-        "say_verbatim": true,
-        "execute": null,
-        "store": [],
-        "capture": [],
-        "eval": "code",
-        "route": [
-          {
-            "target": "O__OP_ASK_CONSENT",
-            "condition_text": null,
-            "is_mechanical": true,
-            "python_expression": null,
-            "reason": null
-          }
-        ],
-        "fallback": []
-      },
-      {
         "node_id": "O__OP_ASK_CONSENT",
         "node_type": "question",
         "goal": [],
@@ -831,7 +805,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "¿Nos das tu autorización para continuar?"
+          "Esta llamada se graba y se guarda para dar seguimiento y mejorar el servicio. Tus datos personales se tratan según nuestra Política de Privacidad y Protección de Datos Personales, en cumplimiento de la normatividad colombiana vigente, disponible en beibinova punto com. Puedes pedir hablar con una persona en cualquier momento. ¿Nos autorizas a tratar tus datos y a continuar con la llamada?"
         ],
         "say_verbatim": true,
         "execute": null,
@@ -839,7 +813,7 @@
         "capture": [
           [
             "o__consent",
-            "Literal[yes, no]"
+            "Literal[yes, no, person]"
           ]
         ],
         "eval": "code",
@@ -869,15 +843,22 @@
         "eval": "llm",
         "route": [
           {
-            "target": "O__OP_AFTER_CONSENT",
-            "condition_text": "IF [o__consent] == 'yes' -> GO_TO: O__OP_AFTER_CONSENT",
+            "target": "CALL_TAG_HUMAN",
+            "condition_text": "IF [o__consent] == 'person' -> GO_TO: CALL_TAG_HUMAN",
             "is_mechanical": false,
             "python_expression": null,
             "reason": "eval='llm' forces an LLM-evaluated edge"
           },
           {
-            "target": "O__OP_NO_CONSENT",
-            "condition_text": "IF [o__consent] == 'no' -> GO_TO: O__OP_NO_CONSENT",
+            "target": "O__OP_SYNC_CONSENT",
+            "condition_text": "IF [o__consent] == 'yes' -> GO_TO: O__OP_SYNC_CONSENT",
+            "is_mechanical": false,
+            "python_expression": null,
+            "reason": "eval='llm' forces an LLM-evaluated edge"
+          },
+          {
+            "target": "O__OP_SYNC_CONSENT",
+            "condition_text": "IF [o__consent] == 'no' -> GO_TO: O__OP_SYNC_CONSENT",
             "is_mechanical": false,
             "python_expression": null,
             "reason": "eval='llm' forces an LLM-evaluated edge"
@@ -904,6 +885,199 @@
             "is_mechanical": false,
             "python_expression": null,
             "reason": "eval='llm' forces an LLM-evaluated edge"
+          }
+        ]
+      },
+      {
+        "node_id": "O__OP_SYNC_CONSENT",
+        "node_type": "action",
+        "goal": [
+          "Sync data_policy_consent to the contact's GHL custom field."
+        ],
+        "do": [
+          "TOOL CALL: update_custom_field",
+          "name = 'data_policy_consent', value = [o__consent]"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "update_custom_field",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "O__OP_TIME_CONSENT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "O__OP_TIME_CONSENT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "node_id": "O__OP_TIME_CONSENT",
+        "node_type": "action",
+        "goal": [
+          "Capture the time of the data authorization answer."
+        ],
+        "do": [
+          "iana_timezone = 'America/Bogota'"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "time_now",
+        "store": [],
+        "capture": [
+          [
+            "o__now",
+            "str"
+          ]
+        ],
+        "eval": "code",
+        "route": [
+          {
+            "target": "O__OP_SYNC_CONSENT_AT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "O__OP_SYNC_CONSENT_VERSION",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "node_id": "O__OP_SYNC_CONSENT_AT",
+        "node_type": "action",
+        "goal": [
+          "Sync data_policy_consent_timestamp to the contact's GHL custom field."
+        ],
+        "do": [
+          "TOOL CALL: update_custom_field",
+          "name = 'data_policy_consent_timestamp', value = [o__now]"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "update_custom_field",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "O__OP_SYNC_CONSENT_VERSION",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "O__OP_SYNC_CONSENT_VERSION",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "node_id": "O__OP_SYNC_CONSENT_VERSION",
+        "node_type": "action",
+        "goal": [
+          "Sync data_policy_version to the contact's GHL custom field."
+        ],
+        "do": [
+          "TOOL CALL: update_custom_field",
+          "name = 'data_policy_version', value = '<DATA_POLICY_VERSION>'"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "update_custom_field",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "O__OP_DEC_CONSENT_RESULT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "O__OP_DEC_CONSENT_RESULT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "node_id": "O__OP_DEC_CONSENT_RESULT",
+        "node_type": "decision",
+        "goal": [
+          "Continue only when the user authorized the processing of her data."
+        ],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "O__OP_AFTER_CONSENT",
+            "condition_text": "IF [o__consent] == 'yes' -> GO_TO: O__OP_AFTER_CONSENT",
+            "is_mechanical": true,
+            "python_expression": "o__consent == 'yes'",
+            "reason": null
+          },
+          {
+            "target": "O__OP_NO_CONSENT",
+            "condition_text": "IF [o__consent] == 'no' -> GO_TO: O__OP_NO_CONSENT",
+            "is_mechanical": true,
+            "python_expression": "o__consent == 'no'",
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "O__OP_NO_CONSENT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
           }
         ]
       },
@@ -965,7 +1139,7 @@
         ],
         "fallback": [
           {
-            "target": "O__OP_POLICY",
+            "target": "O__OP_ASK_CONSENT",
             "condition_text": null,
             "is_mechanical": true,
             "python_expression": null,
@@ -1009,7 +1183,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Un momento, por favor."
+          "Perfecto, gracias. Te voy a hacer unas preguntas cortas; algunas pueden ser sobre tu salud y eres libre de responderlas o no. Si prefieres hablar con una persona, solo dímelo. Un momento, por favor."
         ],
         "say_verbatim": true,
         "execute": null,
@@ -6883,6 +7057,41 @@
   "global_router": {
     "handlers": [
       {
+        "node_id": "HNDLR_HUMAN",
+        "node_type": "message",
+        "goal": [],
+        "do": [],
+        "trigger": [
+          "quiero hablar con una persona",
+          "pásame con un asesor",
+          "quiero hablar con alguien del equipo",
+          "comuníqueme con una persona real",
+          "prefiero hablar con una persona y no con un robot",
+          "the contact asks to speak with a person, an advisor or someone from the team instead of the virtual assistant (never a question about the program, the appointment or the process, and never a yes or a no to what the agent just asked, including refusing the data authorization with 'no autorizo' or 'no acepto', which is a plain no and not a request for a person)"
+        ],
+        "disabled_in": [
+          "O__OP_ASK_CONSENT"
+        ],
+        "say": [
+          "Claro, voy a avisar al equipo de <COMPANY> para que una persona te contacte. Gracias por tu tiempo."
+        ],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "CALL_TAG_HUMAN",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
         "node_id": "HNDLR_WRONG_NUMBER",
         "node_type": "message",
         "goal": [],
@@ -6893,9 +7102,11 @@
           "aquí no vive",
           "no conozco a esa persona",
           "este no es su número",
-          "the contact says this is the wrong number or that they are not that person (never when they answer a question, ask something or say they want to schedule)"
+          "the contact says this is the wrong number or that they are not that person (never when they answer a question, such as refusing the data authorization with 'no autorizo' or 'no acepto', nor when they ask something or say they want to schedule)"
         ],
-        "disabled_in": [],
+        "disabled_in": [
+          "O__OP_ASK_CONSENT"
+        ],
         "say": [
           "Entiendo, disculpa la molestia. Vamos a registrar que este número no corresponde."
         ],
@@ -6927,7 +7138,9 @@
           "ella no está",
           "yo le paso el mensaje"
         ],
-        "disabled_in": [],
+        "disabled_in": [
+          "O__OP_ASK_CONSENT"
+        ],
         "say": [
           "Gracias. Por privacidad, necesito hablar directamente con la persona titular para un tema personal."
         ],
@@ -6960,7 +7173,9 @@
           "ahora no es buen momento, llámeme más tarde",
           "the contact says they can NOT talk right now or asks to be called later (never a yes, an affirmative answer or an agreement to talk, such as 'sí puedo hablar', 'sí, claro' or 'adelante')"
         ],
-        "disabled_in": [],
+        "disabled_in": [
+          "O__OP_ASK_CONSENT"
+        ],
         "say": [
           "Claro, sin problema. Si te queda mejor otro momento, puedes escribirnos al WhatsApp <WHATSAPP>."
         ],
@@ -6972,39 +7187,6 @@
         "route": [
           {
             "target": "CALL_END",
-            "condition_text": null,
-            "is_mechanical": true,
-            "python_expression": null,
-            "reason": null
-          }
-        ],
-        "fallback": []
-      },
-      {
-        "node_id": "HNDLR_HUMAN",
-        "node_type": "message",
-        "goal": [],
-        "do": [],
-        "trigger": [
-          "quiero hablar con una persona",
-          "pásame con un asesor",
-          "quiero hablar con alguien del equipo",
-          "comuníqueme con una persona real",
-          "no quiero hablar con un robot",
-          "the contact asks to speak with a person, an advisor or someone from the team instead of the virtual assistant (never a question about the program, the appointment or the process, and never a yes or a no to what the agent just asked)"
-        ],
-        "disabled_in": [],
-        "say": [
-          "Claro, voy a avisar al equipo de <COMPANY> para que una persona te contacte. Gracias por tu tiempo."
-        ],
-        "say_verbatim": false,
-        "execute": null,
-        "store": [],
-        "capture": [],
-        "eval": "code",
-        "route": [
-          {
-            "target": "CALL_TAG_HUMAN",
             "condition_text": null,
             "is_mechanical": true,
             "python_expression": null,
@@ -7135,7 +7317,9 @@
         "trigger": [
           "the contact describes a medical emergency"
         ],
-        "disabled_in": [],
+        "disabled_in": [
+          "O__OP_ASK_CONSENT"
+        ],
         "say": [
           "Si es una emergencia, acude a urgencias. Termino la llamada."
         ],
@@ -8072,6 +8256,7 @@
     "APPT_MIN": "20",
     "APPT_ADDRESS": "carrera dieciséis número ochenta y ocho, ochenta y uno, edificio nueve mil dieciséis, consultorios seiscientos seis y seiscientos siete, localidad de Chapinero, cerca de la estación Virrey de TransMilenio, en Bogotá",
     "PREQUAL_MIN": "cinco",
+    "DATA_POLICY_VERSION": "PO-GJ-02 v002",
     "MAX_TRY": "3",
     "MAX_REPEAT": "3",
     "MAX_NOINPUT": "3",
@@ -8107,7 +8292,7 @@
   "judgment_policies": [
     "SAVE TOOLS (update_custom_field, add_tags, remove_tags): mandatory and silent. Every ACT node that uses one must call it in that same turn, before speaking and without waiting for a reply. Call only the tool a node names and only with the field it lists: memory slots, retry limits and any other internal variable are never saved with a tool.",
     "CONSENT GATE: the policy and the authorization are the first thing said after the greeting, and no other question is asked until she authorizes; if the authorization was skipped, ask it before any personal question.",
-    "FIELD LIST: update_custom_field accepts only these names: surrogate_interest, proposal_send_authorized, screening_status, screening_started_at, screening_completed_at, eligibility_result, not_eligibility_reason, surrogate_age, nationality, city_residence, city_raw, children_count, last_birth_date, birth_type, csections_count, abortions_history, preeclampsia_history, weight_kg, height_cm, bmi, uses_drugs, time_availability. add_tags and remove_tags accept only these tags: sofia - gestante interesada, sofia - gestante no interesada, sofia - paciente activa, sofia - preaprobada, sofia - pendiente agenda, sofia - cita agendada, sofia - rechazada, sofia - precalificacion finalizada, sofia - agente humano. Any other name, above all one with a double underscore, is a memory slot of the conversation, not a field: keep it in memory and never save it with a tool.",
+    "FIELD LIST: update_custom_field accepts only these names: data_policy_consent, data_policy_consent_timestamp, data_policy_version, surrogate_interest, proposal_send_authorized, screening_status, screening_started_at, screening_completed_at, eligibility_result, not_eligibility_reason, surrogate_age, nationality, city_residence, city_raw, children_count, last_birth_date, birth_type, csections_count, abortions_history, preeclampsia_history, weight_kg, height_cm, bmi, uses_drugs, time_availability. add_tags and remove_tags accept only these tags: sofia - gestante interesada, sofia - gestante no interesada, sofia - paciente activa, sofia - preaprobada, sofia - pendiente agenda, sofia - cita agendada, sofia - rechazada, sofia - precalificacion finalizada, sofia - agente humano. Any other name, above all one with a double underscore, is a memory slot of the conversation, not a field: keep it in memory and never save it with a tool.",
     "END OF THE CALL: after the farewell message, end the call at once; never ask whether she needs anything else.",
     "ATTEMPTS: there are no counters to keep. The limit for a question is <MAX_TRY> asks in a row (the first ask plus two more): count them from the conversation, never say the count, and start again as soon as she gives a valid answer. Repeat requests (<MAX_REPEAT>) and silences (<MAX_NOINPUT>) are counted in a row the same way, so a few isolated ones during the call never end it.",
     "KNOWLEDGE BASE ANSWERS: an open question about the company, the program or the process is answered only with the text kb_answer returns. Never answer it from your own knowledge. You never decide eligibility: only the classification tool does."
