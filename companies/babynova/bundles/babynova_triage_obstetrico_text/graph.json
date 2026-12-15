@@ -1472,6 +1472,43 @@
         "fallback": []
       },
       {
+        "node_id": "HUMAN_TAG",
+        "node_type": "action",
+        "goal": [
+          "The contact asked to speak with a person: add the tag sofia - agente humano. Silent: say nothing about it."
+        ],
+        "do": [
+          "tags = ['sofia - agente humano']",
+          "contact_id = [contact.contact_id]"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "add_tags",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "HUMAN_END",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "HUMAN_END",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
         "node_id": "TRIAGE_END",
         "node_type": "terminal",
         "goal": [
@@ -1502,6 +1539,24 @@
           "Entiendo. No podemos continuar con el triage sin su autorización. Gracias por contactarnos, ¡que tenga un buen día!"
         ],
         "say_verbatim": true,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [],
+        "fallback": []
+      },
+      {
+        "node_id": "HUMAN_END",
+        "node_type": "terminal",
+        "goal": [
+          "Close the conversation after the contact asked for a person: the handler already said goodbye and the tag was added."
+        ],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
         "execute": null,
         "store": [],
         "capture": [],
@@ -1710,6 +1765,39 @@
         "fallback": []
       },
       {
+        "node_id": "HNDLR_HUMAN",
+        "node_type": "message",
+        "goal": [],
+        "do": [],
+        "trigger": [
+          "quiero hablar con una persona",
+          "pásame con un asesor",
+          "prefiero hablar con alguien del equipo",
+          "no quiero hablar con un robot",
+          "comuníquenme con una persona real",
+          "the contact asks to speak with a person, an advisor or someone from the team instead of the virtual assistant (never a question about the triage, the appointment or the process, and never a plain yes or no to what the agent just asked)"
+        ],
+        "disabled_in": [],
+        "say": [
+          "Claro, voy a avisar al equipo de BabyNova para que una persona se comunique contigo. Gracias por tu tiempo."
+        ],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "HUMAN_TAG",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
         "node_id": "HNDLR_REPEAT",
         "node_type": "message",
         "goal": [],
@@ -1902,6 +1990,70 @@
         "MANDATORY EXECUTION: on entering TRIAGE_PRIORITY_APPOINTMENT.",
         "ARGUMENTS: tipo_cita = [priority_appointment_type].",
         "SOURCE OF TRUTH: use priority_appointment_success as the only verdict."
+      ]
+    },
+    {
+      "name": "add_tags",
+      "description": "Agrega una o varias etiquetas (tags) a un contacto de GoHighLevel.",
+      "inputs": [
+        {
+          "name": "tags",
+          "required": true,
+          "description": "Etiquetas a agregar. Una lista de nombres. Ejemplo: ['calificada', 'cita_agendada'].",
+          "type_expr": "list[str]",
+          "examples": []
+        },
+        {
+          "name": "contact_id",
+          "required": true,
+          "description": "ID del contacto en GHL (disponible en context.contact_id).",
+          "type_expr": "str",
+          "examples": []
+        },
+        {
+          "name": "location_id",
+          "required": false,
+          "description": "ID de la ubicación (subcuenta) del contacto en GHL (disponible en context.location_id). Elige el token de la subcuenta.",
+          "type_expr": "str",
+          "examples": []
+        }
+      ],
+      "outputs": [
+        {
+          "name": "success",
+          "required": true,
+          "description": "Indica si GHL aceptó la operación.",
+          "type_expr": "bool",
+          "examples": []
+        },
+        {
+          "name": "tags",
+          "required": false,
+          "description": "Todas las etiquetas que tiene el contacto después de la operación.",
+          "type_expr": "list[str]",
+          "examples": []
+        },
+        {
+          "name": "tags_added",
+          "required": false,
+          "description": "Las etiquetas que se agregaron en esta llamada (vacía si el contacto ya las tenía todas).",
+          "type_expr": "list[str]",
+          "examples": []
+        },
+        {
+          "name": "errors",
+          "required": false,
+          "description": "Mensaje de error si la operación falló.",
+          "type_expr": "str",
+          "examples": []
+        }
+      ],
+      "notes": [
+        "MANDATORY EXECUTION: ejecútala cuando el flujo pida marcar al contacto con una etiqueta (por ejemplo al calificar, al agendar o al cerrar la conversación). Solo agrega etiquetas; nunca quita ninguna.",
+        "ARGUMENTS: tags (lista de nombres de etiqueta, tal como los define el flujo), contact_id y location_id (disponibles en el contexto del contacto).",
+        "BEHAVIOUR: GHL pasa las etiquetas a minúsculas, crea las que la subcuenta aún no tiene e ignora las que el contacto ya tiene, así que repetir la llamada es seguro.",
+        "SOURCE OF TRUTH: usa success para confirmar que GHL aceptó el cambio; tags_added dice cuáles se agregaron realmente (vacía si el contacto ya las tenía todas).",
+        "SILENT ACTION: nunca le digas a la persona que le estás agregando etiquetas."
       ]
     }
   ],
