@@ -29,15 +29,15 @@ def test_the_conversation_starts_from_the_template_answer_without_greeting_or_co
     assert _targets(nodes["O__OP_TO_ID"]) == {"I__ID_START"}
     first = nodes["I__ID_READ_FIRST"]
     assert first["eval"] == "llm"
-    assert {"I__ID_SET_CC", "I__ID_SET_PPT", "I__ID_SET_OTHER", "I__ID_ASK_DOC_TYPE"} == _targets(first)
+    assert {"I__ID_SET_CC", "I__ID_SET_OTHER", "I__ID_ASK_DOC_TYPE"} == _targets(first)
 
 
 @pytest.mark.parametrize(
     ("node_id", "value"),
-    [("I__ID_SET_CC", "cedula_ciudadania"), ("I__ID_SET_PPT", "ppt"), ("I__ID_SET_OTHER", "other")],
+    [("I__ID_SET_CC", "cedula_ciudadania"), ("I__ID_SET_OTHER", "other")],
 )
 def test_the_button_chosen_is_saved_as_the_document_type(nodes, node_id, value):
-    """The three buttons map to the three values of the document_type field, which is then saved in GHL."""
+    """The two buttons (cedula de ciudadania, otro) map to the two values of the document_type field, which is then saved in GHL."""
     assert f"[i__doc_type] = '{value}'" in " ".join(nodes[node_id]["store"])
     assert _targets(nodes[node_id]) == {"I__ID_SYNC_DOC_TYPE"}
     sync = nodes["I__ID_SYNC_DOC_TYPE"]
@@ -112,7 +112,7 @@ def test_the_agent_says_the_appointment_was_cancelled_only_when_it_was(nodes):
     assert "cancelled" not in " ".join(nodes["I__ID_MSG_DOC_REVIEW"]["say"]).lower()
     assert "cancelled" not in " ".join(nodes["I__ID_MSG_EPS_REVIEW"]["say"]).lower()
     assert "your appointment has been cancelled" in " ".join(nodes["I__ID_MSG_EPS_CANCELLED"]["say"]).lower()
-    assert "only accept the cédula de ciudadanía and the PPT" in " ".join(nodes["I__ID_MSG_DOC_CANCELLED"]["say"])
+    assert "only accept the cédula de ciudadanía as a valid document" in " ".join(nodes["I__ID_MSG_DOC_CANCELLED"]["say"])
 
 
 def test_the_rejection_is_saved_in_the_eligibility_fields(nodes):

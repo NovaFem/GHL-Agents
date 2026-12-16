@@ -243,7 +243,7 @@
         "node_id": "I__ID_READ_FIRST",
         "node_type": "decision",
         "goal": [
-          "Her first message is the answer to the template the platform sent (it asked for the document type with three buttons: Cédula de ciudadanía, PPT, Otro). Read which one she chose; do not greet and do not repeat the question."
+          "Her first message is the answer to the template the platform sent (it asked for the document type with two buttons: Cédula de ciudadanía, Otro). Read which one she chose; do not greet and do not repeat the question."
         ],
         "do": [],
         "trigger": [],
@@ -263,15 +263,8 @@
             "reason": "not a parseable expression: invalid syntax (<unknown>, line 1)"
           },
           {
-            "target": "I__ID_SET_PPT",
-            "condition_text": "IF her message chooses the PPT (permiso por protección temporal) -> GO_TO: I__ID_SET_PPT",
-            "is_mechanical": false,
-            "python_expression": null,
-            "reason": "not a parseable expression: invalid syntax (<unknown>, line 1)"
-          },
-          {
             "target": "I__ID_SET_OTHER",
-            "condition_text": "IF her message chooses 'Otro' or names any other document (passport, cédula de extranjería, tarjeta de identidad, registro civil...) -> GO_TO: I__ID_SET_OTHER",
+            "condition_text": "IF her message chooses 'Otro' or names any other document (PPT, passport, cédula de extranjería, tarjeta de identidad, registro civil...) -> GO_TO: I__ID_SET_OTHER",
             "is_mechanical": false,
             "python_expression": null,
             "reason": "not a parseable expression: invalid syntax (<unknown>, line 1)"
@@ -299,32 +292,6 @@
         "execute": null,
         "store": [
           "[i__doc_type] = 'cedula_ciudadania'"
-        ],
-        "capture": [],
-        "eval": "code",
-        "route": [
-          {
-            "target": "I__ID_SYNC_DOC_TYPE",
-            "condition_text": null,
-            "is_mechanical": true,
-            "python_expression": null,
-            "reason": null
-          }
-        ],
-        "fallback": []
-      },
-      {
-        "node_id": "I__ID_SET_PPT",
-        "node_type": "registration",
-        "goal": [],
-        "do": [],
-        "trigger": [],
-        "disabled_in": [],
-        "say": [],
-        "say_verbatim": false,
-        "execute": null,
-        "store": [
-          "[i__doc_type] = 'ppt'"
         ],
         "capture": [],
         "eval": "code",
@@ -369,14 +336,14 @@
         "node_id": "I__ID_ASK_DOC_TYPE",
         "node_type": "question",
         "goal": [
-          "Only when her first message did not say which document she has: ask which identity document she has, cédula de ciudadanía, permiso por protección temporal (PPT) or another document.",
-          "Map the answer to exactly one of: cedula_ciudadania, ppt, other. A bare 'cédula' or 'CC' is cedula_ciudadania. A passport, a cédula de extranjería or any other document is other."
+          "Only when her first message did not say which document she has: ask which identity document she has, cédula de ciudadanía or another document.",
+          "Map the answer to exactly one of: cedula_ciudadania, other. A bare 'cédula' or 'CC' is cedula_ciudadania. A PPT, a passport, a cédula de extranjería or any other document is other."
         ],
         "do": [],
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Which identity document do you have: a cédula de ciudadanía, a permiso por protección temporal (PPT), or another document?"
+          "Which identity document do you have: a cédula de ciudadanía or another document?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -384,7 +351,7 @@
         "capture": [
           [
             "i__doc_type",
-            "Literal[cedula_ciudadania, ppt, other]"
+            "Literal[cedula_ciudadania, other]"
           ]
         ],
         "eval": "code",
@@ -485,7 +452,7 @@
         "node_id": "I__ID_DEC_DOC_TYPE_VALID",
         "node_type": "decision",
         "goal": [
-          "Only the cédula de ciudadanía and the PPT are accepted; any other document means the appointment is cancelled."
+          "Only the cédula de ciudadanía is accepted; any other document means the appointment is cancelled."
         ],
         "do": [],
         "trigger": [],
@@ -526,7 +493,7 @@
         "say_verbatim": false,
         "execute": null,
         "store": [
-          "[i__doc_label] = 'citizenship ID (cédula de ciudadanía)' when [i__doc_type] is cedula_ciudadania, 'PPT (permiso por protección temporal)' when it is ppt"
+          "[i__doc_label] = 'citizenship ID (cédula de ciudadanía)' when [i__doc_type] is cedula_ciudadania"
         ],
         "capture": [],
         "eval": "code",
@@ -815,7 +782,7 @@
         ],
         "do": [
           "TOOL CALL: call check_adres with the identity document.",
-          "document_type = 'CC' when [i__doc_type] is cedula_ciudadania, 'PPT' when it is ppt",
+          "document_type = 'CC' when [i__doc_type] is cedula_ciudadania",
           "document_number = [i__doc_number]"
         ],
         "trigger": [],
@@ -1868,13 +1835,13 @@
         "node_id": "I__ID_MSG_DOC_CANCELLED",
         "node_type": "message",
         "goal": [
-          "The document is not a cédula de ciudadanía or a PPT: say that for now only those two are valid documents to confirm the appointment, and that her appointment is cancelled."
+          "The document is not a cédula de ciudadanía: say that for now only the cédula de ciudadanía is a valid document to confirm the appointment, and that her appointment is cancelled."
         ],
         "do": [],
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "For now we only accept the cédula de ciudadanía and the PPT as valid documents to confirm your appointment, so your appointment has been cancelled."
+          "For now we only accept the cédula de ciudadanía as a valid document to confirm your appointment, so your appointment has been cancelled."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1896,13 +1863,13 @@
         "node_id": "I__ID_MSG_DOC_REVIEW",
         "node_type": "message",
         "goal": [
-          "The document is not a cédula de ciudadanía or a PPT and the appointment could not be cancelled here: say that for now only those two are valid documents to confirm the appointment and that the team will review her appointment. Never say it was cancelled."
+          "The document is not a cédula de ciudadanía and the appointment could not be cancelled here: say that for now only the cédula de ciudadanía is a valid document to confirm the appointment and that the team will review her appointment. Never say it was cancelled."
         ],
         "do": [],
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "For now we only accept the cédula de ciudadanía and the PPT as valid documents to confirm your appointment. The team will review your appointment."
+          "For now we only accept the cédula de ciudadanía as a valid document to confirm your appointment. The team will review your appointment."
         ],
         "say_verbatim": false,
         "execute": null,

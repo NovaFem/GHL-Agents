@@ -12,7 +12,7 @@ Cambios respecto a la version 1:
   - Mas de 2 cesareas -> 'Rejected (C-Sections)'.
   - Los abortos solo se registran; la preeclampsia descarta.
   - La documentacion se evalua por tipo de documento: solo cedula de
-    ciudadania o PPT.
+    ciudadania (el PPT ya no se acepta).
   - Nueva regla de disponibilidad de tiempo para asistir a las consultas.
 """
 
@@ -57,7 +57,7 @@ MIN_MONTHS_AFTER_NATURAL_BIRTH = 12
 
 _C_SECTION_VALUES = {"CSECTION", "C_SECTION", "CESAREA", "C-SECTION", "C SECTION", "CESAREAN", "CESARIA"}
 _NATURAL_VALUES = {"NATURAL", "PARTO NATURAL", "VAGINAL", "NORMAL"}
-_ALLOWED_DOCUMENTS = {"CEDULA_CIUDADANIA", "PPT"}
+_ALLOWED_DOCUMENTS = {"CEDULA_CIUDADANIA"}
 
 # Value of GHL's `not_eligibility_reason` when there is no reason. Not "none": the runtime drops that word as an empty value.
 NO_REASON = "no_reason"
@@ -222,7 +222,7 @@ def classify_surrogate_detailed(data: dict[str, Any], today: date | None = None)
     if parse_boolean(data.get("voice")) is True:
         return "Pre-approved", None
 
-    # 11. Documento: solo cedula de ciudadania o PPT
+    # 11. Documento: solo cedula de ciudadania
     if not is_present(data.get("document_type")):
         return "Inconclusive", "document_type"
     document = normalize(data.get("document_type")).replace(" ", "_")

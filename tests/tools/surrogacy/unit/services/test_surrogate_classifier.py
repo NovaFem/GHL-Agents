@@ -173,14 +173,14 @@ def test_bmi_out_of_range_is_rejected(valid, bmi):
     assert classify(valid) == "Rejected (BMI)"
 
 
-@pytest.mark.parametrize("document", ["cedula_ciudadania", "ppt", "PPT", "Cedula Ciudadania"])
-def test_cc_and_ppt_are_accepted(valid, document):
-    """A cedula or a PPT is accepted."""
+@pytest.mark.parametrize("document", ["cedula_ciudadania", "Cedula Ciudadania"])
+def test_only_the_cedula_is_accepted(valid, document):
+    """Only the cedula de ciudadania is accepted."""
     valid["document_type"] = document
     assert classify(valid) == "Approved"
 
 
-@pytest.mark.parametrize("document", ["other", "pasaporte", "cedula_extranjeria"])
+@pytest.mark.parametrize("document", ["other", "pasaporte", "cedula_extranjeria", "ppt", "PPT"])
 def test_other_documents_are_rejected(valid, document):
     """Other documents are rejected."""
     valid["document_type"] = document

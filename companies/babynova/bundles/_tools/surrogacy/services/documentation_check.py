@@ -4,8 +4,9 @@ Module.
     Reglas de negocio puras de validación de documentación por nacionalidad. No
     sabe nada de HTTP. Port 1:1 del código JS del nodo "Check Documentation Logic"
     del flujo de GHL "check_documentation", con modificaciones explícitas del
-    owner: el PPT (Permiso de Protección Temporal) también aprueba a un
-    extranjero, no solo la Cédula de Ciudadanía (2026-08-26); document_type
+    owner: el PPT (Permiso de Protección Temporal) aprobó a un extranjero
+    (2026-08-26) y se retiró después: hoy solo la Cédula de Ciudadanía
+    aprueba a un extranjero; document_type
     ahora acepta más de un documento por candidato -- string separado por comas
     o lista -- aprobando si CUALQUIERA de ellos es un tipo válido (2026-08-27);
     y las llaves de salida y el texto de "reason" están en inglés, salvo
@@ -46,12 +47,11 @@ _DOCUMENT_ALIASES = {
 
 # Documentos que hacen apta a una nacionalidad extranjera. Ampliado a pedido
 # del owner (2026-08-26): en el JS original solo cedula_ciudadania aprobaba;
-# ahora ppt también aprueba.
-_APPROVED_FOREIGN_DOCUMENTS = {"cedula_ciudadania", "ppt"}
+# ahora ppt también aprueba. Revertido: solo la cedula de ciudadania aprueba a una extranjera.
+_APPROVED_FOREIGN_DOCUMENTS = {"cedula_ciudadania"}
 
 _APPROVED_REASONS = {
     "cedula_ciudadania": "Foreigner with Colombian Cedula de Ciudadania",
-    "ppt": "Foreigner with Permiso de Proteccion Temporal (PPT)",
 }
 
 
@@ -125,5 +125,5 @@ def check_documentation(
         }
 
     received_documents = ", ".join(f"'{d}'" for d in document_types)
-    reason = f"Document not allowed ({received_documents}). Cedula de Ciudadania or PPT is required for non-Colombians."
+    reason = f"Document not allowed ({received_documents}). Cedula de Ciudadania is required for non-Colombians."
     return {"approved": False, "normalized_documents": normalized_documents, "reason": reason}

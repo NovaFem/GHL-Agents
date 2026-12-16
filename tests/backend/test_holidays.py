@@ -7,11 +7,11 @@ from agent_backend.opening_hours import as_windows
 
 
 def test_the_holidays_of_2026_and_2027_are_loaded():
-    """18 holidays a year, all inside their year; Christmas and the Immaculate Conception are among them."""
-    for year in ("2026", "2027"):
+    """18 holidays in 2026 and 19 in 2027 (the company confirmed 12 July), all inside their year."""
+    for year, expected in (("2026", 18), ("2027", 19)):
         mine = [d for d in COLOMBIA_HOLIDAYS if d.startswith(year)]
-        assert len(mine) == 18, year
-    assert len(COLOMBIA_HOLIDAYS) == 36 and all(d[:4] in ("2026", "2027") for d in COLOMBIA_HOLIDAYS)
+        assert len(mine) == expected, year
+    assert len(COLOMBIA_HOLIDAYS) == 37 and all(d[:4] in ("2026", "2027") for d in COLOMBIA_HOLIDAYS)
     assert is_holiday(2026, 12, 8) and is_holiday(2026, 12, 25) and not is_holiday(2026, 12, 9)
     assert is_holiday(2027, 12, 8) and is_holiday(2027, 3, 26) and not is_holiday(2027, 3, 29)
 
@@ -67,3 +67,11 @@ def test_family_aims_also_closes_on_christmas_eve_and_new_years_eve():
         for day in ((12, 24), (12, 25), (12, 31)):
             assert is_holiday(year, *day, extra=extra)
     assert not is_holiday(2026, 12, 24)  # the shared list stays untouched: BabyNova keeps working that day
+
+
+def test_july_12_2027_is_a_holiday():
+    """12 July 2027 is a holiday confirmed by the company, next to San Pedro y San Pablo on the 5th."""
+    from agent_backend.holidays import is_holiday
+
+    assert is_holiday(2027, 7, 12)
+    assert is_holiday(2027, 7, 5)

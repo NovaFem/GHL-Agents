@@ -1801,7 +1801,7 @@
         "say_verbatim": false,
         "execute": null,
         "store": [
-          "[q__doc_type] = NULL when [q__doc_type_raw] is NULL, empty or an unresolved placeholder (a text with curly braces or the words contact.document_type); never assume a document type; otherwise [q__doc_type_raw] normalized to exactly one of: cedula_ciudadania (CC, cédula, cédula de ciudadanía), ppt (PPT, permiso por protección temporal) or other (any other document, such as a passport or a cédula de extranjería)",
+          "[q__doc_type] = NULL when [q__doc_type_raw] is NULL, empty or an unresolved placeholder (a text with curly braces or the words contact.document_type); never assume a document type; otherwise [q__doc_type_raw] normalized to exactly one of: cedula_ciudadania (CC, cédula, cédula de ciudadanía) or other (any other document, such as a PPT, a passport or a cédula de extranjería)",
           "[q__doc_number] = NULL when it is empty or an unresolved placeholder (a text with curly braces or the words contact.document_number); otherwise leave it as it is"
         ],
         "capture": [],
@@ -1830,7 +1830,7 @@
         "say_verbatim": false,
         "execute": null,
         "store": [
-          "[q__doc_type] = the document_type field of [custom_fields] when [q__doc_type] is still NULL and that field is cedula_ciudadania, ppt or other",
+          "[q__doc_type] = the document_type field of [custom_fields] when [q__doc_type] is still NULL and that field is cedula_ciudadania or other (a stored ppt counts as other)",
           "[q__doc_number] = the document_number field of [custom_fields] when [q__doc_number] is still NULL and that field has a value",
           "[q__surrogate_age] = the surrogate_age field of [custom_fields] as a number; NULL when the field is absent or empty (never 0 or a guess)",
           "[q__nationality] = the nationality field of [custom_fields] (an ISO 3166-1 alpha-3 code); NULL when it is UNKNOWN, absent or empty (never a guess)",
@@ -1872,14 +1872,14 @@
         "node_id": "Q__SQ_ASK_DOC_TYPE",
         "node_type": "question",
         "goal": [
-          "Ask which identity document the candidate has: cédula de ciudadanía, permiso por protección temporal (PPT) or another document.",
-          "Map the answer to exactly one of: cedula_ciudadania, ppt, other. A bare 'cédula' or 'CC' is cedula_ciudadania. A passport, a cédula de extranjería or any other document is other."
+          "Ask which identity document the candidate has: cédula de ciudadanía or another document.",
+          "Map the answer to exactly one of: cedula_ciudadania, other. A bare 'cédula' or 'CC' is cedula_ciudadania. A PPT, a passport, a cédula de extranjería or any other document is other."
         ],
         "do": [],
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Do you have a cédula de ciudadanía, a permiso por protección temporal (PPT), or another document?"
+          "Do you have a cédula de ciudadanía or another document?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1887,7 +1887,7 @@
         "capture": [
           [
             "q__doc_type",
-            "Literal[cedula_ciudadania, ppt, other]"
+            "Literal[cedula_ciudadania, other]"
           ]
         ],
         "eval": "code",
@@ -2013,7 +2013,7 @@
         "say_verbatim": false,
         "execute": null,
         "store": [
-          "[q__doc_label] = 'citizenship ID (cédula de ciudadanía)' when [q__doc_type] is cedula_ciudadania, 'PPT (permiso por protección temporal)' when it is ppt"
+          "[q__doc_label] = 'citizenship ID (cédula de ciudadanía)' when [q__doc_type] is cedula_ciudadania"
         ],
         "capture": [],
         "eval": "code",
@@ -2143,7 +2143,7 @@
         ],
         "do": [
           "TOOL CALL: call check_adres with the identity document.",
-          "document_type = 'CC' when [q__doc_type] is cedula_ciudadania, 'PPT' when it is ppt",
+          "document_type = 'CC' when [q__doc_type] is cedula_ciudadania",
           "document_number = [q__doc_number]"
         ],
         "trigger": [],
