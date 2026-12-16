@@ -58,12 +58,12 @@ def test_foreigner_cedula_approved(document_type):
     "document_type",
     ["ppt", "PPT", "permiso de proteccion temporal", "permiso proteccion temporal"],
 )
-def test_foreigner_with_ppt_is_approved(document_type):
-    """ModificaciÃ³n del owner (2026-08-26): el PPT tambiÃ©n aprueba a un extranjero."""
+def test_foreigner_with_ppt_is_rejected(document_type):
+    """The PPT no longer approves a foreigner: only the cedula de ciudadania does."""
     result = check_documentation("VEN", document_type)
-    assert result["approved"] is True
+    assert result["approved"] is False
     assert result["normalized_documents"] == ["ppt"]
-    assert result["reason"] == "Foreigner with Permiso de Proteccion Temporal (PPT)"
+    assert "Cedula de Ciudadania is required" in result["reason"]
 
 
 @pytest.mark.parametrize(
@@ -103,10 +103,10 @@ def test_foreigner_unknown_document_rejected():
 
 def test_comma_string_any_valid_approves():
     """A comma-separated string approves if any document is valid."""
-    result = check_documentation("VEN", "cedula_extranjeria,ppt")
+    result = check_documentation("VEN", "cedula_extranjeria,cedula_ciudadania")
     assert result["approved"] is True
-    assert result["normalized_documents"] == ["cedula_extranjeria", "ppt"]
-    assert result["reason"] == "Foreigner with Permiso de Proteccion Temporal (PPT)"
+    assert result["normalized_documents"] == ["cedula_extranjeria", "cedula_ciudadania"]
+    assert result["reason"] == "Foreigner with Colombian Cedula de Ciudadania"
 
 
 def test_list_any_valid_approves():
@@ -121,7 +121,7 @@ def test_first_approved_match_wins():
     """When several documents qualify, the first approved one is used."""
     result = check_documentation("VEN", "ppt,cedula_ciudadania")
     assert result["approved"] is True
-    assert result["reason"] == "Foreigner with Permiso de Proteccion Temporal (PPT)"
+    assert result["reason"] == "Foreigner with Colombian Cedula de Ciudadania"
 
 
 def test_none_valid_rejects():
@@ -136,16 +136,16 @@ def test_none_valid_rejects():
 
 def test_mixed_known_and_unknown():
     """A mix of known and unknown documents approves if one is valid."""
-    result = check_documentation("VEN", "algo-raro,ppt")
+    result = check_documentation("VEN", "algo-raro,cedula_ciudadania")
     assert result["approved"] is True
-    assert result["normalized_documents"] == ["desconocido", "ppt"]
+    assert result["normalized_documents"] == ["desconocido", "cedula_ciudadania"]
 
 
 def test_documents_trimmed():
     """Whitespace around each document is trimmed."""
     result = check_documentation("VEN", " ppt , pasaporte ")
     assert result["normalized_documents"] == ["ppt", "pasaporte"]
-    assert result["approved"] is True
+    assert result["approved"] is False
 
 
 def test_empty_items_dropped():
@@ -164,9 +164,9 @@ def test_otro_alone_is_rejected():
 
 def test_otro_with_valid_document_approves():
     """ "Otro" next to a valid document still approves."""
-    result = check_documentation("VEN", "otro,ppt")
+    result = check_documentation("VEN", "otro,cedula_ciudadania")
     assert result["approved"] is True
-    assert result["normalized_documents"] == ["otro", "ppt"]
+    assert result["normalized_documents"] == ["otro", "cedula_ciudadania"]
 
 
 @pytest.mark.parametrize(

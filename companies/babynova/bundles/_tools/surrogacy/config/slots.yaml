@@ -1,6 +1,8 @@
 # Closing days of this company besides the holidays of Colombia, which agent_backend.holidays already knows
 # (list them as "YYYY-MM-DD").
-holidays: []
+holidays:
+  - "2026-12-24"
+  - "2026-12-31"
 
 windows:
   # Appointments are 20 minutes; the last start of a window is its end minus 20 minutes.

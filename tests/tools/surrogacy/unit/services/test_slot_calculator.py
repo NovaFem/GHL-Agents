@@ -111,3 +111,13 @@ def test_get_day_windows_of_a_single_window_day():
     assert get_day_windows(1, 10) == [get_day_window_hours(1, 10)]
 
 
+
+
+def test_babynova_closing_days_of_december_2026_are_not_offered():
+    """24 and 31 December 2026 are closing days of the company (slots.yaml), besides the national holidays."""
+    from surrogacy.services import slot_calculator as sc
+
+    assert sc.is_holiday(2026, 12, 24)
+    assert sc.is_holiday(2026, 12, 31)
+    assert sc.is_holiday(2026, 12, 25)
+    assert not sc.is_holiday(2026, 12, 23)

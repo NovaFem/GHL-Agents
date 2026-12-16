@@ -18,15 +18,15 @@ def test_docs_colombian_approved():
     assert body["errors"] is None
 
 
-def test_docs_foreigner_ppt_approved():
-    """A foreigner with a PPT is approved."""
+def test_docs_foreigner_ppt_rejected():
+    """A foreigner with a PPT is no longer approved."""
     response = client.post(
         "/api/v1/check-documentation-sur",
         json={"nationality": "VEN", "document_type": "ppt"},
     )
     body = response.json()
     assert body["success"] is True
-    assert body["approved"] is True
+    assert body["approved"] is False
     assert body["normalized_documents"] == ["ppt"]
 
 
@@ -46,12 +46,12 @@ def test_docs_comma_separated_approved():
     """Documents given as a comma-separated string are accepted."""
     response = client.post(
         "/api/v1/check-documentation-sur",
-        json={"nationality": "VEN", "document_type": "cedula_extranjeria, ppt"},
+        json={"nationality": "VEN", "document_type": "cedula_extranjeria, cedula_ciudadania"},
     )
     body = response.json()
     assert body["success"] is True
     assert body["approved"] is True
-    assert body["normalized_documents"] == ["cedula_extranjeria", "ppt"]
+    assert body["normalized_documents"] == ["cedula_extranjeria", "cedula_ciudadania"]
 
 
 def test_docs_list_approved():
