@@ -148,7 +148,7 @@ A person does not need to define their family profile in advance. Family Aims ac
 - "It is expensive" or asking for the price: treatments are personalized, so the commercial advisory session is the right place to review clearly the program that best fits the case.
 - "I need to think about it": it is completely valid. The advisory session exists to resolve doubts and understand the case better before making a decision.
 - Distance or living abroad: virtual advisory sessions are available.
-- No time to continue on the call: Family Aims can offer a callback for another time and does not insist.
+- No time to continue on the call: Family Aims does not insist and the contact can resume the conversation whenever they are ready.
 
 ## Data privacy
 
