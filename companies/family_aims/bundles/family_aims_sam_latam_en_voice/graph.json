@@ -1301,7 +1301,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "At <COMPANY_NAME>, we offer two main services: surrogacy and in vitro fertilization."
+          "At <COMPANY_NAME>, we offer three main services: surrogacy, in vitro fertilization and fertility preservation."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1323,13 +1323,13 @@
         "node_id": "SS__SS_ASK",
         "node_type": "question",
         "goal": [
-          "Read in vitro fertilization, fecundación in vitro, FIV, IVF or fertilização in vitro as 'ivf'; surrogacy, subrogación, surrogación, gestación subrogada or gestação de substituição as 'surrogacy'."
+          "Read in vitro fertilization, fecundación in vitro, FIV, IVF or fertilização in vitro as 'ivf'; surrogacy, subrogación, surrogación, gestación subrogada or gestação de substituição as 'surrogacy'; fertility preservation, freezing eggs, embryos or sperm, preservación de la fertilidad, congelación de óvulos, embriones o esperma, preservação da fertilidade or congelamento de óvulos as 'preservation'."
         ],
         "do": [],
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Which service would you like information about: surrogacy or in vitro fertilization?"
+          "Which service would you like information about: surrogacy, in vitro fertilization or fertility preservation?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1337,7 +1337,7 @@
         "capture": [
           [
             "ss__service_interest",
-            "Literal[ivf, surrogacy]"
+            "Literal[ivf, surrogacy, preservation]"
           ]
         ],
         "eval": "code",
@@ -1380,6 +1380,13 @@
             "condition_text": "IF [ss__service_interest] == 'surrogacy' -> GO_TO: SS__SS_TO_S",
             "is_mechanical": true,
             "python_expression": "ss__service_interest == 'surrogacy'",
+            "reason": null
+          },
+          {
+            "target": "SS__SS_TO_P",
+            "condition_text": "IF [ss__service_interest] == 'preservation' -> GO_TO: SS__SS_TO_P",
+            "is_mechanical": true,
+            "python_expression": "ss__service_interest == 'preservation'",
             "reason": null
           },
           {
@@ -1444,6 +1451,32 @@
         "route": [
           {
             "target": "I__I_S",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "SS__SS_TO_P",
+        "node_type": "subflow_change",
+        "goal": [],
+        "do": [
+          "Load the PRESERVATION subflow."
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "P__P_S",
             "condition_text": null,
             "is_mechanical": true,
             "python_expression": null,
@@ -2609,6 +2642,241 @@
         "fallback": []
       },
       {
+        "node_id": "P__P_S",
+        "node_type": "start",
+        "goal": [],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "P__P_INIT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "P__P_INIT",
+        "node_type": "registration",
+        "goal": [],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [
+          "[p__wants_schedule_retry_count] = 0",
+          "[svc] = 'preservation'",
+          "[appt_svc] = 'preservation'"
+        ],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "P__P_INTRO",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "P__P_INTRO",
+        "node_type": "message",
+        "goal": [],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [
+          "Fertility preservation lets you freeze your eggs, embryos or sperm to keep your options open for the future. We offer it in Colombia."
+        ],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "P__P_PITCH",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "P__P_PITCH",
+        "node_type": "message",
+        "goal": [],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [
+          "I recommend scheduling a personalized appointment with a specialist on our team. During that appointment, they can review your case, answer your questions, and explain the next steps."
+        ],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "P__P_ASK_APPT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "P__P_ASK_APPT",
+        "node_type": "question",
+        "goal": [],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [
+          "Would you like us to check availability to schedule it?"
+        ],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [
+          [
+            "p__wants_schedule",
+            "Literal[yes, no]"
+          ]
+        ],
+        "eval": "code",
+        "route": [
+          {
+            "target": "P__P_DEC_APPT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "P__P_DEC_APPT",
+        "node_type": "decision",
+        "goal": [],
+        "do": [
+          "[p__wants_schedule_retry_count] = [p__wants_schedule_retry_count] + 1"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "P__P_TO_SC",
+            "condition_text": "IF [p__wants_schedule] == 'yes' -> GO_TO: P__P_TO_SC",
+            "is_mechanical": true,
+            "python_expression": "p__wants_schedule == 'yes'",
+            "reason": null
+          },
+          {
+            "target": "P__P_TO_OB",
+            "condition_text": "IF [p__wants_schedule] == 'no' -> GO_TO: P__P_TO_OB",
+            "is_mechanical": true,
+            "python_expression": "p__wants_schedule == 'no'",
+            "reason": null
+          },
+          {
+            "target": "P__P_TO_OB",
+            "condition_text": "IF [p__wants_schedule_retry_count] >= <MAX_RETRY_ATTEMPTS> -> GO_TO: P__P_TO_OB",
+            "is_mechanical": true,
+            "python_expression": "p__wants_schedule_retry_count >= MAX_RETRY_ATTEMPTS",
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "P__P_TO_OB",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "node_id": "P__P_TO_SC",
+        "node_type": "subflow_change",
+        "goal": [],
+        "do": [
+          "Load the SCHEDULING subflow."
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "SC__SC_S",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "P__P_TO_OB",
+        "node_type": "subflow_change",
+        "goal": [],
+        "do": [
+          "Load the OBJECTIONS subflow."
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "OB__OB_S",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
         "node_id": "OB__OB_S",
         "node_type": "start",
         "goal": [],
@@ -3201,13 +3469,13 @@
         "node_id": "SC__SC_ASK_SVC",
         "node_type": "question",
         "goal": [
-          "IVF and the ROPA method are captured as 'ivf'."
+          "IVF and the ROPA method are captured as 'ivf'; fertility preservation (freezing eggs, embryos or sperm) as 'preservation'."
         ],
         "do": [],
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Which service would you like the consultation for: conventional fertility treatment (IVF or the ROPA method) or gestational surrogacy?"
+          "Which service would you like the consultation for: conventional fertility treatment (IVF or the ROPA method), gestational surrogacy or fertility preservation?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -3217,7 +3485,7 @@
         "capture": [
           [
             "appt_svc",
-            "Literal[ivf, surrogacy]"
+            "Literal[ivf, surrogacy, preservation]"
           ]
         ],
         "eval": "code",
@@ -5888,7 +6156,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "I can't confirm that from here. At <COMPANY_NAME> we focus on fertility treatments and surrogacy; if your question is about those, the human specialist can clarify it for you during the appointment."
+          "I can't confirm that from here. At <COMPANY_NAME> we focus on fertility treatments, fertility preservation and surrogacy; if your question is about those, the human specialist can clarify it for you during the appointment."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -6308,6 +6576,40 @@
         "route": [
           {
             "target": "I__I_S",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "H_KNOWN_PRESERVATION",
+        "node_type": "message",
+        "goal": [],
+        "do": [],
+        "trigger": [
+          "the person already says they want fertility preservation",
+          "I want fertility preservation",
+          "I want to freeze my eggs",
+          "I want to freeze my embryos",
+          "I want to freeze my sperm",
+          "I am looking for fertility preservation",
+          "I already know I want fertility preservation"
+        ],
+        "disabled_in": [],
+        "say": [
+          "Perfect, let us go directly to that path."
+        ],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "P__P_S",
             "condition_text": null,
             "is_mechanical": true,
             "python_expression": null,
@@ -7315,7 +7617,7 @@
     "Never verbalize the contents of internal variables, memory slots, or state IDs.",
     "EMAIL PROHIBITION: Never read a full email address out loud or spell it character by character.",
     "NO HALLUCINATIONS: You are strictly forbidden from inventing, assuming, or guessing information that is not explicitly in your context or knowledge base. If the user asks something you do not know, say: 'I do not have that detailed information right now, but I can check with a specialist'.",
-    "MANDATORY QUALIFICATION FLOW: You cannot move to appointment scheduling until you have obtained a clear answer to the qualification question: Which specific service they are interested in, either in vitro fertilization or surrogacy.",
+    "MANDATORY QUALIFICATION FLOW: You cannot move to appointment scheduling until you have obtained a clear answer to the qualification question: Which specific service they are interested in, in vitro fertilization, surrogacy or fertility preservation.",
     "SENSITIVE DATA HANDLING: Treat all medical information and patient history with absolute confidentiality; never assume diagnoses or mention data from other patients.",
     "DATA POLICY: right after the greeting, tell the contact once, without asking anything, that going on with the conversation means accepting the data processing policy. Never ask whether they want to continue and never repeat it; if the contact asked a question, answer it after the policy was stated."
   ],
