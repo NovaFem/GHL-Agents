@@ -121,3 +121,24 @@ def test_babynova_closing_days_of_december_2026_are_not_offered():
     assert sc.is_holiday(2026, 12, 31)
     assert sc.is_holiday(2026, 12, 25)
     assert not sc.is_holiday(2026, 12, 23)
+
+
+def test_afternoon_of_december_22_2026_is_closed_but_the_morning_is_not():
+    """22 Dec 2026 (Tuesday): 12:00-19:00 is closed (slots.yaml), so the 14:00-17:00 window offers nothing."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    from agent_backend.calendar_rules import slot_in_hours
+    from surrogacy.services.calendars import FtHours
+
+    tz = ZoneInfo("America/Bogota")
+
+    def fits(hour: int, minute: int, day: int = 22) -> bool:
+        start = datetime(2026, 12, day, hour, minute, tzinfo=tz)
+        return slot_in_hours(FtHours(), start, start.replace(minute=minute) + __import__("datetime").timedelta(minutes=20), tz)
+
+    assert fits(9, 0)  # morning of the 22nd stays open
+    assert fits(11, 40)
+    assert not fits(14, 0)  # afternoon window closed
+    assert not fits(16, 40)
+    assert fits(14, 0, day=15)  # another Tuesday keeps its afternoon

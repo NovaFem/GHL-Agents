@@ -108,13 +108,17 @@ def slot_in_hours(hours: Any, start: datetime, end: datetime, tz: ZoneInfo) -> b
     """Whether an appointment fits the opening hours: not on a holiday and inside one window of its day.
 
     Args:
-        hours: Object with ``window(weekday, day)`` and ``is_holiday(year, month, day)`` (see ``ConfiguredHours``).
+        hours: Object with ``window(weekday, day)`` and ``is_holiday(year, month, day)`` (see ``ConfiguredHours``);
+            it may also have ``is_blocked(local_start, local_end)``, true when part of a day is closed.
         start: Start of the appointment, timezone-aware.
         end: End of the appointment, timezone-aware.
         tz: Time zone the opening hours are written in.
     """
     local_start, local_end = start.astimezone(tz), end.astimezone(tz)
     if hours.is_holiday(local_start.year, local_start.month, local_start.day):
+        return False
+    is_blocked = getattr(hours, "is_blocked", None)  # optional: a company may close part of one day
+    if is_blocked is not None and is_blocked(local_start, local_end):
         return False
     start_min = local_start.hour * 60 + local_start.minute
     end_min = local_end.hour * 60 + local_end.minute

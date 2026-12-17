@@ -4,6 +4,12 @@ holidays:
   - "2026-12-24"
   - "2026-12-31"
 
+# Part of one day that is closed (business time zone). Any appointment that overlaps the range is not offered.
+blocked:
+  - date: "2026-12-22"
+    from: "12:00"
+    to: "19:00"
+
 windows:
   # Appointments are 20 minutes; the last start of a window is its end minus 20 minutes.
   1: [7, 0, 12, 0] # Lunes: ultima cita 11:40
