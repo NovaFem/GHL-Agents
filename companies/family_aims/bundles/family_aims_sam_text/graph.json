@@ -1776,7 +1776,7 @@
           "The first message already asks to book an appointment: send the contact to scheduling, carrying the service when the message names one."
         ],
         "do": [
-          "If the latest user message mentions IVF, FIV, FIVET, In-vitro-Fertilisation or ROPA, set [svc] = 'ivf' and [appt_svc] = 'ivf'. If it mentions surrogacy (subrogación, subrogação, gestación subrogada, gestation pour autrui, GPA, mère porteuse, Leihmutterschaft, maternità surrogata, gestazione per altri), set [svc] = 'surrogacy' and [appt_svc] = 'surrogacy'. If it names no service, change nothing."
+          "If the latest user message mentions IVF, FIV, FIVET, In-vitro-Fertilisation or ROPA, set [svc] = 'ivf' and [appt_svc] = 'ivf'. If it mentions surrogacy (subrogación, subrogação, gestación subrogada, gestation pour autrui, GPA, mère porteuse, Leihmutterschaft, maternità surrogata, gestazione per altri), set [svc] = 'surrogacy' and [appt_svc] = 'surrogacy'. If it mentions fertility preservation or freezing eggs, embryos or sperm (preservación de la fertilidad, congelación de óvulos, embriones o esperma, preservação da fertilidade, congelamento de óvulos, embriões ou esperma), set [svc] = 'preservation' and [appt_svc] = 'preservation'. If it names no service, change nothing."
         ],
         "trigger": [],
         "disabled_in": [],
@@ -2052,7 +2052,7 @@
         "say_verbatim": false,
         "execute": null,
         "store": [
-          "[o__first_svc] = the service the latest user message mentions, as exactly one of ivf (IVF, FIV, in vitro fertilization, egg donation), ropa (the ROPA method) or surrogacy (surrogacy, subrogación, gestación subrogada); NULL when it names none"
+          "[o__first_svc] = the service the latest user message mentions, as exactly one of ivf (IVF, FIV, in vitro fertilization, egg donation), ropa (the ROPA method), surrogacy (surrogacy, subrogación, gestación subrogada) or preservation (fertility preservation, freezing eggs, embryos or sperm, preservación de la fertilidad, congelación de óvulos, embriones o esperma); NULL when it names none"
         ],
         "capture": [],
         "eval": "code",
@@ -2165,6 +2165,13 @@
             "is_mechanical": true,
             "python_expression": "svc == 'surrogacy'",
             "reason": null
+          },
+          {
+            "target": "O__OP_GREET_PRES",
+            "condition_text": "IF [svc] == 'preservation' -> GO_TO: O__OP_GREET_PRES",
+            "is_mechanical": true,
+            "python_expression": "svc == 'preservation'",
+            "reason": null
           }
         ],
         "fallback": [
@@ -2262,6 +2269,34 @@
         "fallback": []
       },
       {
+        "node_id": "O__OP_GREET_PRES",
+        "node_type": "message",
+        "goal": [
+          "The contact wrote first and is interested in fertility preservation: greet with a warm, commercial message about it."
+        ],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [
+          "[o__hello] I'm <AGENT_NAME>, the virtual assistant here at <COMPANY_NAME>.\nI'm here to help you preserve your fertility and take the first step toward the family you want to build when the time is right."
+        ],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "O__OP_POLICY",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
         "node_id": "O__OP_GREET_IN",
         "node_type": "message",
         "goal": [
@@ -2271,7 +2306,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "[o__hello] I'm <AGENT_NAME>, the virtual assistant here at <COMPANY_NAME>.\nI help people who are starting a fertility journey, from in vitro fertilization to surrogacy, take their first step."
+          "[o__hello] I'm <AGENT_NAME>, the virtual assistant here at <COMPANY_NAME>.\nI help people who are starting a fertility journey, from in vitro fertilization to surrogacy and fertility preservation, take their first step."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -2412,9 +2447,9 @@
           },
           {
             "target": "O__OP_SET_APPT",
-            "condition_text": "IF [svc] == 'ivf' OR [svc] == 'surrogacy' -> GO_TO: O__OP_SET_APPT",
+            "condition_text": "IF [svc] == 'ivf' OR [svc] == 'surrogacy' OR [svc] == 'preservation' -> GO_TO: O__OP_SET_APPT",
             "is_mechanical": true,
-            "python_expression": "svc == 'ivf' or svc == 'surrogacy'",
+            "python_expression": "svc == 'ivf' or svc == 'surrogacy' or svc == 'preservation'",
             "reason": null
           }
         ],
@@ -2587,8 +2622,8 @@
         "eval": "code",
         "route": [
           {
-            "target": "O__OP_PROFILE_MEN",
-            "condition_text": "IF [o__family_profile] == 'single_man' OR [o__family_profile] == 'male_couple' -> GO_TO: O__OP_PROFILE_MEN",
+            "target": "O__OP_ASK_MEN",
+            "condition_text": "IF [o__family_profile] == 'single_man' OR [o__family_profile] == 'male_couple' -> GO_TO: O__OP_ASK_MEN",
             "is_mechanical": true,
             "python_expression": "o__family_profile == 'single_man' or o__family_profile == 'male_couple'",
             "reason": null
@@ -2654,16 +2689,17 @@
         ]
       },
       {
-        "node_id": "O__OP_PROFILE_MEN",
-        "node_type": "message",
+        "node_id": "O__OP_ASK_MEN",
+        "node_type": "question",
         "goal": [
-          "A single man or a couple of men: the only path offered is surrogacy; say so and go on with it."
+          "A single man or a couple of men: show what applies to them and ask which one they want to explore, capturing it as [svc]. Both messages belong to this state so that, after a language switch, the contact gets both again."
         ],
         "do": [],
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Thank you for sharing that. For single men and couples of men, the path we offer is gestational surrogacy, with programs in Colombia, Mexico and Georgia, depending on your profile and situation."
+          "Thank you for sharing that. For single men and couples of men, here is what we can offer:\n\n- Gestational surrogacy, with programs in Colombia and Mexico, depending on your profile and situation.\n- Fertility preservation in Colombia: egg, embryo or sperm freezing.",
+          "Which would you like to explore: surrogacy or fertility preservation?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -2672,35 +2708,7 @@
         "eval": "code",
         "route": [
           {
-            "target": "O__OP_SET_SUR_PROFILE",
-            "condition_text": null,
-            "is_mechanical": true,
-            "python_expression": null,
-            "reason": null
-          }
-        ],
-        "fallback": []
-      },
-      {
-        "node_id": "O__OP_SET_SUR_PROFILE",
-        "node_type": "registration",
-        "goal": [
-          "Surrogacy is the service that applies to this profile."
-        ],
-        "do": [],
-        "trigger": [],
-        "disabled_in": [],
-        "say": [],
-        "say_verbatim": false,
-        "execute": null,
-        "store": [
-          "[svc] = 'surrogacy'"
-        ],
-        "capture": [],
-        "eval": "code",
-        "route": [
-          {
-            "target": "O__OP_SET_APPT",
+            "target": "O__OP_BARE_CHK",
             "condition_text": null,
             "is_mechanical": true,
             "python_expression": null,
@@ -2777,13 +2785,13 @@
         "node_id": "O__OP_BARE_AGAIN",
         "node_type": "question",
         "goal": [
-          "The contact only said yes: ask which of the two options they want to explore, in one short line."
+          "The contact only said yes: ask which of the options they want to explore, in one short line."
         ],
         "do": [],
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Just to be sure, which of the two options would you like to explore?"
+          "Just to be sure, which of the options would you like to explore?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -2811,8 +2819,8 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Thank you for sharing that. For single women, here is what we can offer:\n\n- In vitro fertilization (IVF) in Bogotá, Colombia, with your own or donated eggs.\n- Gestational surrogacy, with Mexico as the destination that best fits single women.",
-          "Which would you like to explore: in vitro fertilization or surrogacy?"
+          "Thank you for sharing that. For single women, here is what we can offer:\n\n- In vitro fertilization (IVF) in Bogotá, Colombia, with your own or donated eggs.\n- Gestational surrogacy, with Mexico as the destination that best fits single women.\n- Fertility preservation in Colombia: egg, embryo or sperm freezing.",
+          "Which would you like to explore: in vitro fertilization, surrogacy or fertility preservation?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -2840,8 +2848,8 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Thank you for sharing that. For heterosexual couples, here is what we can offer:\n\n- In vitro fertilization (IVF) in Bogotá, Colombia, with your own or donated eggs.\n- Gestational surrogacy, with programs in Colombia, Mexico and Georgia, depending on your profile and situation.",
-          "Which would you like to explore: in vitro fertilization or surrogacy?"
+          "Thank you for sharing that. For heterosexual couples, here is what we can offer:\n\n- In vitro fertilization (IVF) in Bogotá, Colombia, with your own or donated eggs.\n- Gestational surrogacy, with programs in Colombia and Mexico, depending on your profile and situation.\n- Fertility preservation in Colombia: egg, embryo or sperm freezing.",
+          "Which would you like to explore: in vitro fertilization, surrogacy or fertility preservation?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -2869,8 +2877,8 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Thank you for sharing that. For couples of women, here is what we can offer:\n\n- The ROPA method in Bogotá, Colombia: one of you provides the eggs and the other carries the pregnancy, so both take part in the process.\n- In vitro fertilization (IVF) in Bogotá, Colombia, with your own or donated eggs.",
-          "Which would you like to explore: the ROPA method or in vitro fertilization?"
+          "Thank you for sharing that. For couples of women, here is what we can offer:\n\n- The ROPA method in Bogotá, Colombia: one of you provides the eggs and the other carries the pregnancy, so both take part in the process.\n- In vitro fertilization (IVF) in Bogotá, Colombia, with your own or donated eggs.\n- Fertility preservation in Colombia: egg, embryo or sperm freezing.",
+          "Which would you like to explore: the ROPA method, in vitro fertilization or fertility preservation?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -2898,7 +2906,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Here is what we offer:\n\n- Conventional fertility treatments in Bogotá, Colombia: in vitro fertilization (IVF), IVF with donated eggs, and the ROPA method for couples of women.\n- Gestational surrogacy, with programs in Colombia, Mexico and Georgia, depending on each family's profile and situation.",
+          "Here is what we offer:\n\n- Conventional fertility treatments in Bogotá, Colombia: in vitro fertilization (IVF), IVF with donated eggs, and the ROPA method for couples of women.\n- Gestational surrogacy, with programs in Colombia and Mexico, depending on each family's profile and situation.\n- Fertility preservation in Colombia: egg, embryo or sperm freezing.",
           "Which of these services are you interested in?"
         ],
         "say_verbatim": false,
@@ -2958,7 +2966,7 @@
         "say_verbatim": false,
         "execute": null,
         "store": [
-          "[svc] = what the latest user message says about the service they want. Read only that message, never what was said before it, and answer with the first of these that applies, exactly one word: carrier (it says THEY THEMSELVES want to be the surrogate: carry a pregnancy for another family, rent or lend their womb, or apply to work as a gestational carrier; never someone who wants a surrogacy process for their own family), ropa (it names the ROPA method or dual motherhood), ivf (it names in vitro fertilization, IVF, FIV, conventional fertility treatment, IVF with donated eggs or egg donation), surrogacy (it names surrogacy or gestational surrogacy for their own family), none (it says none of these services is what they look for, or names something else they want, for example 'quiero adoptar', 'adoption', 'I want to buy bread'), unknown (it says in words that they do not know yet, are not sure, want to hear about all of them or cannot choose, for example 'no sé', 'todos', 'cuéntame de todo'), blank (anything else: a bare 'yes', 'sí', 'ok', 'vale', 'claro', 'bueno', 'entiendo', a question, a complaint or frustration; these never mean none or unknown, whatever was said before, and a bare yes answering a question that offers several services chooses none of them: never pick the first one)"
+          "[svc] = what the latest user message says about the service they want. Read only that message, never what was said before it, and answer with the first of these that applies, exactly one word: carrier (it says THEY THEMSELVES want to be the surrogate: carry a pregnancy for another family, rent or lend their womb, or apply to work as a gestational carrier; never someone who wants a surrogacy process for their own family), ropa (it names the ROPA method or dual motherhood), ivf (it names in vitro fertilization, IVF, FIV, conventional fertility treatment, IVF with donated eggs or egg donation), surrogacy (it names surrogacy or gestational surrogacy for their own family), preservation (it names fertility preservation or freezing eggs, embryos or sperm: preservación de la fertilidad, congelación de óvulos, embriones o esperma, preservação da fertilidade, congelamento de óvulos), none (it says none of these services is what they look for, or names something else they want, for example 'quiero adoptar', 'adoption', 'I want to buy bread'), unknown (it says in words that they do not know yet, are not sure, want to hear about all of them or cannot choose, for example 'no sé', 'todos', 'cuéntame de todo'), blank (anything else: a bare 'yes', 'sí', 'ok', 'vale', 'claro', 'bueno', 'entiendo', a question, a complaint or frustration; these never mean none or unknown, whatever was said before, and a bare yes answering a question that offers several services chooses none of them: never pick the first one)"
         ],
         "capture": [],
         "eval": "code",
@@ -3010,6 +3018,13 @@
             "condition_text": "IF [svc] == 'surrogacy' -> GO_TO: O__OP_SET_APPT",
             "is_mechanical": true,
             "python_expression": "svc == 'surrogacy'",
+            "reason": null
+          },
+          {
+            "target": "O__OP_SET_APPT",
+            "condition_text": "IF [svc] == 'preservation' -> GO_TO: O__OP_SET_APPT",
+            "is_mechanical": true,
+            "python_expression": "svc == 'preservation'",
             "reason": null
           },
           {
@@ -3070,6 +3085,13 @@
         "eval": "code",
         "route": [
           {
+            "target": "O__OP_ASK_MEN",
+            "condition_text": "IF [o__family_profile] == 'single_man' OR [o__family_profile] == 'male_couple' -> GO_TO: O__OP_ASK_MEN",
+            "is_mechanical": true,
+            "python_expression": "o__family_profile == 'single_man' or o__family_profile == 'male_couple'",
+            "reason": null
+          },
+          {
             "target": "O__OP_ASK_SW",
             "condition_text": "IF [o__family_profile] == 'single_woman' -> GO_TO: O__OP_ASK_SW",
             "is_mechanical": true,
@@ -3118,7 +3140,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "I understand. At <COMPANY_NAME> we only work on fertility treatments and surrogacy, so I can't help you with that. If you ever want to explore one of those, I'll be glad to help. Have a great day!"
+          "I understand. At <COMPANY_NAME> we only work on fertility treatments, fertility preservation and surrogacy, so I can't help you with that. If you ever want to explore one of those, I'll be glad to help. Have a great day!"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -3222,6 +3244,13 @@
             "is_mechanical": true,
             "python_expression": "svc == 'surrogacy'",
             "reason": null
+          },
+          {
+            "target": "O__OP_APPT_PRES",
+            "condition_text": "IF [svc] == 'preservation' -> GO_TO: O__OP_APPT_PRES",
+            "is_mechanical": true,
+            "python_expression": "svc == 'preservation'",
+            "reason": null
           }
         ],
         "fallback": [
@@ -3277,6 +3306,35 @@
         "execute": null,
         "store": [
           "[appt_svc] = 'surrogacy'",
+          "[appt_minutes] = <APPOINTMENT_DURATION_MINUTES>"
+        ],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "O__OP_SVC_ROUTE",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "O__OP_APPT_PRES",
+        "node_type": "registration",
+        "goal": [
+          "Fertility preservation appointment."
+        ],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [
+          "[appt_svc] = 'preservation'",
           "[appt_minutes] = <APPOINTMENT_DURATION_MINUTES>"
         ],
         "capture": [],
@@ -3356,6 +3414,13 @@
             "condition_text": "IF [svc] == 'surrogacy' -> GO_TO: O__OP_VAL_SUR",
             "is_mechanical": true,
             "python_expression": "svc == 'surrogacy'",
+            "reason": null
+          },
+          {
+            "target": "O__OP_VAL_PRES",
+            "condition_text": "IF [svc] == 'preservation' -> GO_TO: O__OP_VAL_PRES",
+            "is_mechanical": true,
+            "python_expression": "svc == 'preservation'",
             "reason": null
           }
         ],
@@ -3463,7 +3528,35 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "<COMPANY_NAME> has surrogacy programs in Colombia, Mexico and Georgia, depending on each family's profile and situation."
+          "<COMPANY_NAME> has surrogacy programs in Colombia and Mexico, depending on each family's profile and situation."
+        ],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "O__OP_SANDLER",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "O__OP_VAL_PRES",
+        "node_type": "message",
+        "goal": [
+          "Say in one short message how the company offers fertility preservation."
+        ],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [
+          "<COMPANY_NAME> offers fertility preservation in Colombia: egg freezing, embryo freezing and sperm freezing, adapted to each person's profile and situation."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -3491,7 +3584,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "<COMPANY_NAME> has in vitro fertilization programs in <IVF_CITY>, Colombia, and surrogacy programs in Colombia, Mexico and Georgia, depending on each person's profile and situation."
+          "<COMPANY_NAME> has in vitro fertilization programs in <IVF_CITY>, Colombia, surrogacy programs in Colombia and Mexico, and fertility preservation in Colombia (egg, embryo or sperm freezing), depending on each person's profile and situation."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -3785,7 +3878,7 @@
         "say_verbatim": false,
         "execute": null,
         "store": [
-          "[o__book_svc] = which service the latest user message asks to book, as exactly one of: ivf (it names in vitro fertilization, IVF, FIV or the ROPA method), surrogacy (it names surrogacy or gestational surrogacy), none (it names no service: a request such as 'I want to schedule', 'quiero agendar' or 'quero agendar' says none, even if the conversation so far was about one)"
+          "[o__book_svc] = which service the latest user message asks to book, as exactly one of: ivf (it names in vitro fertilization, IVF, FIV or the ROPA method), surrogacy (it names surrogacy or gestational surrogacy), preservation (it names fertility preservation or freezing eggs, embryos or sperm), none (it names no service: a request such as 'I want to schedule', 'quiero agendar' or 'quero agendar' says none, even if the conversation so far was about one)"
         ],
         "capture": [],
         "eval": "code",
@@ -3828,6 +3921,13 @@
             "condition_text": "IF [o__book_svc] == 'surrogacy' -> GO_TO: O__OP_BOOK_SUR",
             "is_mechanical": true,
             "python_expression": "o__book_svc == 'surrogacy'",
+            "reason": null
+          },
+          {
+            "target": "O__OP_BOOK_PRES",
+            "condition_text": "IF [o__book_svc] == 'preservation' -> GO_TO: O__OP_BOOK_PRES",
+            "is_mechanical": true,
+            "python_expression": "o__book_svc == 'preservation'",
             "reason": null
           }
         ],
@@ -3914,6 +4014,36 @@
         "store": [
           "[svc] = 'surrogacy'",
           "[appt_svc] = 'surrogacy'",
+          "[appt_minutes] = <APPOINTMENT_DURATION_MINUTES>"
+        ],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "O__OP_TO_SCHED",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "O__OP_BOOK_PRES",
+        "node_type": "registration",
+        "goal": [
+          "The contact asked to book a fertility preservation appointment: remember the service and go to scheduling."
+        ],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [
+          "[svc] = 'preservation'",
+          "[appt_svc] = 'preservation'",
           "[appt_minutes] = <APPOINTMENT_DURATION_MINUTES>"
         ],
         "capture": [],
@@ -5823,13 +5953,13 @@
         "node_id": "SC__SC_ASK_SVC",
         "node_type": "question",
         "goal": [
-          "Ask which service the contact wants the consultation for. IVF and the ROPA method are captured as 'ivf'."
+          "Ask which service the contact wants the consultation for. IVF and the ROPA method are captured as 'ivf'; fertility preservation (freezing eggs, embryos or sperm) as 'preservation'."
         ],
         "do": [],
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Which service would you like the consultation for: conventional fertility treatment (IVF or the ROPA method) or gestational surrogacy?"
+          "Which service would you like the consultation for: conventional fertility treatment (IVF or the ROPA method), gestational surrogacy or fertility preservation?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -5839,7 +5969,7 @@
         "capture": [
           [
             "appt_svc",
-            "Literal[ivf, surrogacy]"
+            "Literal[ivf, surrogacy, preservation]"
           ]
         ],
         "eval": "code",
@@ -6654,9 +6784,9 @@
         "route": [
           {
             "target": "SC__SC_AV_I",
-            "condition_text": "IF [appt_svc] == 'ivf' -> GO_TO: SC__SC_AV_I",
+            "condition_text": "IF [appt_svc] == 'ivf' OR [appt_svc] == 'preservation' -> GO_TO: SC__SC_AV_I",
             "is_mechanical": true,
-            "python_expression": "appt_svc == 'ivf'",
+            "python_expression": "appt_svc == 'ivf' or appt_svc == 'preservation'",
             "reason": null
           },
           {
@@ -7329,9 +7459,9 @@
           },
           {
             "target": "SC__SC_CHK_I",
-            "condition_text": "IF [appt_svc] == 'ivf' -> GO_TO: SC__SC_CHK_I",
+            "condition_text": "IF [appt_svc] == 'ivf' OR [appt_svc] == 'preservation' -> GO_TO: SC__SC_CHK_I",
             "is_mechanical": true,
-            "python_expression": "appt_svc == 'ivf'",
+            "python_expression": "appt_svc == 'ivf' or appt_svc == 'preservation'",
             "reason": null
           },
           {
@@ -8033,9 +8163,9 @@
           },
           {
             "target": "SC__SC_BOOK_I",
-            "condition_text": "IF [appt_svc] == 'ivf' -> GO_TO: SC__SC_BOOK_I",
+            "condition_text": "IF [appt_svc] == 'ivf' OR [appt_svc] == 'preservation' -> GO_TO: SC__SC_BOOK_I",
             "is_mechanical": true,
-            "python_expression": "appt_svc == 'ivf'",
+            "python_expression": "appt_svc == 'ivf' or appt_svc == 'preservation'",
             "reason": null
           },
           {
@@ -9401,7 +9531,7 @@
         "node_id": "KQ__KQ_NOANS",
         "node_type": "message",
         "goal": [
-          "Say that the knowledge base does not cover it, that Family Aims focuses on fertility treatments and surrogacy, and that for anything about those the human specialist will clarify it during the appointment."
+          "Say that the knowledge base does not cover it, that Family Aims focuses on fertility treatments, fertility preservation and surrogacy, and that for anything about those the human specialist will clarify it during the appointment."
         ],
         "do": [
           "[kq__doubt] = NULL",
@@ -9410,7 +9540,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "I can't confirm that from here. At <COMPANY_NAME> we focus on fertility treatments and surrogacy; if your question is about those, the human specialist can clarify it for you during the appointment."
+          "I can't confirm that from here. At <COMPANY_NAME> we focus on fertility treatments, fertility preservation and surrogacy; if your question is about those, the human specialist can clarify it for you during the appointment."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -10469,6 +10599,7 @@
           "can I schedule an appointment",
           "I want to schedule an appointment for IVF",
           "I want to book an appointment for surrogacy",
+          "I want to book an appointment for fertility preservation",
           "quiero agendar una cita",
           "quiero programar una cita",
           "quiero reservar una cita",
@@ -12000,7 +12131,7 @@
     "Memory slots are referenced with square brackets in the DSL. Do not invent undeclared slots.",
     "Never verbalize the contents of internal variables, memory slots, or state IDs.",
     "TOOL RESULTS ARE THE ONLY SOURCE: never offer, promise, or invent days, times, ranges, or availability, and never say an appointment is booked or confirmed from your own knowledge. Availability comes only from the most recent get_available_slots output for the active service, and a booking is real only when book_appointment returns success == true.",
-    "Do not mix service tools: if [appt_svc] == 'ivf', use the IVF scheduling path; if [appt_svc] == 'surrogacy', use the surrogacy scheduling path.",
+    "Do not mix service tools: if [appt_svc] == 'ivf', use the IVF scheduling path; if [appt_svc] == 'surrogacy', use the surrogacy scheduling path; if [appt_svc] == 'preservation', use the fertility preservation scheduling path.",
     "Emails and contact data may be repeated back for confirmation, but never invented or completed from guesswork.",
     "Multilingual normalization: interpret responses, intents, FAQ matches, and semantic captures in Spanish, English, Brazilian Portuguese, French, German, or Italian. Normalize yes/no, services, objections, and preferences to the declared DSL literals without changing slot names or state IDs.",
     "No hallucinations: if the user asks for a detail that is not in the approved content or a tool result, briefly explain that you don't have that specific information right now and that the human specialist will clarify it during the appointment. Avoid using repetitive filler phrases.",
