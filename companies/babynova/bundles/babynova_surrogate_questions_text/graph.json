@@ -320,18 +320,15 @@
         "node_type": "question",
         "goal": [
           "Present the personal data processing policy and obtain authorization before asking anything personal.",
-          "Mention the policy reference and its link exactly as written in <DATA_LAW>; never shorten or rewrite the link.",
-          "Sandler tone: she decides, and not authorizing is a valid answer.",
-          "Also tell her she can ask to speak with a person at any time.",
-          "Keep it short: say the data is handled by <COMPANY>, point to the policy, and ask for an explicit yes or no. Never say that continuing the conversation counts as acceptance."
+          "Say the approved legal message exactly as written, word for word: it was approved by the legal team and must never be rewritten, shortened or translated."
         ],
         "do": [],
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Before we start, I want to be transparent about your data: to help you, <COMPANY> will process your personal data, and later some questions may involve sensitive information. You can read how we protect it in our <DATA_LAW>. You can ask to speak with a person at any time. Do you authorize us to process your data? Please answer yes or no."
+          "Antes de comenzar, quiero ser claro sobre el manejo de tus datos. Para poder ayudarte, BabyNova procesará tu información personal, y más adelante algunas preguntas pueden incluir datos sensibles. Puedes consultar cómo los protegemos en nuestra Política de Privacidad y Protección de Datos Personales de Novafem S.A.S, en cumplimiento del artículo 15 de la Constitución Política de 1991, así como la Ley 1581 de 2012, el Decreto 1377 de 2013 y el Decreto 886 de 2014. La información está disponible en https://www.babynovaclinic.com/wp-content/uploads/2026/05/PO-GJ-02-Politica-de-Privacidad-y-Uso-de-Datos-Novafem-V2-27052025.pdf. Puedes pedir hablar con una persona en cualquier momento. ¿Nos autorizas a procesar tus datos? Responde sí o no, por favor."
         ],
-        "say_verbatim": false,
+        "say_verbatim": true,
         "execute": null,
         "store": [
           "[o__consent] = [o__consent]"
