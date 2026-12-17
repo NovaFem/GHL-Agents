@@ -525,7 +525,7 @@
       "ARGUMENT RULE: city must be one of: Bogotá, Soacha, Zipaquirá, Chía, Mosquera, Funza, Cajicá, Madrid, La Calera, Cota, Facatativá, Sibaté, or 'Otro'. Any other city rejects the candidate by city.",
       "ARGUMENT RULE: birth_type ('csection' or 'natural') is only required when the last birth was less than 18 months ago; otherwise it may be empty.",
       "ARGUMENT RULE: voice is true only in a voice call and false (or empty) in every other channel. With voice true the document and the EPS are not evaluated at all (document_type and eps_active_affiliation are ignored even if they are sent: a voice agent does not send them) and the best verdict is Pre-approved. With voice false or empty the full classification runs.",
-      "ARGUMENT RULE: document_type is 'cedula_ciudadania', 'ppt' or 'other'. Only the first two are accepted. With voice false it may be empty (or an empty string): then the result is Inconclusive with not_eligibility_reason 'missing_data (document_type)'. A value that is not accepted is rejected by documentation.",
+      "ARGUMENT RULE: document_type is 'cedula_ciudadania' or 'other'. Only 'cedula_ciudadania' is accepted. With voice false it may be empty (or an empty string): then the result is Inconclusive with not_eligibility_reason 'missing_data (document_type)'. A value that is not accepted is rejected by documentation.",
       "ARGUMENT RULE: with voice false, eps_active_affiliation may be empty (or an empty string): then the result is Inconclusive with not_eligibility_reason 'missing_data (eps_active_affiliation)'. A 'no' is rejected by EPS.",
       "EVALUATION ORDER: with voice false, document_type and eps_active_affiliation are the last data evaluated, in that order, so any other missing or failing data is reported first. With voice true the evaluation ends before them.",
       "ARGUMENT RULE: abortions, preeclampsia, eps_active_affiliation, drug_use and availability accept 'si'/'no', 'yes'/'no', 'true'/'false' or '1'/'0', case-insensitive. So does voice.",
@@ -587,7 +587,7 @@
       {
         "name": "document_type",
         "required": false,
-        "description": "Identity document: cedula_ciudadania, ppt or other. Empty when it was not captured (the result is then Inconclusive for this field)."
+        "description": "Identity document: cedula_ciudadania or other. Empty when it was not captured (the result is then Inconclusive for this field)."
       },
       {
         "name": "eps_active_affiliation",

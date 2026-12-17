@@ -41,7 +41,7 @@ The pre-qualification checks these basic criteria:
 - Body mass index (BMI): between 18.0 and 29.9, calculated from weight and height.
 - Psychoactive substances: the candidate must not use them.
 - Time: the candidate must have time available to attend the medical appointments.
-- Identity document: only the Cédula de Ciudadanía (CC) or the Permiso por Protección Temporal (PPT) are accepted.
+- Identity document: only the Cédula de Ciudadanía (CC) is accepted.
 
 Nationality is asked and recorded, but it is not a reason for exclusion by itself. Meeting these criteria does not guarantee participation: the final decision comes after the full evaluation.
 
