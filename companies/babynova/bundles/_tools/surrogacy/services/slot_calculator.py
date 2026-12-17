@@ -45,6 +45,29 @@ def is_holiday(year: int, month: int, day: int) -> bool:
     return is_colombian_holiday(year, month, day, load_slots_config().get("holidays", []))
 
 
+def is_blocked(local_start: datetime, local_end: datetime) -> bool:
+    """Whether an appointment overlaps a time range closed on one date (``blocked`` in ``slots.yaml``).
+
+    Each entry is ``{date: "YYYY-MM-DD", from: "HH:MM", to: "HH:MM"}`` in the business time zone; the range is closed
+    on that date only, and any appointment that overlaps it is not offered or booked.
+
+    Args:
+        local_start: Start of the appointment, in the business time zone.
+        local_end: End of the appointment, in the business time zone.
+    """
+    date_key = local_start.strftime("%Y-%m-%d")
+    start_min = local_start.hour * 60 + local_start.minute
+    end_min = local_end.hour * 60 + local_end.minute
+    for entry in load_slots_config().get("blocked", []) or []:
+        if str(entry.get("date")) != date_key:
+            continue
+        from_h, from_m = (int(part) for part in str(entry["from"]).split(":"))
+        to_h, to_m = (int(part) for part in str(entry["to"]).split(":"))
+        if start_min < to_h * 60 + to_m and end_min > from_h * 60 + from_m:
+            return True
+    return False
+
+
 def compute_processing_day_key(now_utc: datetime) -> str:
     """Clave 'YYYY-MM-DD' del dÃ­a hÃ¡bil siguiente a now_utc (salta fin de semana a lunes); referencia para la anticipaciÃ³n mÃ­nima."""
     d = add_days(now_utc, 1)

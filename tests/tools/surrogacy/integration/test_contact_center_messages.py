@@ -95,9 +95,13 @@ def test_the_consent_answer_is_saved_with_time_and_policy_version():
 
 def test_text_asks_an_explicit_yes_or_no_for_the_data_policy():
     """The text agent no longer treats continuing the chat as acceptance; she can ask for a person at any time."""
-    ask = _text(_nodes(TEXT)["O__OP_ASK_CONSENT"])
-    assert "answer yes or no" in ask and "speak with a person at any time" in ask
-    assert "By continuing" not in ask
+    node = _nodes(TEXT)["O__OP_ASK_CONSENT"]
+    ask = _text(node)
+    assert node["say_verbatim"] is True  # the legal team approved this exact message: it is never reworded
+    assert ask.startswith("Antes de comenzar, quiero ser claro sobre el manejo de tus datos.")
+    assert "Ley 1581 de 2012, el Decreto 1377 de 2013 y el Decreto 886 de 2014" in ask
+    assert "Puedes pedir hablar con una persona en cualquier momento." in ask
+    assert ask.endswith("¿Nos autorizas a procesar tus datos? Responde sí o no, por favor.")
 
 
 def test_voice_gate_asks_the_authorization_when_it_was_skipped():

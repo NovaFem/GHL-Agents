@@ -86,6 +86,7 @@ class FtHours:
 
     window = staticmethod(slot_calculator.get_day_windows)
     is_holiday = staticmethod(slot_calculator.is_holiday)
+    is_blocked = staticmethod(slot_calculator.is_blocked)
 
 
 @dataclass(frozen=True)
