@@ -1236,6 +1236,43 @@
         "eval": "code",
         "route": [
           {
+            "target": "O__OP_TAG_NOIA",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "O__OP_TAG_NOIA",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "node_id": "O__OP_TAG_NOIA",
+        "node_type": "action",
+        "goal": [
+          "The contact asked not to be contacted any more: add the tag sofia - no ia. It must be the very last thing the agent does: after it nothing is said and nothing is sent. Silent."
+        ],
+        "do": [
+          "tags = ['sofia - no ia']",
+          "contact_id = [contact.contact_id]"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "add_tags",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
             "target": "O__OP_END_STOP",
             "condition_text": null,
             "is_mechanical": true,
@@ -8674,7 +8711,7 @@
         "node_id": "O__OP_END_STOP",
         "node_type": "terminal",
         "goal": [
-          "Close the conversation when the contact asks not to be contacted: the handler already said goodbye. Nothing is promised or registered."
+          "Close the conversation when the contact asks not to be contacted: the handler already said goodbye and the no-ia tag was added."
         ],
         "do": [],
         "trigger": [],
@@ -8775,11 +8812,20 @@
           "prefiero hablar con alguien del equipo",
           "no quiero hablar con un robot",
           "comuníquenme con una persona real",
+          "quiero ver mis datos personales",
+          "quiero corregir mis datos",
+          "quiero que eliminen mis datos",
+          "eliminen mi número",
+          "bórrenme de la base de datos",
+          "quiero retirar mi autorización",
+          "quiero poner una queja",
+          "tengo un reclamo",
+          "the contact asks to see, correct or delete her personal data, to withdraw her data authorization or to file a complaint (never a plain no, a question about the program or an answer to what the agent just asked)",
           "the contact asks to speak with a person, an advisor or someone from the team instead of the virtual assistant (never a question about the program, the appointment or the process, and never a plain yes or no to what the agent just asked)"
         ],
         "disabled_in": [],
         "say": [
-          "Of course, I will let the BabyNova team know so that a person contacts you. Thank you for your time."
+          "Of course, I will pass your request to a person from the BabyNova team so that they can help you. Thank you for your time."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -8805,16 +8851,12 @@
         "trigger": [
           "no me vuelvan a escribir",
           "no quiero recibir mensajes",
-          "eliminen mi número",
-          "bórrenme de la base de datos",
           "no me contacten más",
           "the contact explicitly asks to stop being contacted or to be removed from the list (never a plain no, 'no me interesa', 'no estoy interesada', 'no autorizo' or 'no acepto' in answer to what the agent just asked, such as the data authorization question: those answer the question and are not a request to stop being contacted)"
         ],
-        "disabled_in": [
-          "O__OP_ASK_CONSENT"
-        ],
+        "disabled_in": [],
         "say": [
-          "Understood, thank you for your time. Have a great day!"
+          "Understood, I will not write to you again. Thank you for your time."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -8832,7 +8874,7 @@
         ],
         "fallback": [
           {
-            "target": "O__OP_END_STOP",
+            "target": "O__OP_TAG_NOIA",
             "condition_text": null,
             "is_mechanical": true,
             "python_expression": null,
@@ -8871,7 +8913,7 @@
         ],
         "fallback": [
           {
-            "target": "O__OP_END_STOP",
+            "target": "O__OP_TAG_NOIA",
             "condition_text": null,
             "is_mechanical": true,
             "python_expression": null,

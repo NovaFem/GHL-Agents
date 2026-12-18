@@ -106,6 +106,8 @@ class CompiledAgentGhlConfig:
     """When set, a reply to one of its closing nodes is tagged instead of starting a new conversation."""
     terminal_states: frozenset[str] = frozenset()
     """Ids of the graph's terminal nodes. A conversation sitting in one of them is finished, so it gets no nudge."""
+    no_contact_states: frozenset[str] = frozenset()
+    """Ids of the terminal nodes reached when the contact asked not to be contacted: no closing message is sent to her."""
     redirect_widget_to_whatsapp: bool = True
     """(2026-10-02, pedido directamente) If True, an inbound message from
     the widget (LIVE_CHAT) is responded to via WhatsApp instead. Enabled

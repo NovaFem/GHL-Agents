@@ -9,11 +9,13 @@ from .endpoints import (
     check_documentation,
     donor_classification,
     ghl_scheduling,
+    reevaluate_surrogate,
     surrogate_classification,
 )
 
 api_router = APIRouter()
 api_router.include_router(surrogate_classification.router, tags=["surrogate_classification"])
+api_router.include_router(reevaluate_surrogate.router, tags=["reevaluate_surrogate"])
 api_router.include_router(donor_classification.router, tags=["donor_classification"])
 api_router.include_router(check_documentation.router, tags=["check_documentation"])
 api_router.include_router(check_adres.router, tags=["check_adres"])

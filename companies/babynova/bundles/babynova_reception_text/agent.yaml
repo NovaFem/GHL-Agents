@@ -7,6 +7,7 @@ ghl:
   enforce_whitelist_env: BN_DEV_ENFORCE_PHONE_WHITELIST
   debounce_seconds: 7
   closing_message: "Gracias por contactarte con nosotros. Si tienes alguna otra pregunta, no dudes en escribirnos. ¡Que tengas un buen día!"
+  no_contact_states: [NOIA_END]
   follow_ups:
     - after_minutes: 60
       message: "¡Hola! 😊 ¿Sigues por aquí? Estamos atentos para ayudarte. Si tienes alguna pregunta, no dudes en escribirnos."

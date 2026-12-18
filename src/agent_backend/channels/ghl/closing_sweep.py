@@ -52,7 +52,10 @@ async def run_closing_sweep_once(cfg: CompiledAgentGhlConfig) -> int:
     logger = logging.getLogger(f"compiled_runner.ghl_endpoint.{cfg.slug}")
     # Atomically claim candidates to avoid duplicate sends across processes
     candidates = await run_in_threadpool(
-        claim_conversations_needing_closing_message, cfg.slug, cfg.closing_message_lookback_days
+        claim_conversations_needing_closing_message,
+        cfg.slug,
+        cfg.closing_message_lookback_days,
+        excluded_states=cfg.no_contact_states,
     )
     sent = 0
     for row in candidates:

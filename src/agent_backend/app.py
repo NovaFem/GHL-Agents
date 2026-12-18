@@ -112,6 +112,7 @@ def _ghl_config(bundle: AgentBundle) -> CompiledAgentGhlConfig | None:
         terminal_states=_terminal_state_ids(bundle),
         unsupported_media_message=ghl.unsupported_media_message,
         post_close=_post_close(ghl.post_close),
+        no_contact_states=frozenset(ghl.no_contact_states),
         redirect_widget_to_whatsapp=ghl.redirect_widget_to_whatsapp,
     )
 
