@@ -1,0 +1,171 @@
+[
+  {
+    "name": "end_call",
+    "description": "Closes the call session in an orderly way.",
+    "notes": [
+      "This is always the last tool executed in any terminal flow.",
+      "Make sure all required updates have been completed before end_call."
+    ],
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "name": "time_now",
+    "description": "Authorized tool for getting the real current date and time in the given timezone. Its response is the flow's only authorized time reference.",
+    "notes": [
+      "MANDATORY EXECUTION TRIGGER: when a node declares EXECUTE: time_now, call it as the first action of the turn — imperative, no exception.",
+      "ABSOLUTE EXECUTION RULE: FORBIDDEN to deduce, estimate, or assume the current date or time from the model's knowledge, training, or conversational context. Do not speak or route before capturing the 'now' field.",
+      "ARGUMENT RULE: iana_timezone is an IANA continent/city identifier (e.g. America/Bogota, Europe/Madrid, America/Sao_Paulo). Send whatever the flow fixes; never use abbreviations (EST, COT, BRT).",
+      "SOURCE OF TRUTH RULE: use the 'now' field as the only authorized time reference. To normalize a relative date ('8 months ago', 'last year'), compute it from 'now'.",
+      "POST-EXECUTION RULE: if 'now' comes back null or 'errors' is not null, call the tool again before continuing."
+    ],
+    "inputs": [
+      {
+        "name": "iana_timezone",
+        "required": true,
+        "description": "IANA identifier of the timezone the current time is wanted in (continent/city). Examples: America/Bogota, Europe/Madrid, America/Sao_Paulo."
+      }
+    ],
+    "outputs": [
+      {
+        "name": "success",
+        "required": true,
+        "description": "Boolean: the query ran successfully."
+      },
+      {
+        "name": "iana_timezone",
+        "required": true,
+        "description": "Echo of the IANA timezone identifier used."
+      },
+      {
+        "name": "now",
+        "required": true,
+        "description": "Current date and time in the given timezone, ISO 8601 with offset. Example: 2026-08-28T18:18:28.935329-05:00. null on error."
+      },
+      {
+        "name": "calendar",
+        "required": false,
+        "description": "The next 21 days starting today in the given timezone, as 'YYYY-MM-DD Weekday' entries separated by commas (e.g. '2026-10-27 Tuesday, 2026-10-28 Wednesday'). Use it to resolve weekday names and relative days ('Wednesday', 'tomorrow') to a calendar date. null on error."
+      },
+      {
+        "name": "errors",
+        "required": true,
+        "description": "Error message if the query failed. null on success."
+      }
+    ]
+  },
+  {
+    "name": "update_custom_field",
+    "description": "Actualiza un campo personalizado (Custom Field de contacto) o un valor personalizado (Custom Value global) en GoHighLevel.",
+    "notes": [
+      "MANDATORY EXECUTION: cuando el usuario pide cambiar una preferencia personalizada como su idioma, o una configuración global de la subcuenta.",
+      "ARGUMENTS: name (nombre legible como 'language' o ID técnico), value (nuevo valor).",
+      "CONTEXT RULE: provee contactId para cambios específicos del usuario; si se omite pero se da locationId, actualiza un valor global (Custom Value).",
+      "SOURCE OF TRUTH: usa success para confirmar que GHL aceptó el cambio."
+    ],
+    "inputs": [
+      {
+        "name": "name",
+        "required": true,
+        "description": "Nombre o ID del campo/valor a actualizar. Ejemplo: 'language', 'uWLes...'."
+      },
+      {
+        "name": "value",
+        "required": true,
+        "description": "Nuevo valor a asignar. Ejemplo: 'Spanish', 'English'."
+      },
+      {
+        "name": "contact_id",
+        "required": false,
+        "description": "ID del contacto en GHL (disponible en context.contact_id). Si se provee, se actualiza su campo personalizado."
+      },
+      {
+        "name": "location_id",
+        "required": false,
+        "description": "ID de la ubicación en GHL (disponible en context.location_id). Necesario para valores globales o para buscar campos por nombre."
+      }
+    ],
+    "outputs": [
+      {
+        "name": "success",
+        "required": true,
+        "description": "Indica si la operación fue exitosa."
+      },
+      {
+        "name": "type",
+        "required": true,
+        "description": "Indica qué se actualizó: 'contact' (campo de usuario) o 'custom_value' (global)."
+      },
+      {
+        "name": "field_id",
+        "required": false,
+        "description": "ID técnico del campo/valor actualizado."
+      },
+      {
+        "name": "field_name",
+        "required": false,
+        "description": "Eco del nombre del campo solicitado."
+      },
+      {
+        "name": "value",
+        "required": false,
+        "description": "Eco del valor asignado."
+      },
+      {
+        "name": "errors",
+        "required": false,
+        "description": "Mensaje de error si la operación falló."
+      }
+    ]
+  },
+  {
+    "name": "add_tags",
+    "description": "Agrega una o varias etiquetas (tags) a un contacto de GoHighLevel.",
+    "notes": [
+      "MANDATORY EXECUTION: ejecútala cuando el flujo pida marcar al contacto con una etiqueta (por ejemplo al calificar, al agendar o al cerrar la conversación). Solo agrega etiquetas; nunca quita ninguna.",
+      "ARGUMENTS: tags (lista de nombres de etiqueta, tal como los define el flujo), contact_id y location_id (disponibles en el contexto del contacto).",
+      "BEHAVIOUR: GHL pasa las etiquetas a minúsculas, crea las que la subcuenta aún no tiene e ignora las que el contacto ya tiene, así que repetir la llamada es seguro.",
+      "SOURCE OF TRUTH: usa success para confirmar que GHL aceptó el cambio; tags_added dice cuáles se agregaron realmente (vacía si el contacto ya las tenía todas).",
+      "SILENT ACTION: nunca le digas a la persona que le estás agregando etiquetas."
+    ],
+    "inputs": [
+      {
+        "name": "tags",
+        "required": true,
+        "description": "Etiquetas a agregar. Una lista de nombres. Ejemplo: ['calificada', 'cita_agendada']."
+      },
+      {
+        "name": "contact_id",
+        "required": true,
+        "description": "ID del contacto en GHL (disponible en context.contact_id)."
+      },
+      {
+        "name": "location_id",
+        "required": false,
+        "description": "ID de la ubicación (subcuenta) del contacto en GHL (disponible en context.location_id). Elige el token de la subcuenta."
+      }
+    ],
+    "outputs": [
+      {
+        "name": "success",
+        "required": true,
+        "description": "Indica si GHL aceptó la operación."
+      },
+      {
+        "name": "tags",
+        "required": false,
+        "description": "Todas las etiquetas que tiene el contacto después de la operación."
+      },
+      {
+        "name": "tags_added",
+        "required": false,
+        "description": "Las etiquetas que se agregaron en esta llamada (vacía si el contacto ya las tenía todas)."
+      },
+      {
+        "name": "errors",
+        "required": false,
+        "description": "Mensaje de error si la operación falló."
+      }
+    ]
+  }
+]
