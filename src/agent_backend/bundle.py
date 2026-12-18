@@ -120,6 +120,8 @@ class GhlChannelConfig(BaseModel):
         appointment_reminders: Reminders sent before the appointments of a calendar (for example 48 h and 24 h).
         unsupported_media_message: Override reply for text-less messages.
         post_close: Tags the reply to the closing message instead of starting a new conversation.
+        no_contact_states: Ids of the terminal nodes reached when the contact asked not to be contacted any more
+            (as in ``graph.json``). A conversation sitting in one of them never gets the closing message.
         redirect_widget_to_whatsapp: Answer widget messages over WhatsApp.
     """
 
@@ -137,6 +139,7 @@ class GhlChannelConfig(BaseModel):
     appointment_reminders: AppointmentRemindersConfig | None = None
     unsupported_media_message: str | dict[str, str] | None = None
     post_close: PostCloseConfig | None = None
+    no_contact_states: tuple[str, ...] = ()
     redirect_widget_to_whatsapp: bool = True
 
 

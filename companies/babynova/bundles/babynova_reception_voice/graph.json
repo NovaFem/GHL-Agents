@@ -912,6 +912,44 @@
         "fallback": []
       },
       {
+        "node_id": "CALL_TAG_NOIA",
+        "node_type": "action",
+        "goal": [
+          "The contact asked not to be contacted any more: add the tag <TAG_NOIA>. It must be the very last thing the agent does: after it nothing is said and nothing is sent. Silent."
+        ],
+        "do": [
+          "TOOL CALL: add_tags",
+          "tags = ['<TAG_NOIA>']",
+          "contact_id = [contact.contact_id]"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "add_tags",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "CALL_END_SILENT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "CALL_END_SILENT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
         "node_id": "CALL_TAG_HUMAN",
         "node_type": "action",
         "goal": [
@@ -1002,6 +1040,22 @@
         "eval": "code",
         "route": [],
         "fallback": []
+      },
+      {
+        "node_id": "CALL_END_SILENT",
+        "node_type": "terminal",
+        "goal": [],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "end_call",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [],
+        "fallback": []
       }
     ]
   },
@@ -1017,12 +1071,19 @@
           "pásame con un asesor",
           "quiero hablar con alguien del equipo",
           "comuníqueme con una persona real",
+          "quiero ver mis datos personales",
+          "quiero corregir mis datos",
+          "quiero que eliminen mis datos",
+          "borren mis datos",
+          "quiero retirar mi autorización",
+          "quiero poner una queja",
+          "tengo un reclamo",
           "prefiero hablar con una persona y no con un robot",
           "the contact asks to speak with a person, an advisor or someone from the team instead of the virtual assistant (never an answer to what the agent just asked, such as saying that she is a patient or that she is interested in a service, and never a plain yes or no)"
         ],
         "disabled_in": [],
         "say": [
-          "Claro, voy a avisar al equipo de <COMPANY> para que una persona te contacte. Gracias por tu tiempo."
+          "Claro, voy a pasar tu solicitud a una persona del equipo de <COMPANY> para que te ayude. Gracias por tu tiempo."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1032,6 +1093,39 @@
         "route": [
           {
             "target": "CALL_TAG_HUMAN",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "HNDLR_DNC",
+        "node_type": "message",
+        "goal": [],
+        "do": [],
+        "trigger": [
+          "no me vuelvan a llamar",
+          "no me llamen más",
+          "no me escriban más",
+          "no quiero recibir llamadas ni mensajes",
+          "sáquenme de la lista",
+          "the contact explicitly asks to stop being contacted or to be removed from the call list (never a plain no, 'no me interesa', 'no autorizo' or 'no acepto' in answer to what the agent just asked, and never that she cannot talk right now)"
+        ],
+        "disabled_in": [],
+        "say": [
+          "Entendido, no volveremos a llamarte ni a escribirte. Gracias por tu tiempo."
+        ],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "CALL_TAG_NOIA",
             "condition_text": null,
             "is_mechanical": true,
             "python_expression": null,
@@ -1515,8 +1609,9 @@
     "TAG_EGG_DONOR": "maria - egg donor",
     "TAG_INTENDED_PARENT": "maria - surrogacy",
     "TAG_PATIENT": "maria - patient",
-    "TAG_HUMAN": "sofia - agente humano",
-    "WHATSAPP": "tres diez, seis cero nueve, nueve nueve siete nueve"
+    "TAG_HUMAN": "maria - agente humano",
+    "WHATSAPP": "tres diez, seis cero nueve, nueve nueve siete nueve",
+    "TAG_NOIA": "maria - no ia"
   },
   "session_timeout_minutes": null,
   "say_policies": [

@@ -170,6 +170,43 @@
         "fallback": []
       },
       {
+        "node_id": "O__OP_TAG_NOIA",
+        "node_type": "action",
+        "goal": [
+          "The contact asked not to be contacted any more: add the tag sofia - no ia. It must be the very last thing the agent does: after it nothing is said and nothing is sent. Silent."
+        ],
+        "do": [
+          "tags = ['sofia - no ia']",
+          "contact_id = [contact.contact_id]"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "add_tags",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "O__OP_END_STOP",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "O__OP_END_STOP",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
         "node_id": "I__ID_START",
         "node_type": "start",
         "goal": [],
@@ -255,6 +292,20 @@
         "capture": [],
         "eval": "llm",
         "route": [
+          {
+            "target": "I__ID_MSG_NOIA",
+            "condition_text": "IF her message asks not to be contacted any more (for example 'no me escriban más', 'no me contacten', 'sáquenme de la lista') -> GO_TO: I__ID_MSG_NOIA",
+            "is_mechanical": false,
+            "python_expression": null,
+            "reason": "not a parseable expression: invalid syntax (<unknown>, line 1)"
+          },
+          {
+            "target": "I__ID_MSG_HUMAN",
+            "condition_text": "IF her message asks for a person, to see, correct or delete her personal data, to withdraw her authorization or to file a complaint -> GO_TO: I__ID_MSG_HUMAN",
+            "is_mechanical": false,
+            "python_expression": null,
+            "reason": "not a parseable expression: invalid syntax (<unknown>, line 1)"
+          },
           {
             "target": "I__ID_SET_CC",
             "condition_text": "IF her message chooses the cédula de ciudadanía (for example 'Cédula de ciudadanía', 'CC' or 'cédula') -> GO_TO: I__ID_SET_CC",
@@ -2015,6 +2066,136 @@
         "fallback": []
       },
       {
+        "node_id": "I__ID_MSG_NOIA",
+        "node_type": "message",
+        "goal": [
+          "Say the goodbye or the handover in one sentence and nothing else."
+        ],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [
+          "Understood, I will not write to you again. Thank you for your time."
+        ],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "I__ID_TAG_NOIA",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "I__ID_TAG_NOIA",
+        "node_type": "action",
+        "goal": [
+          "She asked not to be contacted, so add the tag sofia - no ia. It is the last action and nothing is said after it. Silent."
+        ],
+        "do": [
+          "tags = ['sofia - no ia']",
+          "contact_id = [contact.contact_id]"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "add_tags",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "I__ID_END_NOIA",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "I__ID_END_NOIA",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "node_id": "I__ID_MSG_HUMAN",
+        "node_type": "message",
+        "goal": [
+          "Say the goodbye or the handover in one sentence and nothing else."
+        ],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [
+          "Of course, I will pass your request to a person from the BabyNova team so that they can help you. Thank you for your time."
+        ],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "I__ID_TAG_HUMAN",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "I__ID_TAG_HUMAN",
+        "node_type": "action",
+        "goal": [
+          "She asked for a person, so add the tag sofia - agente humano. Silent."
+        ],
+        "do": [
+          "tags = ['sofia - agente humano']",
+          "contact_id = [contact.contact_id]"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "add_tags",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "I__ID_END",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "I__ID_END",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
         "node_id": "CONVERSATION_END",
         "node_type": "terminal",
         "goal": [
@@ -2056,7 +2237,7 @@
         "node_id": "O__OP_END_STOP",
         "node_type": "terminal",
         "goal": [
-          "Close the conversation when the contact asks not to be contacted: the handler already said goodbye. Nothing is promised or registered."
+          "Close the conversation when the contact asks not to be contacted: the handler already said goodbye. The no-ia tag was already added."
         ],
         "do": [],
         "trigger": [],
@@ -2087,6 +2268,24 @@
         "eval": "code",
         "route": [],
         "fallback": []
+      },
+      {
+        "node_id": "I__ID_END_NOIA",
+        "node_type": "terminal",
+        "goal": [
+          "Close the conversation after she asked not to be contacted, since the tag was added."
+        ],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "end_call",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [],
+        "fallback": []
       }
     ]
   },
@@ -2103,11 +2302,20 @@
           "prefiero hablar con alguien del equipo",
           "no quiero hablar con un robot",
           "comuníquenme con una persona real",
+          "quiero ver mis datos personales",
+          "quiero corregir mis datos",
+          "quiero que eliminen mis datos",
+          "eliminen mi número",
+          "bórrenme de la base de datos",
+          "quiero retirar mi autorización",
+          "quiero poner una queja",
+          "tengo un reclamo",
+          "the contact asks to see, correct or delete her personal data, to withdraw her data authorization or to file a complaint (never a plain no, a question about the program or an answer to what the agent just asked)",
           "the contact asks to speak with a person, an advisor or someone from the team instead of the virtual assistant (never a question about the program, the appointment or the process, and never a plain yes or no to what the agent just asked)"
         ],
         "disabled_in": [],
         "say": [
-          "Of course, I will let the BabyNova team know so that a person contacts you. Thank you for your time."
+          "Of course, I will pass your request to a person from the BabyNova team so that they can help you. Thank you for your time."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -2133,14 +2341,12 @@
         "trigger": [
           "no me vuelvan a escribir",
           "no quiero recibir mensajes",
-          "eliminen mi número",
-          "bórrenme de la base de datos",
           "no me contacten más",
           "the contact explicitly asks to stop being contacted or to be removed from the list (never a plain no or no more questions in answer to what the agent just asked)"
         ],
         "disabled_in": [],
         "say": [
-          "Understood, thank you for your time. Have a great day!"
+          "Understood, I will not write to you again. Thank you for your time."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -2149,7 +2355,7 @@
         "eval": "code",
         "route": [
           {
-            "target": "O__OP_END_STOP",
+            "target": "O__OP_TAG_NOIA",
             "condition_text": null,
             "is_mechanical": true,
             "python_expression": null,
@@ -2180,7 +2386,7 @@
         "eval": "code",
         "route": [
           {
-            "target": "O__OP_END_STOP",
+            "target": "O__OP_TAG_NOIA",
             "condition_text": null,
             "is_mechanical": true,
             "python_expression": null,

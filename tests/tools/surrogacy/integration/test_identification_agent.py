@@ -29,7 +29,7 @@ def test_the_conversation_starts_from_the_template_answer_without_greeting_or_co
     assert _targets(nodes["O__OP_TO_ID"]) == {"I__ID_START"}
     first = nodes["I__ID_READ_FIRST"]
     assert first["eval"] == "llm"
-    assert {"I__ID_SET_CC", "I__ID_SET_OTHER", "I__ID_ASK_DOC_TYPE"} == _targets(first)
+    assert {"I__ID_SET_CC", "I__ID_SET_OTHER", "I__ID_ASK_DOC_TYPE", "I__ID_MSG_NOIA", "I__ID_MSG_HUMAN"} == _targets(first)
 
 
 @pytest.mark.parametrize(

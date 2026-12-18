@@ -392,7 +392,10 @@ def find_conversations_needing_closing_message(agent_slug: str, lookback_days: f
 
 
 def claim_conversations_needing_closing_message(
-    agent_slug: str, lookback_days: float, limit: int = 200
+    agent_slug: str,
+    lookback_days: float,
+    limit: int = 200,
+    excluded_states: frozenset[str] = frozenset(),
 ) -> list[dict[str, Any]]:
     """Atomically claims contacts due a closing message to avoid duplicate sends across processes.
 
@@ -404,6 +407,9 @@ def claim_conversations_needing_closing_message(
 
     If sending ultimately fails for a claimed contact, callers should reset the
     mark back to NULL via `reset_closing_message_claim` so a later sweep retries.
+
+    A contact with any conversation whose `current_state` is in `excluded_states` (she asked not to be contacted) is
+    never claimed.
     """
     if not postgres_enabled():
         return []
@@ -419,6 +425,13 @@ def claim_conversations_needing_closing_message(
                   FROM conversations
                   WHERE agent_slug = %s
                     AND closing_message_sent_at IS NULL
+                    AND NOT EXISTS (
+                      SELECT 1 FROM conversations x
+                      WHERE x.agent_slug = conversations.agent_slug
+                        AND x.contact_id = conversations.contact_id
+                        AND x.location_id = conversations.location_id
+                        AND x.current_state = ANY(%s)
+                    )
                     AND last_message_at IS NOT NULL
                     AND last_message_at <= now() - %s::interval
                     AND last_message_at >= now() - %s::interval
@@ -436,6 +449,7 @@ def claim_conversations_needing_closing_message(
                 """,
                 (
                     agent_slug,
+                    sorted(excluded_states),
                     CLOSING_MESSAGE_INACTIVITY_THRESHOLD,
                     f"{lookback_days} days",
                     limit,
