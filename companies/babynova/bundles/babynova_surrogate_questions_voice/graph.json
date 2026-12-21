@@ -1579,6 +1579,387 @@
         "fallback": []
       },
       {
+        "node_id": "Q__SQ_ASK_IDENTIFIED_GENDER",
+        "node_type": "question",
+        "goal": [
+          "Ask how the person identifies and map the answer to exactly one of: male (hombre), female (mujer), other (otro, otra identidad, no binario, prefiero no decir or anything that is not clearly hombre or mujer)."
+        ],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [
+          "¿Te identificas como hombre, mujer u otro?"
+        ],
+        "say_verbatim": true,
+        "execute": null,
+        "store": [
+          "[q__identified_gender] = [q__identified_gender] normalized to exactly one of: male (hombre), female (mujer), other (otro, otra identidad, no binario or prefiero no decir); NULL when unclear"
+        ],
+        "capture": [
+          [
+            "q__identified_gender",
+            "str"
+          ]
+        ],
+        "eval": "code",
+        "route": [
+          {
+            "target": "Q__SQ_DEC_IDENTIFIED_GENDER",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "Q__SQ_DEC_IDENTIFIED_GENDER",
+        "node_type": "decision",
+        "goal": [],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "llm",
+        "route": [
+          {
+            "target": "Q__SQ_SYNC_IDENTIFIED_GENDER",
+            "condition_text": "IF [q__identified_gender] IS NOT NULL -> GO_TO: Q__SQ_SYNC_IDENTIFIED_GENDER",
+            "is_mechanical": false,
+            "python_expression": null,
+            "reason": "eval='llm' forces an LLM-evaluated edge"
+          },
+          {
+            "target": "Q__SQ_SET_GENDER_OTHER",
+            "condition_text": "IF this step has already been tried <MAX_TRY> times without success -> GO_TO: Q__SQ_SET_GENDER_OTHER",
+            "is_mechanical": false,
+            "python_expression": null,
+            "reason": "not a parseable expression: invalid syntax (<unknown>, line 1)"
+          },
+          {
+            "target": "Q__SQ_ASK_IDENTIFIED_GENDER",
+            "condition_text": "IF [q__identified_gender] IS NULL -> GO_TO: Q__SQ_ASK_IDENTIFIED_GENDER",
+            "is_mechanical": false,
+            "python_expression": null,
+            "reason": "eval='llm' forces an LLM-evaluated edge"
+          }
+        ],
+        "fallback": [
+          {
+            "target": "Q__SQ_ASK_IDENTIFIED_GENDER",
+            "condition_text": null,
+            "is_mechanical": false,
+            "python_expression": null,
+            "reason": "eval='llm' forces an LLM-evaluated edge"
+          }
+        ]
+      },
+      {
+        "node_id": "Q__SQ_SET_GENDER_OTHER",
+        "node_type": "registration",
+        "goal": [],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [
+          "[q__identified_gender] = 'other'"
+        ],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "Q__SQ_SYNC_IDENTIFIED_GENDER",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "Q__SQ_SYNC_IDENTIFIED_GENDER",
+        "node_type": "action",
+        "goal": [],
+        "do": [
+          "TOOL CALL: update_custom_field",
+          "name = 'identified_gender', value = [q__identified_gender]"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "update_custom_field",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "Q__SQ_ASK_AGE",
+            "condition_text": "IF [q__identified_gender] == 'female' -> GO_TO: Q__SQ_ASK_AGE",
+            "is_mechanical": true,
+            "python_expression": "q__identified_gender == 'female'",
+            "reason": null
+          },
+          {
+            "target": "Q__SQ_TAG_GENDER_REJECTED",
+            "condition_text": "IF [q__identified_gender] == 'male' -> GO_TO: Q__SQ_TAG_GENDER_REJECTED",
+            "is_mechanical": true,
+            "python_expression": "q__identified_gender == 'male'",
+            "reason": null
+          },
+          {
+            "target": "Q__SQ_TAG_GENDER_REJECTED",
+            "condition_text": "IF [q__identified_gender] == 'other' -> GO_TO: Q__SQ_TAG_GENDER_REJECTED",
+            "is_mechanical": true,
+            "python_expression": "q__identified_gender == 'other'",
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "Q__SQ_TAG_GENDER_REJECTED",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "node_id": "Q__SQ_TAG_GENDER_REJECTED",
+        "node_type": "action",
+        "goal": [
+          "The gender gate rejected the contact: add the CRM rejection tag. Silent: say nothing about it."
+        ],
+        "do": [
+          "TOOL CALL: add_tags",
+          "tags = ['sofia - rechazada']"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "add_tags",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "Q__SQ_BYE_GENDER_NOFIT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "Q__SQ_BYE_GENDER_NOFIT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "node_id": "Q__SQ_BYE_GENDER_NOFIT",
+        "node_type": "message",
+        "goal": [
+          "Explain that the current medical requirements and protocols do not allow continuing the surrogate application, exactly as written."
+        ],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [
+          "Muchas gracias por tu tiempo. Debido a los requisitos médicos y protocolos actuales de este programa, no es posible continuar con tu postulación en esta ocasión. Valoramos mucho tu interés."
+        ],
+        "say_verbatim": true,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "Q__SQ_ASK_FERTILITY_INTEREST",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "Q__SQ_ASK_FERTILITY_INTEREST",
+        "node_type": "question",
+        "goal": [
+          "Ask whether the person is interested in fertility treatments. Map the answer to yes or no."
+        ],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [
+          "¿Estás interesado en nuestros tratamientos de fertilidad?"
+        ],
+        "say_verbatim": true,
+        "execute": null,
+        "store": [],
+        "capture": [
+          [
+            "q__fertility_interest",
+            "Literal[yes, no]"
+          ]
+        ],
+        "eval": "code",
+        "route": [
+          {
+            "target": "Q__SQ_DEC_FERTILITY_INTEREST",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "Q__SQ_DEC_FERTILITY_INTEREST",
+        "node_type": "decision",
+        "goal": [],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "llm",
+        "route": [
+          {
+            "target": "Q__SQ_TAG_FERTILITY_PATIENT",
+            "condition_text": "IF [q__fertility_interest] == 'yes' -> GO_TO: Q__SQ_TAG_FERTILITY_PATIENT",
+            "is_mechanical": false,
+            "python_expression": null,
+            "reason": "eval='llm' forces an LLM-evaluated edge"
+          },
+          {
+            "target": "Q__SQ_TAG_HUMAN_AGENT",
+            "condition_text": "IF [q__fertility_interest] == 'no' -> GO_TO: Q__SQ_TAG_HUMAN_AGENT",
+            "is_mechanical": false,
+            "python_expression": null,
+            "reason": "eval='llm' forces an LLM-evaluated edge"
+          },
+          {
+            "target": "Q__SQ_TAG_HUMAN_AGENT",
+            "condition_text": "IF this step has already been tried <MAX_TRY> times without success -> GO_TO: Q__SQ_TAG_HUMAN_AGENT",
+            "is_mechanical": false,
+            "python_expression": null,
+            "reason": "not a parseable expression: invalid syntax (<unknown>, line 1)"
+          },
+          {
+            "target": "Q__SQ_ASK_FERTILITY_INTEREST",
+            "condition_text": "IF [q__fertility_interest] IS NULL -> GO_TO: Q__SQ_ASK_FERTILITY_INTEREST",
+            "is_mechanical": false,
+            "python_expression": null,
+            "reason": "eval='llm' forces an LLM-evaluated edge"
+          }
+        ],
+        "fallback": [
+          {
+            "target": "Q__SQ_TAG_HUMAN_AGENT",
+            "condition_text": null,
+            "is_mechanical": false,
+            "python_expression": null,
+            "reason": "eval='llm' forces an LLM-evaluated edge"
+          }
+        ]
+      },
+      {
+        "node_id": "Q__SQ_TAG_FERTILITY_PATIENT",
+        "node_type": "action",
+        "goal": [
+          "The contact is interested in fertility treatments: add the fertility patient tag. Silent: say nothing about it."
+        ],
+        "do": [
+          "TOOL CALL: add_tags",
+          "tags = ['sofia - paciente fertilidad']"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "add_tags",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "Q__SQ_TAG_HUMAN_AGENT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "Q__SQ_TAG_HUMAN_AGENT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "node_id": "Q__SQ_TAG_HUMAN_AGENT",
+        "node_type": "action",
+        "goal": [
+          "After the fertility treatment question, always add the human agent tag. Silent: say nothing about it."
+        ],
+        "do": [
+          "TOOL CALL: add_tags",
+          "tags = ['sofia - agente humano']"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "add_tags",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "Q__SQ_END",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "Q__SQ_END",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
         "node_id": "Q__SQ_ASK_AGE",
         "node_type": "question",
         "goal": [],
@@ -4197,7 +4578,7 @@
         "eval": "code",
         "route": [
           {
-            "target": "Q__SQ_ASK_AGE",
+            "target": "Q__SQ_ASK_IDENTIFIED_GENDER",
             "condition_text": null,
             "is_mechanical": true,
             "python_expression": null,
