@@ -57,3 +57,15 @@ templates:
     header_document:
       url: https://files.leadconnectorhq.com/file/6b102aaf6583b3e214cbcb4c/infografia-compensacion-pg.pdf
       filename: Infografia compensación PG.pdf
+
+  # Starts the identification agent. The buttons of the template (Cédula de ciudadanía, Otro) are not part of the body.
+  - name: sofia_document_type
+    language: es
+    body: |-
+      ¡Hola {{1}}! Somos Babynova de programa de portadora de vida.
+
+      🌸 Para confirmar tu cita con nosotros, por favor selecciona tu tipo de documento de identidad en las opciones de abajo. 👇
+
+      Al responder, aceptas la Política de Privacidad y Protección de Datos Personales de Novafem S.A.S. (art. 15 Constitución Política, Ley 1581 de 2012, Decretos 1377 de 2013 y 886 de 2014). Consúltala aquí: https://www.babynovaclinic.com/wp-content/uploads/2026/05/PO-GJ-02-Politica-de-Privacidad-y-Uso-de-Datos-Novafem-V2-27052025.pdf 📄
+
+      ¡Quedamos atentos! ✨
