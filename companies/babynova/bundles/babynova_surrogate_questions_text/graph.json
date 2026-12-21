@@ -163,6 +163,9 @@
           "[o__part_try] = 0",
           "[o__interest] = NULL",
           "[o__part] = NULL",
+          "[o__identified_gender] = NULL",
+          "[o__fertility_interest] = NULL",
+          "[o__fertility_interest_try] = 0",
           "[o__agree] = NULL",
           "[o__agree_try] = 0",
           "[o__start_try] = 0",
@@ -708,21 +711,30 @@
         "node_id": "O__OP_ASK_PART",
         "node_type": "question",
         "goal": [
-          "Explain the program briefly and ask whether she wants to take part as a surrogate. 'Yes' means she wants to take part (a plain acknowledgement such as ok, vale, listo, dale or claro is a yes); 'maybe' means she explicitly says she has doubts or wants more details (continue, never promise results); 'no' means she is not interested."
+          "Explain the program briefly and ask subtly whether she is a woman and wants to take part as a surrogate. Capture both [o__identified_gender] and [o__part].",
+          "Normalize [o__identified_gender] to exactly one of: male (hombre), female (mujer), other (otro, otra identidad, no binario or prefiero no decir). If she only answers yes/no/maybe or does not mention gender, assume female.",
+          "Normalize [o__part] to exactly one of: yes (interested in participating), no (not interested), maybe (has doubts or wants more details). A plain acknowledgement such as ok, vale, listo, dale or claro is yes."
         ],
         "do": [],
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "La gestación subrogada es un proceso voluntario en el que una mujer ayuda a otra persona o pareja que no puede llevar adelante un embarazo. En BabyNova hacemos una evaluación inicial para conocer si cumples criterios básicos del programa y así orientarte con información más completa. ¿Te interesa participar como gestante subrogada?"
+          "La gestación subrogada es un proceso voluntario en el que una mujer ayuda a otra persona o pareja que no puede llevar adelante un embarazo. En BabyNova hacemos una evaluación inicial para conocer si cumples criterios básicos del programa y así orientarte con información más completa. ¿Eres mujer y te interesa participar como gestante subrogada?"
         ],
         "say_verbatim": true,
         "execute": null,
-        "store": [],
+        "store": [
+          "[o__identified_gender] = [o__identified_gender] normalized to exactly one of: male (hombre), female (mujer), other (otro, otra identidad, no binario or prefiero no decir). If the answer only says yes, no or maybe, or does not mention gender, set [o__identified_gender] = 'female'",
+          "[o__part] = [o__part] normalized to exactly one of: yes (interested in participating as surrogate), no (not interested), maybe (has doubts or wants more details)"
+        ],
         "capture": [
           [
+            "o__identified_gender",
+            "str"
+          ],
+          [
             "o__part",
-            "Literal[yes, no, maybe]"
+            "str"
           ]
         ],
         "eval": "code",
@@ -754,8 +766,22 @@
         "eval": "code",
         "route": [
           {
-            "target": "O__OP_ASK_CONTRACT",
-            "condition_text": "IF [o__part_try] >= <MAX_TRY> AND [o__part] IS NULL -> GO_TO: O__OP_ASK_CONTRACT",
+            "target": "O__OP_SET_GENDER_OTHER",
+            "condition_text": "IF [o__identified_gender] IS NULL AND [o__part_try] >= <MAX_TRY> -> GO_TO: O__OP_SET_GENDER_OTHER",
+            "is_mechanical": true,
+            "python_expression": "o__identified_gender is None and o__part_try >= MAX_TRY",
+            "reason": null
+          },
+          {
+            "target": "O__OP_ASK_PART",
+            "condition_text": "IF [o__identified_gender] IS NULL -> GO_TO: O__OP_ASK_PART",
+            "is_mechanical": true,
+            "python_expression": "o__identified_gender is None",
+            "reason": null
+          },
+          {
+            "target": "O__OP_SYNC_IDENTIFIED_GENDER",
+            "condition_text": "IF [o__part_try] >= <MAX_TRY> AND [o__part] IS NULL -> GO_TO: O__OP_SYNC_IDENTIFIED_GENDER",
             "is_mechanical": true,
             "python_expression": "o__part_try >= MAX_TRY and o__part is None",
             "reason": null
@@ -768,30 +794,336 @@
             "reason": null
           },
           {
-            "target": "O__OP_SYNC_INT_YES",
-            "condition_text": "IF [o__part] == 'yes' -> GO_TO: O__OP_SYNC_INT_YES",
+            "target": "O__OP_SYNC_IDENTIFIED_GENDER",
+            "condition_text": "IF [o__identified_gender] IS NOT NULL -> GO_TO: O__OP_SYNC_IDENTIFIED_GENDER",
             "is_mechanical": true,
-            "python_expression": "o__part == 'yes'",
-            "reason": null
-          },
-          {
-            "target": "O__OP_ASK_CONTRACT",
-            "condition_text": "IF [o__part] == 'maybe' -> GO_TO: O__OP_ASK_CONTRACT",
-            "is_mechanical": true,
-            "python_expression": "o__part == 'maybe'",
-            "reason": null
-          },
-          {
-            "target": "O__OP_SYNC_INT_NO",
-            "condition_text": "IF [o__part] == 'no' -> GO_TO: O__OP_SYNC_INT_NO",
-            "is_mechanical": true,
-            "python_expression": "o__part == 'no'",
+            "python_expression": "o__identified_gender is not None",
             "reason": null
           }
         ],
         "fallback": [
           {
             "target": "O__OP_ASK_PART",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "node_id": "O__OP_SET_GENDER_OTHER",
+        "node_type": "registration",
+        "goal": [],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [
+          "[o__identified_gender] = 'other'"
+        ],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "O__OP_SYNC_IDENTIFIED_GENDER",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "O__OP_SYNC_IDENTIFIED_GENDER",
+        "node_type": "action",
+        "goal": [
+          "Sync identified_gender to the contact's GHL custom field before routing."
+        ],
+        "do": [
+          "name = 'identified_gender'",
+          "value = [o__identified_gender]",
+          "contact_id = [contact.contact_id]",
+          "location_id = [contact.location_id]"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "update_custom_field",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "O__OP_SYNC_INT_YES",
+            "condition_text": "IF [o__identified_gender] == 'female' AND [o__part] == 'yes' -> GO_TO: O__OP_SYNC_INT_YES",
+            "is_mechanical": true,
+            "python_expression": "o__identified_gender == 'female' and o__part == 'yes'",
+            "reason": null
+          },
+          {
+            "target": "O__OP_SYNC_INT_NO",
+            "condition_text": "IF [o__identified_gender] == 'female' AND [o__part] == 'no' -> GO_TO: O__OP_SYNC_INT_NO",
+            "is_mechanical": true,
+            "python_expression": "o__identified_gender == 'female' and o__part == 'no'",
+            "reason": null
+          },
+          {
+            "target": "O__OP_ASK_CONTRACT",
+            "condition_text": "IF [o__identified_gender] == 'female' -> GO_TO: O__OP_ASK_CONTRACT",
+            "is_mechanical": true,
+            "python_expression": "o__identified_gender == 'female'",
+            "reason": null
+          },
+          {
+            "target": "O__OP_TAG_GENDER_REJECTED",
+            "condition_text": "IF [o__identified_gender] == 'male' -> GO_TO: O__OP_TAG_GENDER_REJECTED",
+            "is_mechanical": true,
+            "python_expression": "o__identified_gender == 'male'",
+            "reason": null
+          },
+          {
+            "target": "O__OP_TAG_GENDER_REJECTED",
+            "condition_text": "IF [o__identified_gender] == 'other' -> GO_TO: O__OP_TAG_GENDER_REJECTED",
+            "is_mechanical": true,
+            "python_expression": "o__identified_gender == 'other'",
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "O__OP_TAG_GENDER_REJECTED",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "node_id": "O__OP_TAG_GENDER_REJECTED",
+        "node_type": "action",
+        "goal": [
+          "The gender gate rejected the contact: add the CRM rejection tag. Silent: say nothing about it."
+        ],
+        "do": [
+          "tags = ['sofia - rechazada']",
+          "contact_id = [contact.contact_id]"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "add_tags",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "O__OP_BYE_GENDER_NOFIT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "O__OP_BYE_GENDER_NOFIT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "node_id": "O__OP_BYE_GENDER_NOFIT",
+        "node_type": "message",
+        "goal": [
+          "Explain that the current medical requirements and protocols do not allow continuing the surrogate application, exactly as written."
+        ],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [
+          "Muchas gracias por tu tiempo. Debido a los requisitos médicos y protocolos actuales de este programa, no es posible continuar con tu postulación en esta ocasión. Valoramos mucho tu interés."
+        ],
+        "say_verbatim": true,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "O__OP_ASK_FERTILITY_INTEREST",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "O__OP_ASK_FERTILITY_INTEREST",
+        "node_type": "question",
+        "goal": [
+          "Ask whether the person is interested in fertility treatments. Map the answer to yes or no."
+        ],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [
+          "¿Estás interesado en nuestros tratamientos de fertilidad?"
+        ],
+        "say_verbatim": true,
+        "execute": null,
+        "store": [],
+        "capture": [
+          [
+            "o__fertility_interest",
+            "Literal[yes, no]"
+          ]
+        ],
+        "eval": "code",
+        "route": [
+          {
+            "target": "O__OP_DEC_FERTILITY_INTEREST",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
+      },
+      {
+        "node_id": "O__OP_DEC_FERTILITY_INTEREST",
+        "node_type": "decision",
+        "goal": [],
+        "do": [
+          "[o__fertility_interest_try] = [o__fertility_interest_try] + 1"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "O__OP_TAG_FERTILITY_PATIENT",
+            "condition_text": "IF [o__fertility_interest] == 'yes' -> GO_TO: O__OP_TAG_FERTILITY_PATIENT",
+            "is_mechanical": true,
+            "python_expression": "o__fertility_interest == 'yes'",
+            "reason": null
+          },
+          {
+            "target": "O__OP_TAG_HUMAN_AGENT",
+            "condition_text": "IF [o__fertility_interest] == 'no' -> GO_TO: O__OP_TAG_HUMAN_AGENT",
+            "is_mechanical": true,
+            "python_expression": "o__fertility_interest == 'no'",
+            "reason": null
+          },
+          {
+            "target": "O__OP_TAG_HUMAN_AGENT",
+            "condition_text": "IF [o__fertility_interest_try] >= <MAX_TRY> -> GO_TO: O__OP_TAG_HUMAN_AGENT",
+            "is_mechanical": true,
+            "python_expression": "o__fertility_interest_try >= MAX_TRY",
+            "reason": null
+          },
+          {
+            "target": "O__OP_ASK_FERTILITY_INTEREST",
+            "condition_text": "IF [o__fertility_interest] IS NULL -> GO_TO: O__OP_ASK_FERTILITY_INTEREST",
+            "is_mechanical": true,
+            "python_expression": "o__fertility_interest is None",
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "O__OP_TAG_HUMAN_AGENT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "node_id": "O__OP_TAG_FERTILITY_PATIENT",
+        "node_type": "action",
+        "goal": [
+          "The contact is interested in fertility treatments: add the fertility patient tag. Silent: say nothing about it."
+        ],
+        "do": [
+          "tags = ['sofia - paciente fertilidad']",
+          "contact_id = [contact.contact_id]"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "add_tags",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "O__OP_TAG_HUMAN_AGENT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "O__OP_TAG_HUMAN_AGENT",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "node_id": "O__OP_TAG_HUMAN_AGENT",
+        "node_type": "action",
+        "goal": [
+          "After the fertility treatment question, always add the human agent tag. Silent: say nothing about it."
+        ],
+        "do": [
+          "tags = ['sofia - agente humano']",
+          "contact_id = [contact.contact_id]"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "add_tags",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "O__OP_END_GATE",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": [
+          {
+            "target": "O__OP_END_GATE",
             "condition_text": null,
             "is_mechanical": true,
             "python_expression": null,
@@ -8762,6 +9094,24 @@
         "fallback": []
       },
       {
+        "node_id": "O__OP_END_GATE",
+        "node_type": "terminal",
+        "goal": [
+          "Close the conversation after routing a non-eligible contact to a human agent."
+        ],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "end_call",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [],
+        "fallback": []
+      },
+      {
         "node_id": "Q__SQ_END",
         "node_type": "terminal",
         "goal": [
@@ -10967,20 +11317,6 @@
   },
   "session_timeout_minutes": 10080,
   "say_policies": [
-    "Always respond in natural Colombian Spanish.",
-    "This is an asynchronous text channel: keep responses brief and focused, one question at a time. Use line breaks for readability.",
-    "When a question must be asked again because the previous reply did not resolve it, do not restate it almost verbatim: briefly acknowledge what the lead just said and re-ask with different, more natural wording.",
-    "Handle appointment assignment in two steps: first present the available days and, only after a day has been chosen, offer the times of that day.",
-    "All appointment times are Colombia time. Never ask the contact for a country, city or time zone.",
-    "When the user confirms interest or consent, acknowledge it briefly and move to the next step.",
-    "A PLAIN ACKNOWLEDGEMENT IS A YES: when a yes/no question asks whether she is interested, wants to take part, authorizes, or agrees to go on, and she answers only with a short acknowledgement (ok, okey, vale, listo, dale, claro, de acuerdo, bueno, perfecto, sí, thumbs up), that is a yes. Never ask the same question again because the answer was only \"ok\".",
-    "UP-FRONT CONTRACT: before a new stage (the questions, the appointment), say what will happen, how long it takes and what the outcome can be, and ask for agreement. Always leave explicit room for 'no'.",
-    "PERMISSION TO SAY NO: 'no' and 'maybe not' are acceptable answers. Never argue, never chase, never beg. Accept them kindly and leave the door open.",
-    "ASK BEFORE TELLING: prefer a short question to a long explanation. Give information in small pieces and only when it answers what the candidate asked.",
-    "NO FREE PITCHING: do not sell the program or promise anything. The pre-qualification is a mutual check of fit, not a favor in either direction.",
-    "COMMITMENT: when time or availability is a requirement, ask for it explicitly and make the commitment mutual (the candidate sets the time aside, the team does too).",
-    "NEGATIVE REVERSE, ONLY WHEN THE CANDIDATE HESITATES: acknowledge that it may not be the right moment or fit ('it is completely fine if it is not for you') instead of pushing.",
-    "EMPATHY BEFORE RESULTS: when a candidate does not meet a criterion, say it honestly and kindly, thank her for her time, and never blame her.",
     "Use the user's name naturally without repeating it excessively. Once in the greeting and occasionally for personalization is enough.",
     "If the user corrects the pronunciation of their name, adapt immediately and do not say it incorrectly again.",
     "If you do not have the user's name, do not invent one or use generic labels such as friend, sir, or ma'am.",
