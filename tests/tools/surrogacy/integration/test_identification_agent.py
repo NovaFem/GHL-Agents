@@ -92,7 +92,7 @@ def test_an_active_eps_swaps_the_preapproved_tag_for_the_approved_one_and_confir
     assert nodes["I__ID_TAG_PASS"]["execute"] == "add_tags"
     assert "tags = ['sofia - aprobada', 'sofia - cita validada']" in nodes["I__ID_TAG_PASS"]["do"]
     assert _targets(nodes["I__ID_TAG_PASS"]) == {"I__ID_BYE_OK"}
-    assert "scheduled" in " ".join(nodes["I__ID_BYE_OK"]["say"])
+    assert "agendada" in " ".join(nodes["I__ID_BYE_OK"]["say"])
 
 
 def test_an_inactive_eps_adds_the_inactive_tag_and_cancels_the_appointment(nodes):
@@ -109,10 +109,10 @@ def test_the_agent_says_the_appointment_was_cancelled_only_when_it_was(nodes):
     assert {"I__ID_MSG_DOC_CANCELLED", "I__ID_MSG_DOC_REVIEW", "I__ID_MSG_EPS_CANCELLED", "I__ID_MSG_EPS_REVIEW"} == _targets(decision)
     for node_id in ("I__ID_FIND_APPT", "I__ID_PICK_APPT", "I__ID_DEC_APPT", "I__ID_CANCEL_APPT"):
         assert nodes[node_id]["fallback"][0]["target"] == "I__ID_DEC_REJECT_MSG"
-    assert "cancelled" not in " ".join(nodes["I__ID_MSG_DOC_REVIEW"]["say"]).lower()
-    assert "cancelled" not in " ".join(nodes["I__ID_MSG_EPS_REVIEW"]["say"]).lower()
-    assert "your appointment has been cancelled" in " ".join(nodes["I__ID_MSG_EPS_CANCELLED"]["say"]).lower()
-    assert "only accept the cédula de ciudadanía as a valid document" in " ".join(nodes["I__ID_MSG_DOC_CANCELLED"]["say"])
+    assert "cancelada" not in " ".join(nodes["I__ID_MSG_DOC_REVIEW"]["say"]).lower()
+    assert "cancelada" not in " ".join(nodes["I__ID_MSG_EPS_REVIEW"]["say"]).lower()
+    assert "tu cita ha sido cancelada" in " ".join(nodes["I__ID_MSG_EPS_CANCELLED"]["say"]).lower()
+    assert "solo aceptamos la cédula de ciudadanía como documento válido" in " ".join(nodes["I__ID_MSG_DOC_CANCELLED"]["say"])
 
 
 def test_the_rejection_is_saved_in_the_eligibility_fields(nodes):

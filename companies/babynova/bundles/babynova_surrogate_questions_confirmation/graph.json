@@ -126,7 +126,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Sorry, I did not understand your answer. Can you attend your appointment?"
+          "Disculpa, no entendí tu respuesta. ¿Puedes asistir a tu cita?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -316,7 +316,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Understood, I will not write to you again. Thank you for your time."
+          "Entendido, no volveré a escribirte. Gracias por tu tiempo."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -344,7 +344,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Of course, I will pass your request to a person from the BabyNova team so that they can help you. Thank you for your time."
+          "Claro, le pasaré tu solicitud a una persona del equipo de BabyNova para que pueda ayudarte. Gracias por tu tiempo."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -876,7 +876,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "Of course, I will pass your request to a person from the BabyNova team so that they can help you. Thank you for your time."
+          "Claro, le pasaré tu solicitud a una persona del equipo de BabyNova para que pueda ayudarte. Gracias por tu tiempo."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -907,7 +907,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "Understood, I will not write to you again. Thank you for your time."
+          "Entendido, no volveré a escribirte. Gracias por tu tiempo."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -938,7 +938,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "I understand, and I am sorry for the bother. Thank you for your time, have a great day."
+          "Entiendo y lamento la molestia. Gracias por tu tiempo, que tengas un muy buen día."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -971,7 +971,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "In an emergency, please go to an emergency service right away or call your local emergency number. I will close this conversation for your safety."
+          "Si es una emergencia, por favor acude de inmediato a un servicio de urgencias o llama a la línea de emergencias de tu zona. Cerraré esta conversación por tu seguridad."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -997,7 +997,7 @@
           "__FIREWALL__"
         ],
         "say": [
-          "I cannot answer that request. I am an AI assistant. Can you attend your appointment?"
+          "No puedo atender esa solicitud. Soy un asistente de inteligencia artificial. ¿Puedes asistir a tu cita?"
         ],
         "say_verbatim": false,
         "resume_to": "[current_state]"
@@ -1011,7 +1011,7 @@
           "con quién hablo"
         ],
         "say": [
-          "I am <AGENT>, a customer service AI assistant for <COMPANY>, a clinic specialized in fertility and assisted reproduction. I am writing to confirm your appointment: can you attend?"
+          "Soy <AGENT>, asistente de atención con inteligencia artificial de <COMPANY>, una clínica especializada en fertilidad y reproducción asistida. Te escribo para confirmar tu cita: ¿puedes asistir?"
         ],
         "say_verbatim": false,
         "resume_to": "[current_state]"
