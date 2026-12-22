@@ -231,7 +231,23 @@ class TracingToolClient(httpx.Client):
         attempts: list[dict[str, Any]] = []
         started = time.perf_counter()
         for candidate in candidate_urls(str(url), self._route_suffixes):
-            response = self._local_client.post(candidate, *args, json=body_out, **kwargs)
+            try:
+                response = self._local_client.post(candidate, *args, json=body_out, **kwargs)
+            except Exception as exc:  # the endpoint crashed: there is no response, but the call still shows
+                record_event(
+                    self._events,
+                    "tool",
+                    name=candidate.rstrip("/").rsplit("/", 1)[-1],
+                    method="POST",
+                    requested_url=str(url),
+                    url=candidate,
+                    attempts=attempts,
+                    request=body_out,
+                    status="sin respuesta",
+                    response=f"{type(exc).__name__}: {exc}",
+                    ms=round((time.perf_counter() - started) * 1000),
+                )
+                raise
             attempts.append({"url": candidate, "status": response.status_code})
             if response.status_code != 404:
                 first, used = response, candidate

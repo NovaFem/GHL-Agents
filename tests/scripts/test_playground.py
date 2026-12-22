@@ -211,3 +211,20 @@ def test_a_skipped_tool_call_is_shown(client, monkeypatch):
 
     skipped = [e for e in done["timeline"] if e.get("skipped")]
     assert [(e["kind"], e["name"], e["missing"]) for e in skipped] == [("tool", "add_tags", ["contact_id"])]
+
+
+def test_a_call_that_crashes_is_still_shown(client, monkeypatch):
+    """An endpoint that raises leaves no response; the call is recorded anyway and the error keeps propagating."""
+    session = _new(client)
+    harness = server_session(client, session).harness
+
+    def crash(*args, **kwargs):
+        raise RuntimeError("down")
+
+    monkeypatch.setattr(harness.tracing_http_client._local_client, "post", crash)
+
+    with pytest.raises(RuntimeError):
+        harness.tracing_http_client.post(f"{harness.tools_base_url}/check_visa", json={})
+
+    tool = next(e for e in harness.events if e["kind"] == "tool")
+    assert (tool["status"], tool["response"]) == ("sin respuesta", "RuntimeError: down")
