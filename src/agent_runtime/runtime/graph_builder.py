@@ -2341,7 +2341,12 @@ def _make_node_fn(
                     if missing:
                         # The backend would reject the call (HTTP 422 on a null); the flow's own routes
                         # handle the empty result, like a tool that failed.
-                        logger.warning("tool %s skipped in %s: missing %s", node.execute, node.node_id, missing)
+                        # `tool_skipped` lets the local playground show the call that never happened.
+                        logger.warning(
+                            "tool %s skipped in %s: missing %s", node.execute, node.node_id, missing,
+                            extra={"tool_skipped": {"name": node.execute, "node": node.node_id,
+                                                    "missing": missing, "request": inputs}},
+                        )
                         result = {}
                     else:
                         result = executor(**inputs)
