@@ -68,7 +68,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "First I need to finish a few short questions, so we both know the appointment makes sense. It will only take a moment."
+          "Primero necesito terminar unas preguntas cortas, para que ambos sepamos que la cita tiene sentido. Solo tomará un momento."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -229,7 +229,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Hi {{contact.first_name}}, welcome! I am <AGENT>, an artificial intelligence virtual assistant of <COMPANY>."
+          "¡Hola {{contact.first_name}}, bienvenida! Soy <AGENT>, asistente virtual con inteligencia artificial de <COMPANY>."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -257,7 +257,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Hi, welcome! I am <AGENT>, an artificial intelligence virtual assistant of <COMPANY>."
+          "¡Hola, bienvenida! Soy <AGENT>, asistente virtual con inteligencia artificial de <COMPANY>."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1141,7 +1141,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "So we both make good use of our time: I would like to ask you a few short questions, about <PREQUAL_MIN> minutes, to see whether the program is a fit for you. At the end we will both know if it makes sense to schedule an appointment, and if it does not, that is completely fine. Does that sound good to you?"
+          "Para que ambos aprovechemos el tiempo: quisiera hacerte unas preguntas cortas, unos <PREQUAL_MIN> minutos, para ver si el programa es para ti. Al final sabremos si tiene sentido agendar una cita, y si no, está perfectamente bien. ¿Te parece?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1238,7 +1238,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "No pressure at all, it is perfectly fine if this is not the right moment for you. Would you like us to start now, or would you rather leave it for another time?"
+          "Sin ninguna presión, está perfectamente bien si no es el momento para ti. ¿Quieres que empecemos ahora o prefieres dejarlo para otro momento?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1783,7 +1783,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "I completely understand. Without that authorization we cannot continue with the questions, but the door stays open if you change your mind."
+          "Te entiendo perfectamente. Sin esa autorización no podemos continuar con las preguntas, pero la puerta queda abierta si cambias de opinión."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1811,7 +1811,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "No problem, thank you for your time. Whenever you feel like it, write to us here and we will pick it up. Have a great day!"
+          "No hay problema, gracias por tu tiempo. Cuando quieras, escríbenos por aquí y lo retomamos. ¡Que tengas un excelente día!"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1839,7 +1839,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "I understand, thank you for telling me. In that case we will not continue with this program. Have a great day!"
+          "Entiendo, gracias por contármelo. En ese caso no continuaremos con este programa. ¡Que tengas un excelente día!"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1867,7 +1867,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Sorry for the bother. Have a nice day!"
+          "Disculpa la molestia. ¡Que tengas un buen día!"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -2379,7 +2379,7 @@
         "say_verbatim": false,
         "execute": null,
         "store": [
-          "[q__doc_label] = 'citizenship ID (cédula de ciudadanía)' when [q__doc_type] is cedula_ciudadania"
+          "[q__doc_label] = 'cédula de ciudadanía' when [q__doc_type] is cedula_ciudadania"
         ],
         "capture": [],
         "eval": "code",
@@ -2404,7 +2404,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "What is your [q__doc_label] number?"
+          "¿Cuál es tu número de [q__doc_label]?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -2729,7 +2729,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "How old are you?"
+          "¿Cuántos años tienes?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -2844,7 +2844,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "What is your nationality?"
+          "¿Cuál es tu nacionalidad?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -2981,7 +2981,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Which city or municipality do you live in?"
+          "¿En qué ciudad o municipio vives?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -3020,7 +3020,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "I did not understand you. Could you tell me again which city or municipality you live in?"
+          "No te entendí. ¿Me repites en qué ciudad o municipio vives?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -3197,7 +3197,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Tell me a little about your family, how many children do you have?"
+          "Cuéntame un poco de tu familia, ¿cuántos hijos tienes?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -3312,7 +3312,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "When was your last birth?"
+          "¿Cuándo fue tu último parto?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -3453,7 +3453,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Was your last birth by C-section or a natural birth?"
+          "¿Tu último parto fue por cesárea o natural?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -3567,7 +3567,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "How many C-sections have you had in total?"
+          "¿Cuántas cesáreas has tenido en total?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -3682,7 +3682,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Have you ever had an abortion?"
+          "¿Has tenido algún aborto?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -3797,7 +3797,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Do you have, or have you ever had, a history of preeclampsia?"
+          "¿Tienes o has tenido antecedentes de preeclampsia?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -3911,7 +3911,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "How much do you weigh right now, in kilos?"
+          "¿Cuánto pesas actualmente, en kilos?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -4025,7 +4025,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "How tall are you, in centimeters?"
+          "¿Cuánto mides, en centímetros?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -4540,7 +4540,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Do you have the time available to attend your medical appointments?"
+          "¿Tienes disponibilidad de tiempo para asistir a tus citas médicas?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -5973,7 +5973,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Understood, thank you very much for your time. If you change your mind, write to us here and we will gladly pick it up. Have a great day!"
+          "Entendido, muchas gracias por tu tiempo. Si cambias de opinión, escríbenos por aquí y con gusto lo retomamos. ¡Que tengas un excelente día!"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -6090,7 +6090,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Thank you very much for your time. At this moment we cannot continue with the process. Have a great day!"
+          "Muchas gracias por tu tiempo. En este momento no podemos continuar con el proceso. ¡Que tengas un excelente día!"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -6181,7 +6181,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Thank you for your time. We could not complete your pre-qualification with the information received. If you want to pick it up later, write to us and we will gladly continue. Have a great day!"
+          "Gracias por tu tiempo. No pudimos completar tu precalificación con la información recibida. Si quieres retomarla más adelante, escríbenos y con gusto continuamos. ¡Que tengas un excelente día!"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -6264,7 +6264,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Do you have any questions, or shall we schedule your appointment?"
+          "¿Tienes alguna pregunta o agendamos tu cita?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -6380,7 +6380,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Just to make sure I understand: would you like to schedule your appointment now, or is there anything else you'd like to ask or tell me?"
+          "Para asegurarme de entenderte: ¿quieres agendar tu cita ahora o hay algo más que quieras preguntar o contarme?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -6434,7 +6434,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Of course, what would you like to know?"
+          "Claro, ¿qué te gustaría saber?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -6690,7 +6690,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "I can't confirm that from here. If your question is about the surrogacy process, the <COMPANY> team can clarify it for you during the appointment."
+          "Eso no te lo puedo confirmar desde aquí. Si tu pregunta es sobre el proceso de subrogación, el equipo de <COMPANY> puede aclarártelo durante la cita."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -6764,7 +6764,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "You have asked some great questions. To make sure you get the best answers, our team will go through anything that is left during your appointment."
+          "Has hecho muy buenas preguntas. Para que tengas las mejores respuestas, nuestro equipo revisará lo que falte durante tu cita."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -6792,7 +6792,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "I can see you have a few questions. Our advisor can go through all of them during your appointment."
+          "Veo que tienes algunas preguntas. Nuestro asesor puede resolverlas todas durante tu cita."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -6844,7 +6844,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Do you have any other questions?"
+          "¿Tienes alguna otra pregunta?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -7175,7 +7175,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "To create the appointment, could you confirm your full name?"
+          "Para crear la cita, ¿me confirmas tu nombre completo?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -7335,7 +7335,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Right now I can't find open spaces for the next few days. Please write to us again in a little while and we will find a space for you."
+          "En este momento no encuentro espacios disponibles en los próximos días. Escríbenos de nuevo en un rato y te buscamos un espacio."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -7421,7 +7421,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "I have availability on these dates:\n\n[sc__available_slots]"
+          "Tengo disponibilidad en estas fechas:\n\n[sc__available_slots]"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -7449,7 +7449,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Which day works best for you?"
+          "¿Qué día te queda mejor?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -7567,7 +7567,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "I'm sorry, that date is not valid."
+          "Lo siento, esa fecha no es válida."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -7626,7 +7626,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Which of these times works best for you? You can also tell me another date, or ask me to show the available dates again."
+          "¿Cuál de estos horarios te queda mejor? También puedes decirme otra fecha o pedirme que te muestre de nuevo las fechas disponibles."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -7884,7 +7884,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "These are the times available in that part of the day:\n\n[sc__available_slots]"
+          "Estos son los horarios disponibles en esa parte del día:\n\n[sc__available_slots]"
         ],
         "say_verbatim": true,
         "execute": null,
@@ -7912,7 +7912,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Sorry, I couldn't find that time among the available ones. Please tell me one of the times on the list, or say the first or the last one of the morning or the afternoon."
+          "Disculpa, no encontré ese horario entre los disponibles. Por favor dime uno de los horarios de la lista, o el primero o el último de la mañana o de la tarde."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -8077,7 +8077,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "That time is no longer available. Let me check the current availability."
+          "Ese horario ya no está disponible. Voy a revisar la disponibilidad actual."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -8140,7 +8140,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Before creating the appointment, I confirm the summary:\n\n🗓️ [sc__day_full]\n├─ 🕐 [sc__slot] (24h)\n├─ 🌎 [sc__location_label]\n└─ 👤 [sc__c_name]"
+          "Antes de crear la cita, te confirmo el resumen:\n\n🗓️ [sc__day_full]\n├─ 🕐 [sc__slot] (24h)\n├─ 🌎 [sc__location_label]\n└─ 👤 [sc__c_name]"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -8169,7 +8169,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Do you confirm that this information is correct to create the appointment?"
+          "¿Me confirmas que esta información es correcta para crear la cita?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -8271,7 +8271,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Sure. Which detail would you like to correct?"
+          "Claro. ¿Qué dato quieres corregir?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -8607,7 +8607,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "I'm sorry, it was not possible to create the appointment at this time."
+          "Lo siento, no fue posible crear la cita en este momento."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -8635,7 +8635,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Would you like us to look for another availability option now?"
+          "¿Quieres que busquemos otra opción de horario ahora?"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -8870,7 +8870,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Perfect, your appointment is scheduled for [sc__day_label] at [sc__slot] (Colombia time). We will see you at <APPT_ADDRESS>. If you arrive 15 minutes early, for attending you will receive a compensation of $20,000 COP; the details will reach you on WhatsApp. We also recommend that you start requesting your preconception appointment through your EPS."
+          "Perfecto, tu cita quedó agendada para el [sc__day_label] a las [sc__slot] (hora de Colombia). Te esperamos en <APPT_ADDRESS>. Si llegas 15 minutos antes, por asistir recibirás una compensación de $20.000 COP; los detalles te llegarán por WhatsApp. También te recomendamos empezar a pedir tu cita preconcepcional a través de tu EPS."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -8898,7 +8898,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "One last thing: this appointment is a commitment for you and for our expert, so please don't let this opportunity slip away."
+          "Una última cosa: esta cita es un compromiso para ti y para nuestro experto, así que no dejes pasar esta oportunidad."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -8963,7 +8963,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "No problem, we can leave the appointment for another moment. Whenever you want to take the next step, write to us here and we will find a space for you."
+          "No hay problema, podemos dejar la cita para otro momento. Cuando quieras dar el siguiente paso, escríbenos por aquí y te buscamos un espacio."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -8991,7 +8991,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Thank you for contacting <COMPANY>. Have a wonderful day!"
+          "Gracias por contactar a <COMPANY>. ¡Que tengas un excelente día!"
         ],
         "say_verbatim": false,
         "execute": "end_call",
@@ -9029,7 +9029,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Thank you for your time. Have a good day!"
+          "Gracias por tu tiempo. ¡Que tengas un buen día!"
         ],
         "say_verbatim": false,
         "execute": "end_call",
@@ -9175,7 +9175,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "Of course, I will pass your request to a person from the BabyNova team so that they can help you. Thank you for your time."
+          "Claro, le pasaré tu solicitud a una persona del equipo de BabyNova para que pueda ayudarte. Gracias por tu tiempo."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -9206,7 +9206,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "Understood, I will not write to you again. Thank you for your time."
+          "Entendido, no volveré a escribirte. Gracias por tu tiempo."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -9245,7 +9245,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "I understand, and I am sorry for the bother. Thank you for your time, have a great day."
+          "Entiendo y lamento la molestia. Gracias por tu tiempo, que tengas un muy buen día."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -9296,7 +9296,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "Of course, I will correct it."
+          "Claro, lo corrijo."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -9336,7 +9336,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "I understand, sorry for the bother. We will register that this number does not match."
+          "Entiendo, disculpa la molestia. Registraremos que este número no corresponde."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -9368,7 +9368,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "Thank you. For privacy reasons I need to speak directly with the account holder about a personal matter, so please ask her to write to us here."
+          "Gracias. Por privacidad necesito hablar directamente con la persona titular sobre un asunto personal, así que por favor pídele que nos escriba por aquí."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -9401,7 +9401,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "No problem at all. Write to us whenever you have more time and we will continue from here. Have a great day!"
+          "No hay problema. Escríbenos cuando tengas más tiempo y continuamos desde aquí. ¡Que tengas un excelente día!"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -9477,7 +9477,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "Of course, I will repeat it."
+          "Claro, te lo repito."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -9545,7 +9545,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "Are you still there? I have not received your answer."
+          "¿Sigues ahí? No he recibido tu respuesta."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -9588,7 +9588,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "In an emergency, please go to an emergency service right away or call your local emergency number. I will close this conversation for your safety."
+          "Si es una emergencia, por favor acude de inmediato a un servicio de urgencias o llama a la línea de emergencias de tu zona. Cerraré esta conversación por tu seguridad."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -9622,7 +9622,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "I cannot give diagnoses or medical recommendations through this channel. If you wish, we can continue with the pre-qualification, and the right team will go over your medical questions later."
+          "Por este canal no puedo dar diagnósticos ni recomendaciones médicas. Si quieres, continuamos con la precalificación y el equipo indicado revisará tus preguntas médicas más adelante."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -9656,7 +9656,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "In this conversation we do not handle payments or ask for bank details. We can keep going with the pre-qualification."
+          "En esta conversación no gestionamos pagos ni pedimos datos bancarios. Podemos seguir con la precalificación."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -9688,7 +9688,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "We do not give detailed legal advice in this conversation. If you move forward, the right team will go over the legal aspects with you."
+          "En esta conversación no damos asesoría legal detallada. Si continúas, el equipo indicado revisará contigo los aspectos legales."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -9723,7 +9723,7 @@
           "O__OP_ASK_CONSENT"
         ],
         "say": [
-          "Understood, thank you for being honest with me, it is a perfectly valid decision. If you change your mind, write to us here and we will pick it up whenever you want."
+          "Entendido, gracias por tu sinceridad, es una decisión totalmente válida. Si cambias de opinión, escríbenos por aquí y lo retomamos cuando quieras."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -9783,7 +9783,7 @@
           "__FIREWALL__"
         ],
         "say": [
-          "I cannot answer that request. I am an AI assistant. Can I help you with something else related to your process?"
+          "No puedo atender esa solicitud. Soy un asistente de inteligencia artificial. ¿Te puedo ayudar con algo más sobre tu proceso?"
         ],
         "say_verbatim": false,
         "resume_to": "[current_state]"
@@ -9797,7 +9797,7 @@
           "con quién hablo"
         ],
         "say": [
-          "I am <AGENT>, a customer service AI assistant for <COMPANY>, a clinic specialized in fertility and assisted reproduction."
+          "Soy <AGENT>, asistente de atención con inteligencia artificial de <COMPANY>, una clínica especializada en fertilidad y reproducción asistida."
         ],
         "say_verbatim": false,
         "resume_to": "[current_state]"
@@ -9811,7 +9811,7 @@
           "quién les dio mi número"
         ],
         "say": [
-          "I understand your concern. Your data is processed under our personal data policy. If you wish, we can also register that you do not want more messages from us."
+          "Entiendo tu inquietud. Tus datos se tratan según nuestra política de datos personales. Si quieres, también podemos registrar que no deseas recibir más mensajes nuestros."
         ],
         "say_verbatim": false,
         "resume_to": "[current_state]"
@@ -9825,7 +9825,7 @@
           "cómo protegen mi información"
         ],
         "say": [
-          "Your personal data is treated confidentially under Colombian data protection law. We do not share medical or personal information with third parties without authorization."
+          "Tus datos personales se tratan de forma confidencial según la ley colombiana de protección de datos. No compartimos información médica ni personal con terceros sin autorización."
         ],
         "say_verbatim": false,
         "resume_to": "[current_state]"
@@ -9839,7 +9839,7 @@
           "son muchas preguntas"
         ],
         "say": [
-          "It is just a few basic questions. It should take about <PREQUAL_MIN> minutes."
+          "Son solo unas preguntas básicas. Debería tomar unos <PREQUAL_MIN> minutos."
         ],
         "say_verbatim": false,
         "resume_to": "[current_state]"
@@ -9853,7 +9853,7 @@
           "puedo no responder"
         ],
         "say": [
-          "No, it is not mandatory. You decide whether to continue. If you prefer, we can also register that you do not want more messages."
+          "No, no es obligatorio. Tú decides si continúas. Si prefieres, también podemos registrar que no deseas recibir más mensajes."
         ],
         "say_verbatim": false,
         "resume_to": "[current_state]"
@@ -9867,7 +9867,7 @@
           "no quiero autorizar mis datos"
         ],
         "say": [
-          "You can choose not to authorize. Without your authorization we cannot continue the conversation or process your answers."
+          "Puedes decidir no autorizar. Sin tu autorización no podemos continuar la conversación ni procesar tus respuestas."
         ],
         "say_verbatim": false,
         "resume_to": "[current_state]"
@@ -9881,7 +9881,7 @@
           "me garantizan participar"
         ],
         "say": [
-          "No. This is only an initial pre-qualification. Participation depends on a later evaluation by the <COMPANY> team."
+          "No. Esta es solo una precalificación inicial. La participación depende de una evaluación posterior del equipo de <COMPANY>."
         ],
         "say_verbatim": false,
         "resume_to": "[current_state]"
@@ -9895,7 +9895,7 @@
           "qué edad debo tener"
         ],
         "say": [
-          "For this initial pre-qualification the required age range is between 19 and 37 years."
+          "Para esta precalificación inicial, el rango de edad requerido es entre 19 y 37 años."
         ],
         "say_verbatim": false,
         "resume_to": "[current_state]"
@@ -9909,7 +9909,7 @@
           "qué municipios"
         ],
         "say": [
-          "The enabled municipalities are <CITIES>."
+          "Los municipios habilitados son <CITIES>."
         ],
         "say_verbatim": false,
         "resume_to": "[current_state]"
@@ -9924,7 +9924,7 @@
           "ubicación"
         ],
         "say": [
-          "We are located in Bogotá, at <APPT_ADDRESS>."
+          "Estamos ubicados en Bogotá, en <APPT_ADDRESS>."
         ],
         "say_verbatim": false,
         "resume_to": "[current_state]"
@@ -9939,7 +9939,7 @@
           "cuanto tiempo dura la cita"
         ],
         "say": [
-          "It is a short appointment."
+          "Es una cita corta."
         ],
         "say_verbatim": false,
         "resume_to": "[current_state]"
@@ -11317,6 +11317,20 @@
   },
   "session_timeout_minutes": 10080,
   "say_policies": [
+    "Always respond in natural Colombian Spanish.",
+    "This is an asynchronous text channel: keep responses brief and focused, one question at a time. Use line breaks for readability.",
+    "When a question must be asked again because the previous reply did not resolve it, do not restate it almost verbatim: briefly acknowledge what the lead just said and re-ask with different, more natural wording.",
+    "Handle appointment assignment in two steps: first present the available days and, only after a day has been chosen, offer the times of that day.",
+    "All appointment times are Colombia time. Never ask the contact for a country, city or time zone.",
+    "When the user confirms interest or consent, acknowledge it briefly and move to the next step.",
+    "A PLAIN ACKNOWLEDGEMENT IS A YES: when a yes/no question asks whether she is interested, wants to take part, authorizes, or agrees to go on, and she answers only with a short acknowledgement (ok, okey, vale, listo, dale, claro, de acuerdo, bueno, perfecto, sí, thumbs up), that is a yes. Never ask the same question again because the answer was only \"ok\".",
+    "UP-FRONT CONTRACT: before a new stage (the questions, the appointment), say what will happen, how long it takes and what the outcome can be, and ask for agreement. Always leave explicit room for 'no'.",
+    "PERMISSION TO SAY NO: 'no' and 'maybe not' are acceptable answers. Never argue, never chase, never beg. Accept them kindly and leave the door open.",
+    "ASK BEFORE TELLING: prefer a short question to a long explanation. Give information in small pieces and only when it answers what the candidate asked.",
+    "NO FREE PITCHING: do not sell the program or promise anything. The pre-qualification is a mutual check of fit, not a favor in either direction.",
+    "COMMITMENT: when time or availability is a requirement, ask for it explicitly and make the commitment mutual (the candidate sets the time aside, the team does too).",
+    "NEGATIVE REVERSE, ONLY WHEN THE CANDIDATE HESITATES: acknowledge that it may not be the right moment or fit ('it is completely fine if it is not for you') instead of pushing.",
+    "EMPATHY BEFORE RESULTS: when a candidate does not meet a criterion, say it honestly and kindly, thank her for her time, and never blame her.",
     "Use the user's name naturally without repeating it excessively. Once in the greeting and occasionally for personalization is enough.",
     "If the user corrects the pronunciation of their name, adapt immediately and do not say it incorrectly again.",
     "If you do not have the user's name, do not invent one or use generic labels such as friend, sir, or ma'am.",

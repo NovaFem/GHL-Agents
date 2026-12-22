@@ -455,7 +455,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Thank you for your time. Have a good day!"
+          "Gracias por tu tiempo. ¡Que tengas un buen día!"
         ],
         "say_verbatim": false,
         "execute": "end_call",
@@ -1045,7 +1045,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Thank you for contacting <COMPANY>. Have a wonderful day!"
+          "Gracias por contactar a <COMPANY>. ¡Que tengas un excelente día!"
         ],
         "say_verbatim": false,
         "execute": "end_call",
@@ -1137,7 +1137,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "Of course, I will pass your request to a person from the BabyNova team so that they can help you. Thank you for your time."
+          "Claro, le pasaré tu solicitud a una persona del equipo de BabyNova para que pueda ayudarte. Gracias por tu tiempo."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1168,7 +1168,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "Understood, I will not write to you again. Thank you for your time."
+          "Entendido, no volveré a escribirte. Gracias por tu tiempo."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1199,7 +1199,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "I understand, and I am sorry for the bother. Thank you for your time, have a great day."
+          "Entiendo y lamento la molestia. Gracias por tu tiempo, que tengas un muy buen día."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1231,7 +1231,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "I understand, sorry for the bother. We will register that this number does not match."
+          "Entiendo, disculpa la molestia. Registraremos que este número no corresponde."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1263,7 +1263,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "Thank you. For privacy reasons I need to speak directly with the account holder about a personal matter, so please ask her to write to us here."
+          "Gracias. Por privacidad necesito hablar directamente con la persona titular sobre un asunto personal, así que por favor pídele que nos escriba por aquí."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1296,7 +1296,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "No problem at all. Write to us whenever you have more time and we will continue from here. Have a great day!"
+          "No hay problema. Escríbenos cuando tengas más tiempo y continuamos desde aquí. ¡Que tengas un excelente día!"
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1330,7 +1330,7 @@
           "MR_ASK_CONSENT"
         ],
         "say": [
-          "The specialized team will explain all of that in detail. First tell me which option interests you, so I can send you to the right team."
+          "El equipo especializado te explicará todo eso en detalle. Primero cuéntame qué opción te interesa, para enviarte con el equipo indicado."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1361,7 +1361,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "Are you still there? I have not received your answer."
+          "¿Sigues ahí? No he recibido tu respuesta."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1402,7 +1402,7 @@
         ],
         "disabled_in": [],
         "say": [
-          "In an emergency, please go to an emergency service right away or call your local emergency number. I will close this conversation for your safety."
+          "Si es una emergencia, por favor acude de inmediato a un servicio de urgencias o llama a la línea de emergencias de tu zona. Cerraré esta conversación por tu seguridad."
         ],
         "say_verbatim": false,
         "execute": null,
@@ -1428,7 +1428,7 @@
           "__FIREWALL__"
         ],
         "say": [
-          "I cannot answer that request. I am an AI assistant and I only help you reach the right team at <COMPANY>."
+          "No puedo atender esa solicitud. Soy un asistente de inteligencia artificial y solo te ayudo a llegar al equipo indicado de <COMPANY>."
         ],
         "say_verbatim": false,
         "resume_to": "[current_state]"
@@ -1442,7 +1442,7 @@
           "con quién hablo"
         ],
         "say": [
-          "I am <AGENT>, an AI virtual assistant of <COMPANY>, a clinic specialized in fertility and assisted reproduction. I help you reach the right team."
+          "Soy <AGENT>, asistente virtual con inteligencia artificial de <COMPANY>, una clínica especializada en fertilidad y reproducción asistida. Te ayudo a llegar al equipo indicado."
         ],
         "say_verbatim": false,
         "resume_to": "[current_state]"
@@ -1456,7 +1456,7 @@
           "cómo protegen mi información"
         ],
         "say": [
-          "Your personal data is treated confidentially under Colombian data protection law. We do not share your information with third parties without authorization."
+          "Tus datos personales se tratan de forma confidencial según la ley colombiana de protección de datos. No compartimos tu información con terceros sin autorización."
         ],
         "say_verbatim": false,
         "resume_to": "[current_state]"
@@ -1470,7 +1470,7 @@
           "no quiero autorizar mis datos"
         ],
         "say": [
-          "You can choose not to authorize. Without your authorization we cannot continue the conversation."
+          "Puedes decidir no autorizar. Sin tu autorización no podemos continuar la conversación."
         ],
         "say_verbatim": false,
         "resume_to": "[current_state]"
