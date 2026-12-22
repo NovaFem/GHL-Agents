@@ -18,6 +18,9 @@ from agent_backend.builtin_tools.endpoints import (
     validate_document_number,
 )
 from agent_backend.builtin_tools.endpoints import (
+    agent_transfer as agent_transfer_endpoint,
+)
+from agent_backend.builtin_tools.endpoints import (
     echo as echo_endpoint,
 )
 from agent_backend.builtin_tools.endpoints import (
@@ -154,4 +157,12 @@ router.add_api_route(
     methods=["POST"],
     response_model=InputPayloadResponse,
     tags=["utils.input_payload"],
+)
+
+router.add_api_route(
+    "/agent-transfer",
+    agent_transfer_endpoint.agent_transfer,
+    methods=["POST"],
+    response_model=agent_transfer_endpoint.AgentTransferResponse,
+    tags=["utils.agent_transfer"],
 )

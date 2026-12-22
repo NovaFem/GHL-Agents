@@ -167,5 +167,28 @@
         "description": "Mensaje de error si la operación falló."
       }
     ]
+  },
+  {
+    "name": "agent_transfer",
+    "description": "Transfiere la llamada en curso a otro agente de la plataforma, conservando el contexto de la conversación.",
+    "notes": [
+      "MANDATORY EXECUTION: ejecútala solo cuando el flujo lo pida, en ese mismo momento.",
+      "BEHAVIOUR: después de una transferencia correcta no digas nada más y no ejecutes end_call; la llamada sigue con el otro agente.",
+      "SILENT ACTION: nunca menciones la herramienta."
+    ],
+    "inputs": [
+      {
+        "name": "agent_name",
+        "required": true,
+        "description": "Nombre exacto del agente al que se transfiere, tal como está en la plataforma."
+      }
+    ],
+    "outputs": [
+      {
+        "name": "success",
+        "required": true,
+        "description": "Indica si la transferencia se inició."
+      }
+    ]
   }
 ]

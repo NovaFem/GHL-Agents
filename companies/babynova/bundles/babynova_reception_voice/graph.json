@@ -739,7 +739,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "¡Perfecto! En un momento el equipo del programa de gestación subrogada se comunica contigo."
+          "¡Perfecto! Te comunico ahora con Sofía, del programa de gestación subrogada."
         ],
         "say_verbatim": true,
         "execute": null,
@@ -778,7 +778,7 @@
         "eval": "code",
         "route": [
           {
-            "target": "MR_BYE",
+            "target": "SM__TRANSFER",
             "condition_text": null,
             "is_mechanical": true,
             "python_expression": null,
@@ -787,13 +787,85 @@
         ],
         "fallback": [
           {
-            "target": "MR_BYE",
+            "target": "SM__TRANSFER",
             "condition_text": null,
             "is_mechanical": true,
             "python_expression": null,
             "reason": null
           }
         ]
+      },
+      {
+        "node_id": "SM__TRANSFER",
+        "node_type": "action",
+        "goal": [
+          "Transfer the call to <AGENT_SOFIA> right now: say nothing before or after, and do not end the call."
+        ],
+        "do": [
+          "TOOL CALL: agent_transfer",
+          "agent_name = '<AGENT_SOFIA>'"
+        ],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": "agent_transfer",
+        "store": [],
+        "capture": [],
+        "eval": "llm",
+        "route": [
+          {
+            "target": "SM__MSG_FAILED",
+            "condition_text": "IF agent_transfer failed -> GO_TO: SM__MSG_FAILED",
+            "is_mechanical": false,
+            "python_expression": null,
+            "reason": "not a parseable expression: invalid syntax (<unknown>, line 1)"
+          },
+          {
+            "target": "TRANSFERRED_END",
+            "condition_text": null,
+            "is_mechanical": false,
+            "python_expression": null,
+            "reason": "eval='llm' forces an LLM-evaluated edge"
+          }
+        ],
+        "fallback": [
+          {
+            "target": "SM__MSG_FAILED",
+            "condition_text": null,
+            "is_mechanical": false,
+            "python_expression": null,
+            "reason": "eval='llm' forces an LLM-evaluated edge"
+          }
+        ]
+      },
+      {
+        "node_id": "SM__MSG_FAILED",
+        "node_type": "message",
+        "goal": [
+          "The call could not be transferred: tell her the team of the program will contact her."
+        ],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [
+          "No pude comunicarte en este momento. El equipo del programa se comunicará contigo."
+        ],
+        "say_verbatim": true,
+        "execute": null,
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [
+          {
+            "target": "MR_BYE",
+            "condition_text": null,
+            "is_mechanical": true,
+            "python_expression": null,
+            "reason": null
+          }
+        ],
+        "fallback": []
       },
       {
         "node_id": "ED__MSG",
@@ -1051,6 +1123,24 @@
         "say": [],
         "say_verbatim": false,
         "execute": "end_call",
+        "store": [],
+        "capture": [],
+        "eval": "code",
+        "route": [],
+        "fallback": []
+      },
+      {
+        "node_id": "TRANSFERRED_END",
+        "node_type": "terminal",
+        "goal": [
+          "The call was transferred to another agent: say nothing and do not call end_call."
+        ],
+        "do": [],
+        "trigger": [],
+        "disabled_in": [],
+        "say": [],
+        "say_verbatim": false,
+        "execute": null,
         "store": [],
         "capture": [],
         "eval": "code",
@@ -1596,6 +1686,33 @@
         "SOURCE OF TRUTH: usa success para confirmar que GHL aceptó el cambio; tags_added dice cuáles se agregaron realmente (vacía si el contacto ya las tenía todas).",
         "SILENT ACTION: nunca le digas a la persona que le estás agregando etiquetas."
       ]
+    },
+    {
+      "name": "agent_transfer",
+      "description": "Transfiere la llamada en curso a otro agente de la plataforma, conservando el contexto de la conversación.",
+      "inputs": [
+        {
+          "name": "agent_name",
+          "required": true,
+          "description": "Nombre exacto del agente al que se transfiere, tal como está en la plataforma.",
+          "type_expr": "str",
+          "examples": []
+        }
+      ],
+      "outputs": [
+        {
+          "name": "success",
+          "required": true,
+          "description": "Indica si la transferencia se inició.",
+          "type_expr": "bool",
+          "examples": []
+        }
+      ],
+      "notes": [
+        "MANDATORY EXECUTION: ejecútala solo cuando el flujo lo pida, en ese mismo momento.",
+        "BEHAVIOUR: después de una transferencia correcta no digas nada más y no ejecutes end_call; la llamada sigue con el otro agente.",
+        "SILENT ACTION: nunca menciones la herramienta."
+      ]
     }
   ],
   "constants": {
@@ -1605,6 +1722,7 @@
     "MAX_REPEAT": "3",
     "MAX_NOINPUT": "3",
     "DATA_POLICY_VERSION": "PO-GJ-02 v002",
+    "AGENT_SOFIA": "Sofia",
     "TAG_SURROGATE_MOTHER": "maria - madre subrogada",
     "TAG_EGG_DONOR": "maria - donante de ovulos",
     "TAG_INTENDED_PARENT": "maria - subrogacion",
