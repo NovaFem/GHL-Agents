@@ -412,7 +412,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "¿En qué te puedo ayudar hoy? ¿Te interesa ser portadora gestante, donar óvulos, o iniciar un proceso de surrogacy como madre o padre de intención? ¿O ya eres paciente de <COMPANY>?"
+          "¿En qué te puedo ayudar hoy? ¿Te interesa ser portadora gestante, donar óvulos, o iniciar un proceso de subrogación como madre o padre de intención? ¿O ya eres paciente de <COMPANY>?"
         ],
         "say_verbatim": true,
         "execute": null,
@@ -445,7 +445,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Disculpa, no te entendí bien. Cuéntame, ¿cuál de estas opciones te interesa: ser portadora gestante, donar óvulos, un proceso de surrogacy como madre o padre de intención, o ya eres paciente de <COMPANY>?"
+          "Disculpa, no te entendí bien. Cuéntame, ¿cuál de estas opciones te interesa: ser portadora gestante, donar óvulos, un proceso de subrogación como madre o padre de intención, o ya eres paciente de <COMPANY>?"
         ],
         "say_verbatim": true,
         "execute": null,
@@ -739,7 +739,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "¡Perfecto! En un momento el equipo que acompaña los procesos de surrogacy se comunica contigo."
+          "¡Perfecto! En un momento el equipo que acompaña los procesos de subrogación se comunica contigo."
         ],
         "say_verbatim": true,
         "execute": null,
@@ -1605,10 +1605,10 @@
     "MAX_REPEAT": "3",
     "MAX_NOINPUT": "3",
     "DATA_POLICY_VERSION": "PO-GJ-02 v002",
-    "TAG_SURROGATE_MOTHER": "maria - surrogacy mother",
-    "TAG_EGG_DONOR": "maria - egg donor",
-    "TAG_INTENDED_PARENT": "maria - surrogacy",
-    "TAG_PATIENT": "maria - patient",
+    "TAG_SURROGATE_MOTHER": "maria - madre subrogada",
+    "TAG_EGG_DONOR": "maria - donante de ovulos",
+    "TAG_INTENDED_PARENT": "maria - subrogacion",
+    "TAG_PATIENT": "maria - paciente",
     "TAG_HUMAN": "maria - agente humano",
     "WHATSAPP": "tres diez, seis cero nueve, nueve nueve siete nueve",
     "TAG_NOIA": "maria - no ia"

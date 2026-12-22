@@ -477,7 +477,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "¿En qué te puedo ayudar hoy? Responde con el número de la opción o cuéntamelo con tus palabras:\n1. Quiero ser portadora gestante\n2. Quiero donar óvulos\n5. Quiero iniciar un proceso de surrogacy como madre o padre de intención\n9. Ya soy paciente de <COMPANY>"
+          "¿En qué te puedo ayudar hoy? Responde con el número de la opción o cuéntamelo con tus palabras:\n1. Quiero ser portadora gestante\n2. Quiero donar óvulos\n5. Quiero iniciar un proceso de subrogación como madre o padre de intención\n9. Ya soy paciente de <COMPANY>"
         ],
         "say_verbatim": true,
         "execute": null,
@@ -511,7 +511,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Disculpa, no logré entender tu respuesta. Responde con el número de la opción o cuéntamelo con tus palabras:\n1. Quiero ser portadora gestante\n2. Quiero donar óvulos\n5. Quiero iniciar un proceso de surrogacy como madre o padre de intención\n9. Ya soy paciente de <COMPANY>"
+          "Disculpa, no logré entender tu respuesta. Responde con el número de la opción o cuéntamelo con tus palabras:\n1. Quiero ser portadora gestante\n2. Quiero donar óvulos\n5. Quiero iniciar un proceso de subrogación como madre o padre de intención\n9. Ya soy paciente de <COMPANY>"
         ],
         "say_verbatim": true,
         "execute": null,
@@ -813,7 +813,7 @@
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "¡Perfecto! En un momento el equipo que acompaña los procesos de surrogacy continúa contigo por este mismo chat."
+          "¡Perfecto! En un momento el equipo que acompaña los procesos de subrogación continúa contigo por este mismo chat."
         ],
         "say_verbatim": true,
         "execute": null,
@@ -1700,10 +1700,10 @@
     "MAX_TRY": "3",
     "MAX_NOINPUT": "3",
     "DATA_POLICY_VERSION": "PO-GJ-02 v002",
-    "TAG_SURROGATE_MOTHER": "maria - surrogacy mother",
-    "TAG_EGG_DONOR": "maria - egg donor",
-    "TAG_INTENDED_PARENT": "maria - surrogacy",
-    "TAG_PATIENT": "maria - patient",
+    "TAG_SURROGATE_MOTHER": "maria - madre subrogada",
+    "TAG_EGG_DONOR": "maria - donante de ovulos",
+    "TAG_INTENDED_PARENT": "maria - subrogacion",
+    "TAG_PATIENT": "maria - paciente",
     "TAG_HUMAN": "maria - agente humano",
     "TAG_NOIA": "maria - no ia"
   },
