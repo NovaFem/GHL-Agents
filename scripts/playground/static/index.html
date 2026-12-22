@@ -9,7 +9,7 @@
   --bg: #f6f7f9; --panel: #ffffff; --panel2: #f0f2f5; --text: #1c2128; --muted: #667085; --line: #dde1e7;
   --accent: #0f9d86; --user: #14804a; --user-bg: #e3f5ea; --agent-bg: #eef1f6;
   --llm: #2563eb; --llm-bg: #e8f0ff; --http: #0e8fa8; --http-bg: #e2f6fa; --state: #7c5cc4; --state-bg: #f0eafb;
-  --edit: #b7791f; --edit-bg: #fdf3dc; --err: #c0392b; --err-bg: #fdeceb; --ok: #1a7f37; --warn: #b7791f;
+  --edit: #b7791f; --edit-bg: #fdf3dc; --err: #c0392b; --err-bg: #fdeceb; --skip: #d6006c; --ok: #1a7f37; --warn: #b7791f;
   --radius: 10px; --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
@@ -17,7 +17,7 @@
     --bg: #0f1216; --panel: #171b21; --panel2: #1f242c; --text: #e6e9ee; --muted: #8b95a5; --line: #2a303a;
     --accent: #2dd4bf; --user: #4ade80; --user-bg: #12301f; --agent-bg: #212733;
     --llm: #7aa7ff; --llm-bg: #16233f; --http: #4cc9e0; --http-bg: #10303a; --state: #b79cff; --state-bg: #261f3d;
-    --edit: #f0b955; --edit-bg: #3a2f14; --err: #ff7b6f; --err-bg: #3b1a18; --ok: #4ade80; --warn: #f0b955;
+    --edit: #f0b955; --edit-bg: #3a2f14; --err: #ff7b6f; --err-bg: #3b1a18; --skip: #e8207f; --ok: #4ade80; --warn: #f0b955;
   }
 }
 * { box-sizing: border-box; }
@@ -90,6 +90,10 @@ details.ev > summary .prev { color: var(--muted); font-family: var(--mono); font
 details.ev.llm { --c: var(--llm); --bg-c: var(--llm-bg); } details.ev.tool { --c: var(--http); --bg-c: var(--http-bg); }
 details.ev.state { --c: var(--state); --bg-c: var(--state-bg); } details.ev.edit { --c: var(--edit); --bg-c: var(--edit-bg); }
 details.ev.error { --c: var(--err); --bg-c: var(--err-bg); }
+details.ev.skip { border: 2px solid var(--skip); background: var(--skip); color: #fff; }
+details.ev.skip > summary::before, details.ev.skip > summary .kind, details.ev.skip > summary .meta, details.ev.skip > summary .prev { color: #fff; }
+details.ev.skip > summary .kind { text-transform: uppercase; }
+details.ev.skip .body { background: var(--panel); color: var(--text); }
 details.ev .body { padding: 6px 12px 10px; display: grid; gap: 8px; }
 .sec { display: grid; gap: 3px; }
 .sec > .t { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
@@ -335,9 +339,9 @@ function llmEvent(e) {
   return d;
 }
 function skippedToolEvent(e) {
-  const d = el("details", { class: "ev tool" }), why = "falta " + (e.missing || []).join(", ");
-  d.append(el("summary", {}, el("span", { class: "kind", text: "Herramienta" }), el("span", { class: "name", text: e.name }),
-    el("span", { class: "meta warn", text: "omitida: " + why }),
+  const d = el("details", { class: "ev skip" }), why = "falta " + (e.missing || []).join(", ");
+  d.append(el("summary", {}, el("span", { class: "kind", text: "HTTP - Skip" }), el("span", { class: "name", text: e.name }),
+    el("span", { class: "meta", text: "omitida: " + why }),
     el("span", { class: "prev", text: preview(e.request || {}) })));
   lazy(d, () => el("div", { class: "body" },
     el("div", { class: "sec" }, el("div", { class: "t", text: "No se hizo la llamada" }), el("div", { class: "attempts", text: `Nodo ${e.node}: ${why}. En "Entradas" puedes poner el dato y repetir.` })),
@@ -387,7 +391,7 @@ function eventNode(e) {
   switch (e.kind) {
     case "user": case "say": return messageEvent(e);
     case "llm": return state.filters.llm ? llmEvent(e) : null;
-    case "tool": return state.filters.tool ? toolEvent(e) : null;
+    case "tool": return state.filters.tool || e.skipped ? toolEvent(e) : null;
     case "state": return state.filters.state ? stateEvent(e) : null;
     case "edit": return state.filters.edit ? editEvent(e) : null;
     case "error": return errorEvent(e);
