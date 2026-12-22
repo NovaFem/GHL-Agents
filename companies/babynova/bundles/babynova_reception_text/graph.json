@@ -551,29 +551,29 @@
         "eval": "code",
         "route": [
           {
-            "target": "SM__MSG",
-            "condition_text": "IF [service] == 'surrogate_mother' -> GO_TO: SM__MSG",
+            "target": "SM__TAG",
+            "condition_text": "IF [service] == 'surrogate_mother' -> GO_TO: SM__TAG",
             "is_mechanical": true,
             "python_expression": "service == 'surrogate_mother'",
             "reason": null
           },
           {
-            "target": "ED__MSG",
-            "condition_text": "IF [service] == 'egg_donor' -> GO_TO: ED__MSG",
+            "target": "ED__TAG",
+            "condition_text": "IF [service] == 'egg_donor' -> GO_TO: ED__TAG",
             "is_mechanical": true,
             "python_expression": "service == 'egg_donor'",
             "reason": null
           },
           {
-            "target": "IP__MSG",
-            "condition_text": "IF [service] == 'intended_parent' -> GO_TO: IP__MSG",
+            "target": "IP__TAG",
+            "condition_text": "IF [service] == 'intended_parent' -> GO_TO: IP__TAG",
             "is_mechanical": true,
             "python_expression": "service == 'intended_parent'",
             "reason": null
           },
           {
-            "target": "PT__MSG",
-            "condition_text": "IF [service] == 'patient' -> GO_TO: PT__MSG",
+            "target": "PT__TAG",
+            "condition_text": "IF [service] == 'patient' -> GO_TO: PT__TAG",
             "is_mechanical": true,
             "python_expression": "service == 'patient'",
             "reason": null
@@ -776,34 +776,6 @@
         ]
       },
       {
-        "node_id": "SM__MSG",
-        "node_type": "message",
-        "goal": [
-          "She wants to be a surrogate mother: tell her, in one short line, that the team of the surrogacy program will continue the conversation in this same chat."
-        ],
-        "do": [],
-        "trigger": [],
-        "disabled_in": [],
-        "say": [
-          "¡Perfecto! En un momento el equipo del programa de gestación subrogada continúa contigo por este mismo chat."
-        ],
-        "say_verbatim": true,
-        "execute": null,
-        "store": [],
-        "capture": [],
-        "eval": "code",
-        "route": [
-          {
-            "target": "SM__TAG",
-            "condition_text": null,
-            "is_mechanical": true,
-            "python_expression": null,
-            "reason": null
-          }
-        ],
-        "fallback": []
-      },
-      {
         "node_id": "SM__TAG",
         "node_type": "action",
         "goal": [
@@ -839,34 +811,6 @@
             "reason": null
           }
         ]
-      },
-      {
-        "node_id": "ED__MSG",
-        "node_type": "message",
-        "goal": [
-          "She wants to donate eggs: tell her, in one short line, that the team of the egg donation program will continue the conversation in this same chat."
-        ],
-        "do": [],
-        "trigger": [],
-        "disabled_in": [],
-        "say": [
-          "¡Perfecto! En un momento el equipo del programa de donación de óvulos continúa contigo por este mismo chat."
-        ],
-        "say_verbatim": true,
-        "execute": null,
-        "store": [],
-        "capture": [],
-        "eval": "code",
-        "route": [
-          {
-            "target": "ED__TAG",
-            "condition_text": null,
-            "is_mechanical": true,
-            "python_expression": null,
-            "reason": null
-          }
-        ],
-        "fallback": []
       },
       {
         "node_id": "ED__TAG",
@@ -906,34 +850,6 @@
         ]
       },
       {
-        "node_id": "IP__MSG",
-        "node_type": "message",
-        "goal": [
-          "She wants to start a surrogacy process as an intended parent: tell her, in one short line, that the right team will continue the conversation in this same chat."
-        ],
-        "do": [],
-        "trigger": [],
-        "disabled_in": [],
-        "say": [
-          "¡Perfecto! En un momento el equipo que acompaña los procesos de subrogación continúa contigo por este mismo chat."
-        ],
-        "say_verbatim": true,
-        "execute": null,
-        "store": [],
-        "capture": [],
-        "eval": "code",
-        "route": [
-          {
-            "target": "IP__TAG",
-            "condition_text": null,
-            "is_mechanical": true,
-            "python_expression": null,
-            "reason": null
-          }
-        ],
-        "fallback": []
-      },
-      {
         "node_id": "IP__TAG",
         "node_type": "action",
         "goal": [
@@ -969,34 +885,6 @@
             "reason": null
           }
         ]
-      },
-      {
-        "node_id": "PT__MSG",
-        "node_type": "message",
-        "goal": [
-          "She is already a patient: tell her, in one short line, that the team that attends patients will continue in this same chat."
-        ],
-        "do": [],
-        "trigger": [],
-        "disabled_in": [],
-        "say": [
-          "Gracias por avisarme. El equipo que atiende a nuestros pacientes continuará contigo por este mismo chat."
-        ],
-        "say_verbatim": true,
-        "execute": null,
-        "store": [],
-        "capture": [],
-        "eval": "code",
-        "route": [
-          {
-            "target": "PT__TAG",
-            "condition_text": null,
-            "is_mechanical": true,
-            "python_expression": null,
-            "reason": null
-          }
-        ],
-        "fallback": []
       },
       {
         "node_id": "PT__TAG",
