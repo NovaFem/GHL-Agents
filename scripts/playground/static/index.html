@@ -334,7 +334,18 @@ function llmEvent(e) {
     e.error ? section("Error", e.error) : section("Respuesta", pretty(e.response), true)));
   return d;
 }
+function skippedToolEvent(e) {
+  const d = el("details", { class: "ev tool" }), why = "falta " + (e.missing || []).join(", ");
+  d.append(el("summary", {}, el("span", { class: "kind", text: "Herramienta" }), el("span", { class: "name", text: e.name }),
+    el("span", { class: "meta warn", text: "omitida: " + why }),
+    el("span", { class: "prev", text: preview(e.request || {}) })));
+  lazy(d, () => el("div", { class: "body" },
+    el("div", { class: "sec" }, el("div", { class: "t", text: "No se hizo la llamada" }), el("div", { class: "attempts", text: `Nodo ${e.node}: ${why}. En "Entradas" puedes poner el dato y repetir.` })),
+    section("Datos que sí había", pretty(e.request ?? {}), true)));
+  return d;
+}
 function toolEvent(e) {
+  if (e.skipped) return skippedToolEvent(e);
   const d = el("details", { class: "ev tool" });
   d.append(el("summary", {}, el("span", { class: "kind", text: "HTTP" }), el("span", { class: "name", text: e.name }),
     el("span", { class: "meta" }, e.method + " ", el("span", { class: statusClass(e.status), text: String(e.status) }), " · " + fmtMs(e.ms)),

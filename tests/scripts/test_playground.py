@@ -1,5 +1,6 @@
 """scripts/playground: the browser playground's server, on a throw-away copy of a real bundle."""
 
+import logging
 import shutil
 import sys
 from pathlib import Path
@@ -191,3 +192,22 @@ def test_location_default_contact_manual(client, monkeypatch, tmp_path):
     session = _new(client, contact={"contact_id": "c-123"})
 
     assert session["contact"] == {"contact_id": "c-123", "location_id": "LOC-FROM-ENV"}
+
+
+def test_a_skipped_tool_call_is_shown(client, monkeypatch):
+    """A tool the runtime does not call for lack of data still appears in the timeline, with what was missing."""
+    session = _new(client)
+    harness = server_session(client, session).harness
+
+    def start(*args, **kwargs):
+        logging.getLogger("agent_runtime.runtime.graph_builder").warning(
+            "tool skipped",
+            extra={"tool_skipped": {"name": "add_tags", "node": "N", "missing": ["contact_id"], "request": {}}},
+        )
+
+    monkeypatch.setattr(harness, "start", start)
+
+    done = client.post(f"/api/sessions/{session['id']}/messages", json={"text": "hola"}).json()
+
+    skipped = [e for e in done["timeline"] if e.get("skipped")]
+    assert [(e["kind"], e["name"], e["missing"]) for e in skipped] == [("tool", "add_tags", ["contact_id"])]

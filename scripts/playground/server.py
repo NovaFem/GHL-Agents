@@ -9,18 +9,20 @@ shows each call compressed; the detail is in the event itself.
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 import threading
 import time
 import uuid
 from collections.abc import Callable
+from contextvars import ContextVar
 from pathlib import Path
 from typing import Any
 
 import devenv
 from chat_tui.common import COMPANIES_DIR, DEFAULT_SESSION_DIR
-from chat_tui.harness import AgentHarness, discover_agents
+from chat_tui.harness import AgentHarness, discover_agents, record_event
 from chat_tui.models import AgentRef
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse, Response
@@ -31,6 +33,23 @@ from agent_backend.contact import with_default_ids
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 SAVE_DIR = DEFAULT_SESSION_DIR / "playground"
 HarnessFactory = Callable[..., AgentHarness]
+
+
+# Events of the turn being run. A ContextVar follows the graph into its worker threads and keeps sessions apart.
+_TURN_EVENTS: ContextVar[list[dict[str, Any]] | None] = ContextVar("turn_events", default=None)
+
+
+class _SkippedToolHandler(logging.Handler):
+    """Turns the runtime's "tool skipped" warning into a timeline event: no HTTP call happens to record."""
+
+    def emit(self, record: logging.LogRecord) -> None:
+        events = _TURN_EVENTS.get()
+        skipped = getattr(record, "tool_skipped", None)
+        if events is not None and skipped:
+            record_event(events, "tool", skipped=True, **skipped)
+
+
+logging.getLogger("agent_runtime.runtime.graph_builder").addHandler(_SkippedToolHandler(logging.WARNING))
 
 
 class NoLLM:
@@ -235,10 +254,13 @@ class Session:
         began = time.perf_counter()
         error: str | None = None
         result = None
+        token = _TURN_EVENTS.set(self.harness.events)
         try:
             result = runner()
         except Exception as exc:  # the page shows the failure in the conversation
             error = f"{type(exc).__name__}: {exc}"
+        finally:
+            _TURN_EVENTS.reset(token)
         self.started = True
         self._record(list(self.harness.events), error=error)
         after = self.snapshot()
