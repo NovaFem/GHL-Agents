@@ -470,14 +470,14 @@
         "node_type": "question",
         "goal": [
           "Find out what she is looking for. Offer exactly these four options as a numbered list (1 to 4) and tell her she can answer with the number or in her own words: being a surrogate mother (portadora gestante), donating eggs (donante de óvulos), starting a surrogacy process as an intended parent (padre o madre de intención), or already being a patient of <COMPANY>.",
-          "Map her answer to exactly one of: surrogate_mother (she wants to be a surrogate mother or carrier, gestante, portadora, vientre subrogado), egg_donor (she wants to donate eggs), intended_parent (she or they want to have a baby through surrogacy, as father or mother of intention), patient (she already is a patient of <COMPANY>), ivf (she asks for in vitro fertilization, fertilización in vitro, FIV), preservation (she asks for fertility preservation, or to freeze or keep her eggs, embryos or sperm: congelar óvulos, criopreservar, preservar fertilidad). She may answer with the number of the option shown: 1 = surrogate_mother, 2 = egg_donor, 3 = ivf, 4 = preservation, 5 = intended_parent, 9 = patient (MANDATORY: when her answer is just the number 3, the value is ivf; when it is just the number 4, the value is preservation, even though the menu shown lists only 1, 2, 5 and 9; never leave 3 or 4 empty and never map them to another option; a number alone, or la 2, opción 3, el 1 is that option). Leave it empty when it is none of them.",
+          "Map her answer to exactly one of: surrogate_mother (she wants to be a surrogate mother or carrier, gestante, portadora, vientre subrogado), egg_donor (she wants to donate eggs), intended_parent (she or they want to have a baby through surrogacy, as father or mother of intention), patient (she already is a patient of <COMPANY>), ivf (she asks for in vitro fertilization, fertilización in vitro, FIV), preservation (she asks for fertility preservation, or to freeze or keep her eggs, embryos or sperm: congelar óvulos, criopreservar, preservar fertilidad). She may answer with the number of the option shown: 1 = surrogate_mother, 2 = egg_donor, 3 = intended_parent, 4 = patient (a number alone, or la 2, opción 3, el 1 is that option; ivf and preservation have no number, they are recognized only by words). Leave it empty when it is none of them.",
           "When she asks again after not choosing, do not repeat the question almost verbatim."
         ],
         "do": [],
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "¿En qué te puedo ayudar hoy? Responde con el número de la opción o cuéntamelo con tus palabras:\n1. Quiero ser portadora gestante\n2. Quiero donar óvulos\n5. Quiero iniciar un proceso de subrogación como madre o padre de intención\n9. Ya soy paciente de <COMPANY>"
+          "¿En qué te puedo ayudar hoy? Responde con el número de la opción o cuéntamelo con tus palabras:\n1. Quiero ser portadora gestante\n2. Quiero donar óvulos\n3. Quiero iniciar un proceso de subrogación como madre o padre de intención\n4. Ya soy paciente de <COMPANY>"
         ],
         "say_verbatim": true,
         "execute": null,
@@ -505,13 +505,13 @@
         "node_type": "question",
         "goal": [
           "Her answer did not match any option: say that you did not understand and ask again with different wording, naming the four options.",
-          "Map her answer to exactly one of: surrogate_mother (she wants to be a surrogate mother or carrier, gestante, portadora, vientre subrogado), egg_donor (she wants to donate eggs), intended_parent (she or they want to have a baby through surrogacy, as father or mother of intention), patient (she already is a patient of <COMPANY>), ivf (she asks for in vitro fertilization, fertilización in vitro, FIV), preservation (she asks for fertility preservation, or to freeze or keep her eggs, embryos or sperm: congelar óvulos, criopreservar, preservar fertilidad). She may answer with the number of the option shown: 1 = surrogate_mother, 2 = egg_donor, 3 = ivf, 4 = preservation, 5 = intended_parent, 9 = patient (MANDATORY: when her answer is just the number 3, the value is ivf; when it is just the number 4, the value is preservation, even though the menu shown lists only 1, 2, 5 and 9; never leave 3 or 4 empty and never map them to another option; a number alone, or la 2, opción 3, el 1 is that option). Leave it empty when it is none of them."
+          "Map her answer to exactly one of: surrogate_mother (she wants to be a surrogate mother or carrier, gestante, portadora, vientre subrogado), egg_donor (she wants to donate eggs), intended_parent (she or they want to have a baby through surrogacy, as father or mother of intention), patient (she already is a patient of <COMPANY>), ivf (she asks for in vitro fertilization, fertilización in vitro, FIV), preservation (she asks for fertility preservation, or to freeze or keep her eggs, embryos or sperm: congelar óvulos, criopreservar, preservar fertilidad). She may answer with the number of the option shown: 1 = surrogate_mother, 2 = egg_donor, 3 = intended_parent, 4 = patient (a number alone, or la 2, opción 3, el 1 is that option; ivf and preservation have no number, they are recognized only by words). Leave it empty when it is none of them."
         ],
         "do": [],
         "trigger": [],
         "disabled_in": [],
         "say": [
-          "Disculpa, no logré entender tu respuesta. Responde con el número de la opción o cuéntamelo con tus palabras:\n1. Quiero ser portadora gestante\n2. Quiero donar óvulos\n5. Quiero iniciar un proceso de subrogación como madre o padre de intención\n9. Ya soy paciente de <COMPANY>"
+          "Disculpa, no logré entender tu respuesta. Responde con el número de la opción o cuéntamelo con tus palabras:\n1. Quiero ser portadora gestante\n2. Quiero donar óvulos\n3. Quiero iniciar un proceso de subrogación como madre o padre de intención\n4. Ya soy paciente de <COMPANY>"
         ],
         "say_verbatim": true,
         "execute": null,

@@ -14,7 +14,7 @@ PASS_MESSAGE = (
     "¡Muchas gracias por compartir tu información! De acuerdo con las respuestas que nos indicaste, "
     "cumples con los criterios de precalificación inicial para continuar con el proceso."
 )
-PART_QUESTION = "¿Te interesa participar como gestante subrogada?"
+PART_QUESTION = "¿Eres mujer y te interesa participar como gestante subrogada?"
 DRUGS_QUESTION = "¿Usas o has usado sustancias psicoactivas?"
 
 
@@ -47,8 +47,8 @@ def test_the_program_question_decides_the_interest(slug):
     nodes = _nodes(slug)
     assert PART_QUESTION in _text(nodes["O__OP_ASK_PART"]) and nodes["O__OP_ASK_PART"]["say_verbatim"] is True
     assert "O__OP_ASK_PART" in _targets(nodes["O__OP_DEC_INT"])
-    assert "O__OP_SYNC_INT_YES" in _targets(nodes["O__OP_DEC_PART"])
-    assert "O__OP_SYNC_INT_NO" in _targets(nodes["O__OP_DEC_PART"])
+    assert "O__OP_SYNC_IDENTIFIED_GENDER" in _targets(nodes["O__OP_DEC_PART"])
+    assert {"O__OP_SYNC_INT_YES", "O__OP_SYNC_INT_NO"} <= _targets(nodes["O__OP_SYNC_IDENTIFIED_GENDER"])
     assert "O__OP_SYNC_INT_NO" in _targets(nodes["O__OP_DEC_INT"])
 
 
