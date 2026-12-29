@@ -3,6 +3,7 @@
 holidays:
   - "2026-12-24"
   - "2026-12-31"
+  - "2027-01-02" # agenda llena
 
 # Part of one day that is closed (business time zone). Any appointment that overlaps the range is not offered.
 blocked:
